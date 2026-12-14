@@ -92,13 +92,13 @@
       position: relative;
       z-index: 2;
       min-height: 100vh;
-      max-width: 1120px;
+      max-width: 1380px;
       margin: 0 auto;
-      padding: 26px 40px;
+      padding: 28px clamp(24px, 3.2vw, 48px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
 
     .topbar {
@@ -145,8 +145,18 @@
     }
 
     .hero {
-      max-width: 820px;
+      width: 100%;
       margin: auto 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: clamp(28px, 3.5vw, 56px);
+      align-items: center;
+    }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .status-row {
@@ -233,9 +243,9 @@
     /* Countdown strip */
     .countdown {
       display: grid;
-      grid-template-columns: repeat(4, minmax(84px, 118px));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 0;
       opacity: 0;
       transform: translateY(12px);
       animation: fadeUp 600ms var(--ease-out) 520ms forwards;
@@ -269,20 +279,20 @@
 
     /* Preview pillars */
     .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 0;
       opacity: 0;
       transform: translateY(12px);
       animation: fadeUp 600ms var(--ease-out) 600ms forwards;
     }
 
     .pillar {
-      padding: 16px 18px;
+      padding: 16px 20px;
       background: var(--bg-panel);
       border: 1.5px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       box-shadow: var(--card-shadow);
     }
 
@@ -378,11 +388,11 @@
       to { transform: translateY(0); }
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 960px) {
       .frame-line { inset: 8px; }
-      .wrap { padding: 24px 18px; gap: 28px; }
+      .wrap { padding: 24px 18px; gap: 24px; }
+      .hero { grid-template-columns: 1fr; gap: 24px; }
       .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .pillars { grid-template-columns: 1fr; }
       .countdown { grid-template-columns: repeat(4, 1fr); gap: 8px; }
       .cd-box { padding: 12px 8px; text-align: center; }
       .cd-num { font-size: 22px; }
@@ -414,58 +424,62 @@
     </header>
 
     <main class="hero">
-      <div class="status-row">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span>Final Exhibition Deck · Unlocking Soon</span>
-      </div>
+      <section class="hero-left">
+        <div class="status-row">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Final Exhibition Deck · Unlocking Soon</span>
+        </div>
 
-      <h1 class="title">
-        <span class="mask"><span>Final Exhibition</span></span>
-        <span class="mask"><span class="gold-shimmer">Unveiling Soon.</span></span>
-      </h1>
+        <h1 class="title">
+          <span class="mask"><span>Final Exhibition</span></span>
+          <span class="mask"><span class="gold-shimmer">Unveiling Soon.</span></span>
+        </h1>
 
-      <p class="subtitle">
-        The final exhibition showcase for <strong>Gold Investment Guide System for Public Gold Dealers</strong> is currently being finalized pending Iteration 2 stakeholder validation with Cik Izzati Safiah.
-      </p>
+        <p class="subtitle">
+          The final exhibition showcase for <strong>Gold Investment Guide System for Public Gold Dealers</strong> is currently being finalized pending Iteration 2 stakeholder validation with Cik Izzati Safiah.
+        </p>
 
-      <div class="countdown" id="countdown" aria-label="Countdown to Exhibition Week">
-        <div class="cd-box">
-          <div class="cd-num" id="cdDays">00</div>
-          <div class="cd-label">Days</div>
+        <div class="actions">
+          <a class="btn-gold" href="../progress/">View Progress Presentation &#8594;</a>
+          <a class="btn-ghost" href="https://fypemas-xi.vercel.app/" target="_blank" rel="noopener noreferrer">Try Live System &#8599;</a>
         </div>
-        <div class="cd-box">
-          <div class="cd-num" id="cdHours">00</div>
-          <div class="cd-label">Hours</div>
-        </div>
-        <div class="cd-box">
-          <div class="cd-num" id="cdMins">00</div>
-          <div class="cd-label">Minutes</div>
-        </div>
-        <div class="cd-box">
-          <div class="cd-num" id="cdSecs">00</div>
-          <div class="cd-label">Seconds</div>
-        </div>
-      </div>
+      </section>
 
-      <div class="pillars">
-        <div class="pillar">
-          <div class="pillar-k">01 · Live AI Engine</div>
-          <div class="pillar-v">Interactive K-NN (K=5) Buy/Hold guidance backed by 12,149 records &amp; 96.58% verified accuracy.</div>
+      <section class="hero-right" aria-label="Countdown and Showcase Highlights">
+        <div class="countdown" id="countdown" aria-label="Countdown to Exhibition Week">
+          <div class="cd-box">
+            <div class="cd-num" id="cdDays">00</div>
+            <div class="cd-label">Days</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdHours">00</div>
+            <div class="cd-label">Hours</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdMins">00</div>
+            <div class="cd-label">Minutes</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdSecs">00</div>
+            <div class="cd-label">Seconds</div>
+          </div>
         </div>
-        <div class="pillar">
-          <div class="pillar-k">02 · Zero-Edit Parser</div>
-          <div class="pillar-v">Live PDF GAP invoice parsing, deterministic 8% spread &amp; DCA break-even simulation and A4 statements.</div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-k">03 · Full Validation</div>
-          <div class="pillar-v">Complete Iteration 2 stakeholder validation results, final SRS/SDD architecture and live Vercel demo.</div>
-        </div>
-      </div>
 
-      <div class="actions">
-        <a class="btn-gold" href="../progress/">View Progress Presentation &#8594;</a>
-        <a class="btn-ghost" href="https://fypemas-xi.vercel.app/" target="_blank" rel="noopener noreferrer">Try Live System &#8599;</a>
-      </div>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-k">01 · Live AI Engine</div>
+            <div class="pillar-v">Interactive K-NN (K=5) Buy/Hold guidance backed by 12,149 records &amp; 96.58% verified accuracy.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-k">02 · Zero-Edit Parser</div>
+            <div class="pillar-v">Live PDF GAP invoice parsing, deterministic 8% spread &amp; DCA break-even simulation and A4 statements.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-k">03 · Full Validation</div>
+            <div class="pillar-v">Complete Iteration 2 stakeholder validation results, final SRS/SDD architecture and live Vercel demo.</div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="foot">
