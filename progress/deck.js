@@ -1,0 +1,309 @@
+/* ==========================================================================
+   CSP650 Progress Deck Engine
+   - Responsive 1280x720 stage scaler
+   - Directional morph transitions + keyboard/touch navigation + URL hash sync
+   - Tabular count-up numbers on slide entry
+   - 15:00 countdown timer, Speaker Notes [S], Fullscreen [F], Lightbox zoom
+   - Interactive Prototype Evolution tab switcher (Slide 10)
+   ========================================================================== */
+
+(function () {
+  const STAGE_W = 1280;
+  const STAGE_H = 720;
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const stageWrap = document.getElementById('stageWrap');
+  const viewport = document.getElementById('viewport');
+  const progressFill = document.getElementById('progressFill');
+  const slideCounter = document.getElementById('slideCounter');
+  const sectionPill = document.getElementById('sectionPill');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  const notesBtn = document.getElementById('notesBtn');
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesClose = document.getElementById('notesClose');
+  const notesTitle = document.getElementById('notesTitle');
+  const notesBody = document.getElementById('notesBody');
+
+  const timerBtn = document.getElementById('timerBtn');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+  const exportPdfBtn = document.getElementById('exportPdfBtn');
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  let currentIndex = 0;
+
+  /* ── 1. Responsive 1280x720 Auto-Scaler ─────────────────────────────── */
+  function fitStage() {
+    if (!viewport || !stageWrap) return;
+    const padX = window.innerWidth < 640 ? 12 : 32;
+    const padY = window.innerWidth < 640 ? 12 : 28;
+    const availW = Math.max(320, viewport.clientWidth - padX);
+    const availH = Math.max(240, viewport.clientHeight - padY);
+    const scale = Math.min(availW / STAGE_W, availH / STAGE_H, 1.35);
+    stageWrap.style.transform = `scale(${scale.toFixed(4)})`;
+  }
+
+  window.addEventListener('resize', fitStage);
+  fitStage();
+
+  /* ── 2. Count-Up Animation for Numeric Metrics ──────────────────────── */
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function animateCounters(slideEl) {
+    const counters = slideEl.querySelectorAll('[data-count]');
+    counters.forEach((el) => {
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const useComma = el.dataset.comma === 'true';
+
+      const format = (v) => {
+        const fixed = v.toFixed(decimals);
+        if (!useComma) return `${prefix}${fixed}${suffix}`;
+        const parts = fixed.split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        return `${prefix}${parts.join('.')}${suffix}`;
+      };
+
+      if (prefersReduced) {
+        el.textContent = format(target);
+        return;
+      }
+
+      const start = performance.now();
+      const duration = 680;
+      const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
+
+      function step(now) {
+        const elapsed = Math.min(1, (now - start) / duration);
+        const val = target * easeOutExpo(elapsed);
+        el.textContent = format(val);
+        if (elapsed < 1) requestAnimationFrame(step);
+        else el.textContent = format(target);
+      }
+
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* ── 3. Slide Navigation with Directional Morph ─────────────────────── */
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  function updateNotes(slideEl, idx) {
+    const label = slideEl.dataset.section || `Slide ${idx + 1}`;
+    const note = slideEl.dataset.notes || 'No speaker notes for this slide.';
+    notesTitle.textContent = `Speaker Notes · ${pad2(idx + 1)} / ${label}`;
+    notesBody.textContent = note;
+  }
+
+  function goTo(targetIdx, pushHash = true) {
+    const nextIdx = Math.max(0, Math.min(total - 1, targetIdx));
+    const goingBack = nextIdx < currentIndex;
+
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'from-left');
+      if (i === nextIdx) {
+        if (goingBack) {
+          s.classList.add('from-left');
+          void s.offsetWidth; // trigger directional start before activating
+        }
+        s.classList.add('active');
+        s.classList.remove('from-left');
+      } else if (i < nextIdx) {
+        s.classList.add('from-left');
+      }
+    });
+
+    currentIndex = nextIdx;
+    const activeSlide = slides[currentIndex];
+
+    slideCounter.innerHTML = `${pad2(currentIndex + 1)} <span>/ ${pad2(total)}</span>`;
+    sectionPill.textContent = activeSlide.dataset.section || '';
+    progressFill.style.width = `${(((currentIndex + 1) / total) * 100).toFixed(2)}%`;
+
+    prevBtn.disabled = currentIndex === 0;
+    nextBtn.disabled = currentIndex === total - 1;
+
+    updateNotes(activeSlide, currentIndex);
+    animateCounters(activeSlide);
+
+    if (pushHash) {
+      history.replaceState(null, '', `#slide-${currentIndex + 1}`);
+    }
+  }
+
+  prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
+  nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+
+  /* Keyboard shortcuts */
+  window.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('open')) {
+      if (e.key === 'Escape') closeLightbox();
+      return;
+    }
+
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      goTo(currentIndex + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      goTo(currentIndex - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      goTo(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      goTo(total - 1);
+    } else if (e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      toggleNotes();
+    } else if (e.key.toLowerCase() === 'f') {
+      e.preventDefault();
+      toggleFullscreen();
+    } else if (e.key === 'Escape' && notesDrawer.classList.contains('open')) {
+      toggleNotes(false);
+    }
+  });
+
+  /* Touch swipe navigation */
+  let touchX = null;
+  viewport.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) touchX = e.touches[0].clientX;
+  }, { passive: true });
+  viewport.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 55) {
+      if (dx < 0) goTo(currentIndex + 1);
+      else goTo(currentIndex - 1);
+    }
+  }, { passive: true });
+
+  /* ── 4. Speaker Notes Drawer ────────────────────────────────────────── */
+  function toggleNotes(force) {
+    const willOpen = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
+    notesDrawer.classList.toggle('open', willOpen);
+    notesBtn.setAttribute('aria-expanded', String(willOpen));
+  }
+
+  notesBtn.addEventListener('click', () => toggleNotes());
+  notesClose.addEventListener('click', () => toggleNotes(false));
+
+  /* ── 5. 15-Minute Countdown Timer ───────────────────────────────────── */
+  const TOTAL_SECS = 15 * 60;
+  let remaining = TOTAL_SECS;
+  let timerId = null;
+
+  function renderTimer() {
+    const neg = remaining < 0;
+    const abs = Math.abs(remaining);
+    const m = Math.floor(abs / 60);
+    const s = abs % 60;
+    timerBtn.textContent = `${neg ? '-' : ''}${pad2(m)}:${pad2(s)}`;
+    timerBtn.classList.toggle('timer-warn', remaining <= 180 && remaining > 0);
+    timerBtn.classList.toggle('timer-over', remaining <= 0);
+  }
+
+  timerBtn.addEventListener('click', () => {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+      timerBtn.classList.remove('is-active');
+    } else {
+      timerBtn.classList.add('is-active');
+      timerId = setInterval(() => {
+        remaining -= 1;
+        renderTimer();
+      }, 1000);
+    }
+  });
+
+  timerBtn.addEventListener('dblclick', () => {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+    remaining = TOTAL_SECS;
+    timerBtn.classList.remove('is-active', 'timer-warn', 'timer-over');
+    renderTimer();
+  });
+
+  renderTimer();
+
+  /* ── 6. Fullscreen & Export PDF ─────────────────────────────────────── */
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  fullscreenBtn.addEventListener('click', toggleFullscreen);
+  exportPdfBtn.addEventListener('click', () => window.print());
+
+  /* ── 7. Lightbox Zoom for Any Image / Diagram / Gantt ───────────────── */
+  function openLightbox(src, caption) {
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || 'Zoomed visual';
+    lightboxCaption.textContent = caption || '';
+    lightbox.classList.add('open');
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+  }
+
+  document.querySelectorAll('[data-zoom-src]').forEach((el) => {
+    el.addEventListener('click', () => {
+      openLightbox(el.dataset.zoomSrc, el.dataset.zoomCaption || '');
+    });
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  /* ── 8. Interactive Prototype Tab Switcher (Slide 10) ───────────────── */
+  const protoTabs = Array.from(document.querySelectorAll('.proto-tab'));
+  const protoStage = document.getElementById('protoStage');
+  const protoImg = document.getElementById('protoImg');
+  const protoDesc = document.getElementById('protoDesc');
+
+  protoTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      if (tab.classList.contains('active')) return;
+      protoTabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const nextSrc = tab.dataset.src;
+      const nextCaption = tab.dataset.caption;
+
+      protoStage.classList.add('switching');
+      setTimeout(() => {
+        protoImg.src = nextSrc;
+        protoImg.alt = nextCaption;
+        protoDesc.textContent = nextCaption;
+        protoStage.dataset.zoomSrc = nextSrc;
+        protoStage.dataset.zoomCaption = nextCaption;
+        protoStage.classList.remove('switching');
+      }, 150);
+    });
+  });
+
+  /* ── 9. Initial Route Load (#slide-N) ───────────────────────────────── */
+  const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+  const initialSlide = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
+  goTo(initialSlide, false);
+})();

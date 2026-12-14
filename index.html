@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold Investment Guide System — CSP650 Presentation Hub</title>
+  <meta name="description" content="Presentation portal for CSP650 Final Year Project: Gold Investment Guide System for Public Gold Dealers by Muhammad Amir Hakim Bin Noorzah." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-stage: #EAE5DC;
+      --bg-surface: #FAF8F3;
+      --bg-elevated: #F1ECE2;
+      --bg-anchor: #171512;
+      --anchor-ink: #FAF8F3;
+      --anchor-muted: #B8B1A3;
+      --border: #D8D0C1;
+      --border-strong: #B6AC9A;
+      --text-1: #171512;
+      --text-2: #524C43;
+      --text-3: #635C52;
+      --gold: #8A6212;
+      --gold-bright: #B8861B;
+      --gold-light: #F3E5AB;
+      --gold-10: rgba(138, 98, 18, 0.10);
+      --gold-20: rgba(138, 98, 18, 0.20);
+      --emerald: #0F766E;
+      --emerald-10: rgba(15, 118, 110, 0.12);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+      --font-display: 'Sora', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-stage);
+      color: var(--text-1);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Architectural top bullion rule that draws on load */
+    .top-rule {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 60%, var(--bg-anchor) 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: ruleDraw 900ms var(--ease-out) 100ms forwards;
+      z-index: 50;
+    }
+
+    @keyframes ruleDraw {
+      to { transform: scaleX(1); }
+    }
+
+    .shell {
+      min-height: 100vh;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 36px 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    /* Top editorial bar */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(-8px);
+      animation: fadeDown 500ms var(--ease-out) 80ms forwards;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bullion-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--bg-anchor);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bullion-mark::after {
+      content: "";
+      width: 14px;
+      height: 9px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-bright));
+      transform: skewX(-12deg);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-1);
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-3);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-1);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      transition: transform 180ms var(--ease-out), border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .live-pill:hover {
+      transform: translateY(-1px);
+      border-color: var(--gold);
+      background: #FFFFFF;
+    }
+
+    .live-pill:active {
+      transform: scale(0.97);
+    }
+
+    .dot-emerald {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-10);
+    }
+
+    /* Main Split Canvas */
+    .canvas {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 52px;
+      align-items: center;
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 500ms var(--ease-out) 160ms forwards;
+    }
+
+    .headline {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.6vw, 56px);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+      color: var(--text-1);
+      margin-bottom: 22px;
+    }
+
+    .line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+    }
+
+    .line-inner {
+      display: block;
+      transform: translateY(110%);
+      animation: lineReveal 720ms var(--ease-out) forwards;
+    }
+
+    .line-mask:nth-child(1) .line-inner { animation-delay: 200ms; }
+    .line-mask:nth-child(2) .line-inner { animation-delay: 300ms; }
+    .line-mask:nth-child(3) .line-inner { animation-delay: 400ms; }
+
+    .accent-gold {
+      color: var(--gold);
+    }
+
+    .lead {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-2);
+      max-width: 520px;
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 600ms var(--ease-out) 460ms forwards;
+    }
+
+    .author-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 520px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeUp 600ms var(--ease-out) 540ms forwards;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: top center;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-1);
+      letter-spacing: -0.015em;
+    }
+
+    .author-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-3);
+      margin-top: 3px;
+    }
+
+    .author-sv {
+      font-size: 12.5px;
+      color: var(--text-2);
+      margin-top: 4px;
+    }
+
+    /* Right Column: Deck Selector Stack */
+    .deck-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .deck-card {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 200ms ease;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .deck-card.primary {
+      background: var(--bg-anchor);
+      color: var(--anchor-ink);
+      border: 1px solid rgba(184, 134, 27, 0.45);
+      box-shadow: 0 22px 44px -12px rgba(23, 21, 18, 0.24);
+      padding: 28px 30px;
+      animation: cardEnter 650ms var(--ease-out) 380ms forwards;
+    }
+
+    .deck-card.secondary {
+      background: var(--bg-surface);
+      color: var(--text-1);
+      border: 1px solid var(--border);
+      padding: 24px 30px;
+      animation: cardEnter 650ms var(--ease-out) 500ms forwards;
+    }
+
+    .deck-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .deck-card.primary:hover {
+      box-shadow: 0 28px 54px -12px rgba(23, 21, 18, 0.32);
+      border-color: var(--gold-bright);
+    }
+
+    .deck-card.secondary:hover {
+      border-color: var(--gold);
+      box-shadow: 0 14px 30px -10px rgba(23, 21, 18, 0.10);
+    }
+
+    .deck-card:active {
+      transform: scale(0.985);
+    }
+
+    /* Subtle directional gold sheen on primary card hover */
+    .deck-card.primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(420px circle at var(--mx, 80%) var(--my, 20%), rgba(184, 134, 27, 0.16), transparent 65%);
+      opacity: 0;
+      transition: opacity 280ms ease;
+      pointer-events: none;
+    }
+
+    .deck-card.primary:hover::before {
+      opacity: 1;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .deck-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .deck-card.secondary .deck-index {
+      color: var(--text-3);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .status-ready {
+      background: rgba(15, 118, 110, 0.22);
+      color: #5EEAD4;
+      border: 1px solid rgba(94, 234, 212, 0.28);
+    }
+
+    .status-soon {
+      background: var(--gold-10);
+      color: var(--gold);
+      border: 1px solid var(--gold-20);
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .deck-card.secondary .card-title {
+      font-size: 20px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--anchor-muted);
+      margin-bottom: 22px;
+    }
+
+    .deck-card.secondary .card-desc {
+      color: var(--text-2);
+      margin-bottom: 18px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .deck-card.secondary .card-footer {
+      border-top: 1px solid var(--border);
+      color: var(--text-3);
+    }
+
+    .card-route {
+      color: var(--anchor-muted);
+    }
+
+    .deck-card.secondary .card-route {
+      color: var(--text-3);
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .deck-card.secondary .card-cta {
+      color: var(--gold);
+    }
+
+    .arrow {
+      display: inline-block;
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .deck-card:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* Footer */
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-3);
+      opacity: 0;
+      animation: fadeUp 500ms var(--ease-out) 640ms forwards;
+    }
+
+    @keyframes fadeDown {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes lineReveal {
+      to { transform: translateY(0); }
+    }
+
+    @keyframes cardEnter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .shell { padding: 24px 20px 32px; }
+      .canvas { grid-template-columns: 1fr; gap: 32px; }
+      .masthead { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .top-rule, .masthead, .kicker, .line-inner, .lead, .author-strip, .deck-card, .foot {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-rule" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <div class="bullion-mark" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">Gold Investment Guide System</div>
+          <div class="brand-sub">CSP650 · UiTM · Presentation Portal</div>
+        </div>
+      </div>
+
+      <a class="live-pill" href="https://fypemas-xi.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <span class="dot-emerald" aria-hidden="true"></span>
+        <span>Live System: fypemas-xi.vercel.app</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </header>
+
+    <main class="canvas">
+      <section>
+        <div class="kicker">Final Year Project · December 2026</div>
+        <h1 class="headline">
+          <span class="line-mask"><span class="line-inner">Gold Investment</span></span>
+          <span class="line-mask"><span class="line-inner">Guide System for</span></span>
+          <span class="line-mask"><span class="line-inner accent-gold">Public Gold Dealers.</span></span>
+        </h1>
+        <p class="lead">
+          Select a presentation deck below. Both decks are hosted cleanly under one static repository—built to document the AI K-NN Buy engine, deterministic Spread &amp; DCA Sell simulator, and dealer automation journey.
+        </p>
+
+        <div class="author-strip">
+          <img class="author-avatar" src="./progress/assets/amir-hakim.jpg" alt="Muhammad Amir Hakim Bin Noorzah" width="50" height="50" />
+          <div>
+            <div class="author-name">Muhammad Amir Hakim Bin Noorzah</div>
+            <div class="author-meta">2025159215 · CDCS2666A · CSP650</div>
+            <div class="author-sv">Supervisor: <strong>Madam Fauziah binti Ahmad</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="deck-stack" aria-label="Select presentation deck">
+        <a class="deck-card primary" id="primaryCard" href="./progress/">
+          <div class="card-top">
+            <span class="deck-index">Deck 01 · Progress Evaluation</span>
+            <span class="status-badge status-ready">Ready · 11 Slides</span>
+          </div>
+          <h2 class="card-title">Project Progress Presentation</h2>
+          <p class="card-desc">
+            Presented to <strong>Ts. Dr. Maslina Binti Abdul Aziz</strong> (15 min). Covers background, objectives &amp; scope, revamped LR, Throwaway-to-Evolutionary methodology, Chapter 4 Use Case &amp; K-NN Altair findings, and current build status.
+          </p>
+          <div class="card-footer">
+            <span class="card-route">/progress/</span>
+            <span class="card-cta">Open Progress Deck <span class="arrow" aria-hidden="true">&#8594;</span></span>
+          </div>
+        </a>
+
+        <a class="deck-card secondary" href="./exhibition/">
+          <div class="card-top">
+            <span class="deck-index">Deck 02 · Final Showcase</span>
+            <span class="status-badge status-soon">Coming Soon · Dec W4</span>
+          </div>
+          <h2 class="card-title">FYP Exhibition Presentation</h2>
+          <p class="card-desc">
+            Final showcase deck &amp; live interactive system walkthrough prepared for FYP Exhibition Week following Iteration 2 validation with Cik Izzati Safiah.
+          </p>
+          <div class="card-footer">
+            <span class="card-route">/exhibition/</span>
+            <span class="card-cta">Preview Teaser <span class="arrow" aria-hidden="true">&#8594;</span></span>
+          </div>
+        </a>
+      </nav>
+    </main>
+
+    <footer class="foot">
+      <span>Sovereign Warm Bullion Design System · Built for CSP650</span>
+      <span>Stakeholder: Cik Izzati Safiah (Public Gold Relau Branch)</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const card = document.getElementById('primaryCard');
+      if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', x.toFixed(1) + '%');
+        card.style.setProperty('--my', y.toFixed(1) + '%');
+      });
+    })();
+  </script>
+</body>
+</html>

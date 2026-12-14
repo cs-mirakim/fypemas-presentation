@@ -1,0 +1,4 @@
+# Local reference decks and raw files (not published to GitHub Pages)
+references/
+.DS_Store
+Thumbs.db
