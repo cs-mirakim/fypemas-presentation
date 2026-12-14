@@ -15,6 +15,16 @@
   const sectionPill = document.getElementById('sectionPill');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
+  const railPrevBtn = document.getElementById('railPrevBtn');
+  const railNextBtn = document.getElementById('railNextBtn');
+  const railCounter = document.getElementById('railCounter');
+  const mobileFabCounter = document.getElementById('mobileFabCounter');
+
+  const sidebarToggle = document.getElementById('sidebarToggle');
+  const sidebarClose = document.getElementById('sidebarClose');
+  const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const slideNavList = document.getElementById('slideNavList');
 
   const notesBtn = document.getElementById('notesBtn');
   const notesDrawer = document.getElementById('notesDrawer');
@@ -74,6 +84,37 @@
     });
   }
 
+  /* ── 1b. Collapsible Sidebar & Slide Index ──────────────────────────── */
+  function toggleSidebar(force) {
+    const willOpen = typeof force === 'boolean' ? force : !document.body.classList.contains('sidebar-open');
+    document.body.classList.toggle('sidebar-open', willOpen);
+    sidebarToggle?.setAttribute('aria-expanded', String(willOpen));
+    mobileMenuBtn?.setAttribute('aria-expanded', String(willOpen));
+  }
+
+  sidebarToggle?.addEventListener('click', () => toggleSidebar());
+  sidebarClose?.addEventListener('click', () => toggleSidebar(false));
+  sidebarBackdrop?.addEventListener('click', () => toggleSidebar(false));
+  mobileMenuBtn?.addEventListener('click', () => toggleSidebar());
+
+  const navButtons = slides.map((s, idx) => {
+    const raw = s.dataset.section || `Slide ${idx + 1}`;
+    const parts = raw.split('·');
+    const num = String(idx + 1).padStart(2, '0');
+    const label = parts.length > 1 ? parts.slice(1).join('·').trim() : raw;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slide-nav-item';
+    btn.innerHTML = `<span class="slide-nav-num">${num}</span><span class="slide-nav-name"></span>`;
+    btn.querySelector('.slide-nav-name').textContent = label;
+    btn.addEventListener('click', () => {
+      goTo(idx);
+      toggleSidebar(false);
+    });
+    slideNavList?.appendChild(btn);
+    return btn;
+  });
+
   /* ── 2. Slide Navigation with Directional Morph ─────────────────────── */
   const pad2 = (n) => String(n).padStart(2, '0');
 
@@ -107,11 +148,17 @@
     const activeSlide = slides[currentIndex];
 
     slideCounter.innerHTML = `${pad2(currentIndex + 1)} <span>/ ${pad2(total)}</span>`;
+    if (railCounter) railCounter.innerHTML = `${pad2(currentIndex + 1)}<span>/${pad2(total)}</span>`;
+    if (mobileFabCounter) mobileFabCounter.textContent = `${pad2(currentIndex + 1)} / ${pad2(total)}`;
     sectionPill.textContent = activeSlide.dataset.section || '';
     progressFill.style.width = `${(((currentIndex + 1) / total) * 100).toFixed(2)}%`;
 
+    navButtons.forEach((btn, i) => btn.classList.toggle('active', i === currentIndex));
+
     prevBtn.disabled = currentIndex === 0;
     nextBtn.disabled = currentIndex === total - 1;
+    if (railPrevBtn) railPrevBtn.disabled = currentIndex === 0;
+    if (railNextBtn) railNextBtn.disabled = currentIndex === total - 1;
 
     updateNotes(activeSlide, currentIndex);
     animateCounters(activeSlide);
@@ -123,6 +170,8 @@
 
   prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
   nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+  railPrevBtn?.addEventListener('click', () => goTo(currentIndex - 1));
+  railNextBtn?.addEventListener('click', () => goTo(currentIndex + 1));
 
   /* Keyboard shortcuts */
   window.addEventListener('keydown', (e) => {
@@ -151,8 +200,12 @@
     } else if (e.key.toLowerCase() === 'f') {
       e.preventDefault();
       toggleFullscreen();
-    } else if (e.key === 'Escape' && notesDrawer.classList.contains('open')) {
-      toggleNotes(false);
+    } else if (e.key.toLowerCase() === 'm') {
+      e.preventDefault();
+      toggleSidebar();
+    } else if (e.key === 'Escape') {
+      if (document.body.classList.contains('sidebar-open')) toggleSidebar(false);
+      else if (notesDrawer.classList.contains('open')) toggleNotes(false);
     }
   });
 

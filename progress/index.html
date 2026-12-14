@@ -15,30 +15,65 @@
     <div id="progressFill" class="progress-fill"></div>
   </div>
 
-  <header class="topbar">
-    <div class="topbar-left">
-      <a class="portal-back" href="../" title="Back to Presentation Portal">&#8592; Portal</a>
-      <div class="brand-lockup">
-        <div class="bullion-badge" aria-hidden="true"></div>
-        <span class="deck-brand-title">Gold Investment Guide System</span>
-        <span class="deck-brand-sep" aria-hidden="true">/</span>
-        <span id="sectionPill" class="deck-section-pill">01 · Cover</span>
+  <aside id="deckSidebar" class="deck-sidebar" aria-label="Presentation controls">
+    <div class="sidebar-rail">
+      <button id="sidebarToggle" class="rail-btn rail-toggle" type="button" aria-expanded="false" aria-controls="sidebarPanel" title="Toggle sidebar (M)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="bullion-badge rail-badge" aria-hidden="true" title="Gold Investment Guide System"></div>
+      <div id="railCounter" class="rail-counter" aria-hidden="true">01<span>/12</span></div>
+      <div class="rail-spacer"></div>
+      <div class="rail-nav">
+        <button id="railPrevBtn" class="rail-btn" type="button" aria-label="Previous slide" title="Previous slide">&#8592;</button>
+        <button id="railNextBtn" class="rail-btn" type="button" aria-label="Next slide" title="Next slide">&#8594;</button>
       </div>
     </div>
 
-    <div class="topbar-controls">
-      <button id="notesBtn" class="ctrl-btn" type="button" aria-expanded="false" aria-controls="notesDrawer" title="Toggle speaker notes (S)">Notes [S]</button>
-      <button id="timerBtn" class="ctrl-btn" type="button" title="Click to start or pause 15-min timer; double-click to reset">15:00</button>
-      <button id="exportPdfBtn" class="ctrl-btn" type="button" title="Export clean 16:9 PDF">PDF</button>
-      <button id="fullscreenBtn" class="ctrl-btn" type="button" title="Toggle fullscreen (F)">Full [F]</button>
+    <div id="sidebarPanel" class="sidebar-panel">
+      <div class="sidebar-head">
+        <div class="brand-lockup">
+          <div class="bullion-badge" aria-hidden="true"></div>
+          <div>
+            <div class="deck-brand-title">Gold Guide Deck</div>
+            <div id="sectionPill" class="deck-section-pill">01 · Cover</div>
+          </div>
+        </div>
+        <button id="sidebarClose" class="rail-btn" type="button" aria-label="Collapse sidebar" title="Collapse sidebar (M)">&#10005;</button>
+      </div>
 
-      <div class="nav-group" role="group" aria-label="Slide navigation">
-        <button id="prevBtn" class="nav-arrow" type="button" aria-label="Previous slide">&#8592;</button>
-        <div id="slideCounter" class="slide-counter" aria-live="polite">01 <span>/ 12</span></div>
-        <button id="nextBtn" class="nav-arrow" type="button" aria-label="Next slide">&#8594;</button>
+      <a class="portal-back" href="../" title="Back to Presentation Portal">&#8592; Back to Portal</a>
+
+      <div class="sidebar-section-lbl">Slides (12)</div>
+      <nav id="slideNavList" class="slide-nav-list" aria-label="Slide index"></nav>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-ctrl-grid">
+          <button id="notesBtn" class="ctrl-btn" type="button" aria-expanded="false" aria-controls="notesDrawer" title="Toggle speaker notes (S)">Notes [S]</button>
+          <button id="timerBtn" class="ctrl-btn" type="button" title="Click to start or pause 15-min timer; double-click to reset">15:00</button>
+          <button id="exportPdfBtn" class="ctrl-btn" type="button" title="Export clean 16:9 PDF">PDF</button>
+          <button id="fullscreenBtn" class="ctrl-btn" type="button" title="Toggle fullscreen (F)">Full [F]</button>
+        </div>
+
+        <div class="nav-group" role="group" aria-label="Slide navigation">
+          <button id="prevBtn" class="nav-arrow" type="button" aria-label="Previous slide">&#8592;</button>
+          <div id="slideCounter" class="slide-counter" aria-live="polite">01 <span>/ 12</span></div>
+          <button id="nextBtn" class="nav-arrow" type="button" aria-label="Next slide">&#8594;</button>
+        </div>
+
+        <div class="sidebar-hint">Keys: &#8592; &#8594; · S Notes · F Full · M Menu</div>
       </div>
     </div>
-  </header>
+  </aside>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+  <button id="mobileMenuBtn" class="mobile-menu-fab" type="button" aria-label="Open presentation menu" aria-expanded="false">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <span id="mobileFabCounter">01 / 12</span>
+  </button>
 
   <main id="viewport" class="viewport" role="region" aria-label="CSP650 Progress Presentation">
     <div class="stage">
@@ -65,21 +100,6 @@
               <p class="cover-sub stagger" data-d="2">
                 A web-based decision support platform combining K-Nearest Neighbor (K-NN) Buy guidance with deterministic Spread and DCA Sell calculations to help dealers guide long-term physical gold investors.
               </p>
-
-              <div class="cover-highlights stagger" data-d="3">
-                <div class="cover-hl">
-                  <div class="cover-hl-num" data-count="12149" data-comma="true">12,149</div>
-                  <div class="cover-hl-lbl">Records (1980-2026)</div>
-                </div>
-                <div class="cover-hl">
-                  <div class="cover-hl-num em" data-count="96.58" data-decimals="2" data-suffix="%">96.58%</div>
-                  <div class="cover-hl-lbl">K-NN (K=5) Verified</div>
-                </div>
-                <div class="cover-hl">
-                  <div class="cover-hl-num">8% + DCA</div>
-                  <div class="cover-hl-lbl">Sell Math Engine</div>
-                </div>
-              </div>
             </div>
 
             <aside class="cover-vault stagger" data-d="3" aria-label="Presenter and evaluation details">
@@ -109,7 +129,6 @@
 
               <div class="dossier-foot">
                 <span>Stakeholder: Cik Izzati Safiah (PG Relau)</span>
-                <span class="dossier-live"><span class="dossier-dot" aria-hidden="true"></span>Prototype 2 Live</span>
               </div>
             </aside>
           </div>
