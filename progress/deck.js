@@ -139,6 +139,7 @@
         s.classList.add('active');
         s.classList.remove('from-left');
         s.scrollTop = 0;
+        window.scrollTo(0, 0);
       } else if (i < nextIdx) {
         s.classList.add('from-left');
       }
