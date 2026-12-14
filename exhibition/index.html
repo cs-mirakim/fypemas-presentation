@@ -10,16 +10,19 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-vault: #12100E;
-      --bg-panel: #1B1814;
-      --border: rgba(243, 229, 171, 0.16);
-      --border-strong: rgba(184, 134, 27, 0.45);
-      --ink-1: #FAF8F3;
-      --ink-2: #C8C1B4;
-      --ink-3: #8F877B;
-      --gold-bright: #D4A537;
-      --gold-light: #F3E5AB;
-      --emerald: #2DD4BF;
+      --bg-stage: #F4F5F7;
+      --bg-panel: #FFFFFF;
+      --border: rgba(234, 88, 12, 0.28);
+      --border-strong: rgba(194, 65, 12, 0.48);
+      --ink-1: #0F172A;
+      --ink-2: #334155;
+      --ink-3: #64748B;
+      --orange-grad: linear-gradient(145deg, #C2410C 0%, #9A3412 100%);
+      --orange-solid: #C2410C;
+      --orange-deep: #9A3412;
+      --gold-bright: #EA580C;
+      --gold-light: #B45309;
+      --card-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(194, 65, 12, 0.06);
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
       --font-display: 'Sora', system-ui, sans-serif;
       --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -30,17 +33,56 @@
 
     html, body {
       min-height: 100%;
-      background: var(--bg-vault);
+      background: linear-gradient(155deg, #F4F5F7 0%, #FFFFFF 52%, #F3F4F6 100%);
       color: var(--ink-1);
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
+    /* Animated halftone dot + warm orange radial backdrop matching Progress Deck */
+    .bg-dots,
+    .bg-glow {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-dots {
+      inset: -48px;
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px),
+        radial-gradient(rgba(234, 88, 12, 0.13) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.88) 86%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.88) 86%);
+      animation: gridDrift 28s linear infinite;
+    }
+
+    .bg-glow {
+      inset: -14%;
+      background:
+        radial-gradient(circle at 86% 12%, rgba(249, 115, 22, 0.17), transparent 40%),
+        radial-gradient(circle at 10% 88%, rgba(234, 88, 12, 0.13), transparent 42%),
+        radial-gradient(circle at 48% 50%, rgba(255, 247, 237, 0.65), transparent 65%);
+      animation: haloFloat 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes gridDrift {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(24px, 24px, 0); }
+    }
+
+    @keyframes haloFloat {
+      0%   { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-1.8%, 1.4%, 0) scale(1.03); }
+    }
+
     .frame-line {
       position: fixed;
-      inset: 16px;
-      border: 1px solid var(--border);
+      inset: 14px;
+      border: 1px solid rgba(234, 88, 12, 0.22);
       border-radius: 16px;
       pointer-events: none;
       z-index: 1;
@@ -52,11 +94,11 @@
       min-height: 100vh;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 44px 40px;
+      padding: 26px 40px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 40px;
+      gap: 20px;
     }
 
     .topbar {
@@ -75,17 +117,19 @@
       gap: 8px;
       padding: 8px 14px;
       border-radius: 8px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--bg-panel);
       color: var(--ink-1);
       text-decoration: none;
       font-family: var(--font-mono);
       font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
       transition: transform 180ms var(--ease-out), border-color 180ms ease;
     }
 
     .back-link:hover {
-      border-color: var(--gold-bright);
+      border-color: var(--orange-solid);
       transform: translateX(-2px);
     }
 
@@ -94,9 +138,10 @@
     .route-tag {
       font-family: var(--font-mono);
       font-size: 11px;
+      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--gold-light);
+      color: var(--orange-deep);
     }
 
     .hero {
@@ -110,14 +155,15 @@
       gap: 10px;
       padding: 6px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: rgba(212, 165, 55, 0.08);
+      border: 1.5px solid var(--border);
+      background: #FFF7ED;
       font-family: var(--font-mono);
       font-size: 11px;
+      font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--gold-light);
-      margin-bottom: 24px;
+      color: var(--orange-deep);
+      margin-bottom: 14px;
       opacity: 0;
       transform: translateY(10px);
       animation: fadeUp 500ms var(--ease-out) 160ms forwards;
@@ -138,11 +184,11 @@
 
     .title {
       font-family: var(--font-display);
-      font-size: clamp(38px, 5.8vw, 66px);
+      font-size: clamp(36px, 4.8vw, 58px);
       font-weight: 700;
       line-height: 1.04;
       letter-spacing: -0.035em;
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
 
     .mask {
@@ -161,7 +207,7 @@
     .mask:nth-child(2) > span { animation-delay: 320ms; }
 
     .gold-shimmer {
-      background: linear-gradient(100deg, var(--gold-light) 0%, var(--gold-bright) 50%, var(--gold-light) 100%);
+      background: linear-gradient(100deg, #9A3412 0%, #EA580C 42%, #D97706 72%, #9A3412 100%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -174,11 +220,11 @@
     }
 
     .subtitle {
-      font-size: 17px;
-      line-height: 1.65;
+      font-size: 16px;
+      line-height: 1.6;
       color: var(--ink-2);
       max-width: 640px;
-      margin-bottom: 34px;
+      margin-bottom: 22px;
       opacity: 0;
       transform: translateY(12px);
       animation: fadeUp 600ms var(--ease-out) 440ms forwards;
@@ -189,7 +235,7 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(84px, 118px));
       gap: 12px;
-      margin-bottom: 34px;
+      margin-bottom: 22px;
       opacity: 0;
       transform: translateY(12px);
       animation: fadeUp 600ms var(--ease-out) 520ms forwards;
@@ -197,17 +243,18 @@
 
     .cd-box {
       background: var(--bg-panel);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 16px 14px;
+      box-shadow: var(--card-shadow);
     }
 
     .cd-num {
       font-family: var(--font-mono);
       font-size: 28px;
-      font-weight: 600;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: var(--gold-light);
+      color: var(--orange-solid);
       line-height: 1;
     }
 
@@ -225,7 +272,7 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 14px;
-      margin-bottom: 34px;
+      margin-bottom: 22px;
       opacity: 0;
       transform: translateY(12px);
       animation: fadeUp 600ms var(--ease-out) 600ms forwards;
@@ -234,14 +281,16 @@
     .pillar {
       padding: 16px 18px;
       background: var(--bg-panel);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 10px;
+      box-shadow: var(--card-shadow);
     }
 
     .pillar-k {
       font-family: var(--font-mono);
       font-size: 10.5px;
-      color: var(--gold-bright);
+      font-weight: 600;
+      color: var(--orange-deep);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 6px;
@@ -268,17 +317,18 @@
       gap: 8px;
       padding: 12px 20px;
       border-radius: 9px;
-      background: var(--gold-bright);
-      color: #12100E;
+      background: var(--orange-grad);
+      color: #FFFFFF;
       font-family: var(--font-display);
       font-size: 13.5px;
       font-weight: 700;
       text-decoration: none;
-      transition: transform 180ms var(--ease-out), background-color 180ms ease;
+      box-shadow: 0 12px 24px -8px rgba(154, 52, 18, 0.35);
+      transition: transform 180ms var(--ease-out), filter 180ms ease;
     }
 
     .btn-gold:hover {
-      background: var(--gold-light);
+      filter: brightness(1.06);
       transform: translateY(-2px);
     }
 
@@ -290,18 +340,19 @@
       gap: 8px;
       padding: 12px 20px;
       border-radius: 9px;
-      border: 1px solid var(--border-strong);
-      background: transparent;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
       color: var(--ink-1);
       font-family: var(--font-display);
       font-size: 13.5px;
       font-weight: 600;
       text-decoration: none;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
       transition: transform 180ms var(--ease-out), border-color 180ms ease;
     }
 
     .btn-ghost:hover {
-      border-color: var(--gold-light);
+      border-color: var(--orange-solid);
       transform: translateY(-2px);
     }
 
@@ -352,12 +403,14 @@
   </style>
 </head>
 <body>
+  <div class="bg-dots" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
   <div class="frame-line" aria-hidden="true"></div>
 
   <div class="wrap">
     <header class="topbar">
       <a class="back-link" href="../">&#8592; Back to Portal</a>
-      <span class="route-tag">CSP650 · Final Exhibition · Dec W4</span>
+      <span class="route-tag">CSP650 · Final Exhibition · 6 Jan 2027</span>
     </header>
 
     <main class="hero">
@@ -417,13 +470,13 @@
 
     <footer class="foot">
       <span>Muhammad Amir Hakim Bin Noorzah (2025159215) · Supervisor: Madam Fauziah binti Ahmad</span>
-      <span>Target Release: Final Exhibition Week (Dec 2026)</span>
+      <span>Target Release: 6 January 2027 · Final Exhibition</span>
     </footer>
   </div>
 
   <script>
     (function () {
-      const target = new Date('2026-12-24T09:00:00+08:00').getTime();
+      const target = new Date('2027-01-06T09:00:00+08:00').getTime();
       const dEl = document.getElementById('cdDays');
       const hEl = document.getElementById('cdHours');
       const mEl = document.getElementById('cdMins');
