@@ -451,53 +451,23 @@ html, body {
 }
 
 /* ==========================================================================
-   SLIDE 01 - REVAMPED EDITORIAL SPLIT-VAULT COVER
+   SLIDE 01 - EDITORIAL COVER (KINETIC TYPOGRAPHY + COMPACT DOSSIER)
    ========================================================================== */
-.cover-shell {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(360px, 0.82fr);
-  gap: clamp(24px, 3vw, 44px);
-  align-items: stretch;
-  position: relative;
-}
-
-.cover-left {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(6px, 1vh, 14px) 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.cover-watermark {
-  position: absolute;
-  right: -8px;
-  bottom: 54px;
-  font-family: var(--font-display);
-  font-size: clamp(92px, 10vw, 148px);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  color: rgba(138, 98, 18, 0.055);
-  line-height: 0.9;
-  pointer-events: none;
-  user-select: none;
-}
-
-.cover-badge-row {
+.cover-top-strip {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: clamp(10px, 1.4vh, 16px);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .cover-course-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
+  padding: 5px 12px;
   border-radius: 7px;
   background: var(--bg-anchor);
   color: var(--gold-light);
@@ -514,77 +484,118 @@ html, body {
   color: var(--text-3);
 }
 
-.cover-hero-copy {
-  margin: auto 0;
-  padding: 14px 0;
-  position: relative;
-  z-index: 1;
+.cover-shell {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(420px, 0.94fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: center;
+  padding: clamp(10px, 1.6vh, 20px) 0;
+}
+
+.cover-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2vh, 22px);
 }
 
 .cover-h1 {
   font-family: var(--font-display);
-  font-size: clamp(38px, 4.4vw, 62px);
+  font-size: clamp(38px, 4.3vw, 62px);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.04;
   letter-spacing: -0.038em;
   color: var(--text-1);
-  margin-bottom: 18px;
 }
 
-.cover-h1 .gold-word { color: var(--gold); }
+.cover-h1 .gold-shimmer-word {
+  background: linear-gradient(100deg, #7A540E 0%, #C89624 42%, #8A6212 62%, #D4A537 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldTextSweep 5.5s ease-in-out infinite;
+}
+
+@keyframes goldTextSweep {
+  0%, 100% { background-position: 0% center; }
+  50%      { background-position: 100% center; }
+}
+
+.cover-rule-draw {
+  width: 96px;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 720ms var(--ease-out) 260ms;
+}
+
+.slide.active .cover-rule-draw {
+  transform: scaleX(1);
+}
 
 .cover-sub {
-  font-size: clamp(14.5px, 1.12vw, 17.5px);
+  font-size: clamp(14.5px, 1.12vw, 17px);
   line-height: 1.6;
   color: var(--text-2);
-  max-width: 600px;
+  max-width: 590px;
 }
 
 .cover-highlights {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  position: relative;
-  z-index: 1;
 }
 
 .cover-hl {
-  background: var(--bg-elevated);
+  background: #FFFFFF;
   border: 1px solid var(--border);
+  border-top: 2.5px solid var(--gold-bright);
   border-radius: 10px;
-  padding: 11px 14px;
+  padding: 12px 14px;
+  transition: transform 200ms var(--ease-out), border-color 180ms ease;
+}
+
+.cover-hl:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
 }
 
 .cover-hl-num {
   font-family: var(--font-display);
-  font-size: clamp(18px, 1.55vw, 23px);
+  font-size: clamp(19px, 1.55vw, 24px);
   font-weight: 700;
-  color: var(--gold);
+  color: var(--text-1);
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
 }
+
+.cover-hl-num.em { color: var(--emerald); }
 
 .cover-hl-lbl {
   font-family: var(--font-mono);
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   color: var(--text-3);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
+/* Right Obsidian Dossier Card (Tight, Rich, Zero Empty Void) */
 .cover-vault {
   background: var(--bg-anchor);
   color: var(--anchor-ink);
-  border-radius: 18px;
-  padding: clamp(22px, 2.4vw, 32px);
+  border-radius: 16px;
+  padding: clamp(20px, 2.1vw, 28px);
   border: 1px solid rgba(184, 134, 27, 0.45);
-  box-shadow: 0 26px 52px -16px rgba(23, 21, 18, 0.34);
+  box-shadow: 0 26px 50px -16px rgba(23, 21, 18, 0.32);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  gap: 16px;
   position: relative;
   overflow: hidden;
 }
@@ -599,56 +610,25 @@ html, body {
   background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
 }
 
-.vault-profile {
-  display: flex;
-  flex-direction: column;
+.dossier-top {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
   align-items: center;
-  text-align: center;
-  padding-bottom: 18px;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--anchor-border);
 }
 
-.coin-stage {
-  perspective: 900px;
-  margin-bottom: 16px;
-}
-
-.presenter-coin {
+.portrait-frame {
   position: relative;
-  width: clamp(128px, 11vw, 158px);
-  height: clamp(128px, 11vw, 158px);
-  border-radius: 50%;
-  padding: 5px;
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-bright) 48%, #6B4A0A 100%);
-  box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.55);
-  cursor: zoom-in;
-  transform-style: preserve-3d;
-  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
-}
-
-.slide.active .presenter-coin {
-  animation: coinSpin360 1.45s cubic-bezier(0.22, 1, 0.36, 1) 260ms 1 both;
-}
-
-.presenter-coin:hover {
-  transform: rotateY(360deg) scale(1.04);
-  box-shadow: 0 18px 38px -8px rgba(184, 134, 27, 0.42);
-}
-
-@keyframes coinSpin360 {
-  0%   { transform: rotateY(0deg) scale(0.92); opacity: 0.2; }
-  45%  { opacity: 1; }
-  100% { transform: rotateY(360deg) scale(1); opacity: 1; }
-}
-
-.presenter-coin-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
+  width: 112px;
+  height: 132px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 2.5px solid var(--bg-anchor);
-  position: relative;
-  background: var(--bg-anchor);
+  border: 1.5px solid rgba(243, 229, 171, 0.55);
+  cursor: zoom-in;
+  background: #231F1B;
+  flex-shrink: 0;
 }
 
 .presenter-photo {
@@ -657,28 +637,32 @@ html, body {
   object-fit: cover;
   object-position: top center;
   display: block;
+  transition: transform 280ms var(--ease-out);
 }
 
-.coin-zoom-pill {
+.portrait-frame:hover .presenter-photo {
+  transform: scale(1.05);
+}
+
+.portrait-zoom {
   position: absolute;
-  bottom: 8px;
-  left: 50%;
-  transform: translateX(-50%) translateY(4px);
-  padding: 2px 8px;
-  border-radius: 99px;
-  background: rgba(23, 21, 18, 0.86);
+  bottom: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(23, 21, 18, 0.85);
   color: var(--gold-light);
   font-family: var(--font-mono);
   font-size: 9.5px;
-  white-space: nowrap;
   opacity: 0;
-  transition: opacity 180ms ease, transform 180ms var(--ease-out);
+  transform: translateY(3px);
+  transition: opacity 160ms ease, transform 160ms var(--ease-out);
   pointer-events: none;
 }
 
-.presenter-coin:hover .coin-zoom-pill {
+.portrait-frame:hover .portrait-zoom {
   opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
 }
 
 .presenter-role {
@@ -692,10 +676,10 @@ html, body {
 
 .presenter-name {
   font-family: var(--font-display);
-  font-size: clamp(14px, 1.28vw, 18.5px);
+  font-size: clamp(13.5px, 1.18vw, 17px);
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--anchor-ink);
   white-space: nowrap;
 }
@@ -703,8 +687,8 @@ html, body {
 .presenter-id-pill {
   display: inline-block;
   margin-top: 8px;
-  padding: 4px 12px;
-  border-radius: 99px;
+  padding: 4px 10px;
+  border-radius: 6px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--anchor-border);
   font-family: var(--font-mono);
@@ -712,42 +696,77 @@ html, body {
   color: var(--anchor-muted);
 }
 
-.meta-list {
+.presenter-prog {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--anchor-muted);
+  line-height: 1.4;
+}
+
+.meta-grid-2 {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-top: 16px;
 }
 
 .meta-tile {
-  padding: 12px 15px;
+  padding: 13px 14px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--anchor-border);
 }
 
 .meta-tile.accent-tile {
-  background: rgba(184, 134, 27, 0.12);
-  border-color: rgba(243, 229, 171, 0.30);
+  background: rgba(184, 134, 27, 0.14);
+  border-color: rgba(243, 229, 171, 0.34);
 }
 
 .meta-item-k {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--anchor-muted);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .meta-item-v {
   font-family: var(--font-display);
-  font-size: clamp(14px, 1.12vw, 16.5px);
+  font-size: clamp(13px, 1vw, 14.8px);
   font-weight: 600;
+  line-height: 1.3;
   color: var(--anchor-ink);
 }
 
 .meta-item-v.gold-hi { color: var(--gold-light); }
+
+.dossier-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--anchor-border);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--anchor-muted);
+}
+
+.dossier-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #5EEAD4;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dossier-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2DD4BF;
+}
 
 /* ==========================================================================
    SLIDE 02 - BACKGROUND OF STUDY (ZERO DEAD SPACE)
@@ -2279,8 +2298,13 @@ html, body {
   .slide-head { flex-direction: column; align-items: flex-start; gap: 10px; }
   .slide-title { font-size: 22px; }
   .cover-h1 { font-size: 32px; }
+  .cover-top-strip { flex-direction: column; align-items: flex-start; gap: 6px; }
   .cover-highlights { grid-template-columns: 1fr; }
-  .presenter-name { font-size: 14.5px; }
+  .dossier-top { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; }
+  .portrait-frame { width: 88px; height: 104px; }
+  .presenter-name { font-size: 13px; white-space: normal; }
+  .meta-grid-2 { grid-template-columns: 1fr; }
+  .dossier-foot { flex-direction: column; align-items: flex-start; }
 
   .stat-row { grid-template-columns: 96px 1fr; padding: 14px; gap: 12px; }
   .scope-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
