@@ -49,42 +49,64 @@
       <section class="slide active" data-section="01 · Cover"
         data-notes="Assalamualaikum and greetings Dr. Mas. Today I am sharing my CSP650 project progress for the Gold Investment Guide System for Public Gold Dealers, supervised by Madam Fauziah binti Ahmad. I will walk briefly through the background, objectives, revamped LR and methodology before highlighting my Chapter 4 findings, AI validation journey and current state.">
         <div class="slide-inner">
-          <div class="cover-top-strip stagger" data-d="1">
-            <span class="cover-course">CSP650 · Project Progress Presentation</span>
-            <span class="cover-date">December 2026 · 15 Minutes</span>
-          </div>
+          <div class="cover-shell">
+            <div class="cover-left">
+              <div class="cover-watermark" aria-hidden="true">Au 999.9</div>
 
-          <div class="cover-grid">
-            <div>
-              <h1 class="cover-h1">
-                <span class="reveal-line"><span>Gold Investment</span></span>
-                <span class="reveal-line"><span>Guide System for</span></span>
-                <span class="reveal-line"><span class="gold-word">Public Gold Dealers</span></span>
-              </h1>
-              <p class="cover-sub stagger" data-d="3">
-                A web-based decision support platform combining K-Nearest Neighbor (K-NN) Buy guidance with deterministic Spread and DCA Sell calculations to help dealers guide long-term physical gold investors.
-              </p>
+              <div class="cover-badge-row stagger" data-d="1">
+                <span class="cover-course-pill">CSP650 · Project Progress Presentation</span>
+                <span class="cover-date">December 2026 · 15 Minutes</span>
+              </div>
+
+              <div class="cover-hero-copy">
+                <h1 class="cover-h1">
+                  <span class="reveal-line"><span>Gold Investment</span></span>
+                  <span class="reveal-line"><span>Guide System for</span></span>
+                  <span class="reveal-line"><span class="gold-word">Public Gold Dealers</span></span>
+                </h1>
+                <p class="cover-sub stagger" data-d="3">
+                  A web-based decision support platform combining K-Nearest Neighbor (K-NN) Buy guidance with deterministic Spread and DCA Sell calculations to help dealers guide long-term physical gold investors.
+                </p>
+              </div>
+
+              <div class="cover-highlights stagger" data-d="4">
+                <div class="cover-hl">
+                  <div class="cover-hl-num">12,149</div>
+                  <div class="cover-hl-lbl">Gold Records (1980-2026)</div>
+                </div>
+                <div class="cover-hl">
+                  <div class="cover-hl-num">96.58%</div>
+                  <div class="cover-hl-lbl">K-NN (K=5) Verified</div>
+                </div>
+                <div class="cover-hl">
+                  <div class="cover-hl-num">9 Modules</div>
+                  <div class="cover-hl-lbl">UC1-UC9 System Scope</div>
+                </div>
+              </div>
             </div>
 
-            <aside class="cover-card stagger" data-d="4" aria-label="Presenter and evaluation details">
-              <div class="presenter-row">
-                <div class="presenter-photo-wrap" data-zoom-src="assets/amir-hakim.jpg" data-zoom-caption="Muhammad Amir Hakim Bin Noorzah (2025159215 · CDCS2666A)">
-                  <img class="presenter-photo" src="assets/amir-hakim.jpg" alt="Muhammad Amir Hakim Bin Noorzah" width="126" height="144" />
-                  <span class="zoom-hint">Zoom</span>
+            <aside class="cover-vault stagger" data-d="3" aria-label="Presenter and evaluation details">
+              <div class="vault-profile">
+                <div class="coin-stage">
+                  <div class="presenter-coin" data-zoom-src="assets/amir-hakim.jpg" data-zoom-caption="Muhammad Amir Hakim Bin Noorzah (2025159215 · CDCS2666A)">
+                    <div class="presenter-coin-inner">
+                      <img class="presenter-photo" src="assets/amir-hakim.jpg" alt="Muhammad Amir Hakim Bin Noorzah" width="158" height="158" />
+                      <span class="coin-zoom-pill">Click to zoom</span>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <div class="presenter-role">Presented By</div>
-                  <div class="presenter-name">Muhammad Amir Hakim Bin Noorzah</div>
-                  <div class="presenter-id">2025159215 · CDCS2666A</div>
-                </div>
+
+                <div class="presenter-role">Presented By</div>
+                <div class="presenter-name">Muhammad Amir Hakim Bin Noorzah</div>
+                <div class="presenter-id-pill">2025159215 · CDCS2666A</div>
               </div>
 
               <div class="meta-list">
-                <div>
+                <div class="meta-tile">
                   <div class="meta-item-k">Project Supervisor</div>
                   <div class="meta-item-v">Madam Fauziah binti Ahmad</div>
                 </div>
-                <div>
+                <div class="meta-tile accent-tile">
                   <div class="meta-item-k">Presented To</div>
                   <div class="meta-item-v gold-hi">Ts. Dr. Maslina Binti Abdul Aziz</div>
                 </div>
@@ -94,7 +116,7 @@
 
           <div class="slide-foot stagger" data-d="5">
             <span>Stakeholder: Cik Izzati Safiah · Authorized Public Gold Dealer (Relau Branch)</span>
-            <span>Use &#8592; &#8594; keys · Click any diagram to zoom</span>
+            <span>Use &#8592; &#8594; keys · Hover portrait for 360&#176; spin · Click any visual to zoom</span>
           </div>
         </div>
       </section>
@@ -287,7 +309,7 @@
            SLIDE 04: LITERATURE REVIEW (1/2) - KNN & PROTOTYPING JUSTIFICATION
            =============================================================== -->
       <section class="slide" data-section="04 · Literature Review (1/2)"
-        data-notes="I revamped my Chapter 2 Literature Review directly around the two core choices in my project: K-Nearest Neighbor (K-NN) and System Prototyping. For K-NN, Hadi et al. (2025) achieved 85.85% baseline accuracy at K=3 generating direct investment signals rather than price regression, while Rodriguez-Serrano et al. (2024) explained that because non-parametric K-NN cannot tune a loss function, increasing K is the primary way to improve estimation quality on larger datasets. That is why I selected K=5. For SDLC, Prototyping fits unclear initial requirements and solo development better than Waterfall or team-based Scrum Agile (Senarath, 2021; Samir, 2025).">
+        data-notes="I revamped my Chapter 2 Literature Review directly around the two core choices in my project: K-Nearest Neighbor (K-NN) and System Prototyping. For K-NN, Hadi et al. (2025) achieved 85.85% baseline accuracy at K=3 generating direct investment signals rather than price regression, while Rodriguez-Serrano et al. (2024) explained that because non-parametric K-NN cannot tune a loss function, increasing K is the primary way to improve estimation quality on larger datasets. That is why I selected K=5. For SDLC, Prototyping fits unclear initial requirements and remains flexible without rigid team roles required by Scrum Agile (Senarath, 2021; Samir, 2025).">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -330,13 +352,13 @@
               <div class="lr-pillar proto-pillar stagger" data-d="2">
                 <div class="lr-head-row">
                   <h3 class="lr-choice-title">Selected Methodology: System Prototyping</h3>
-                  <span class="pill pill-good">Solo FYP Fit</span>
+                  <span class="pill pill-good">Flexible</span>
                 </div>
 
                 <div class="lr-point-list">
                   <div class="lr-point">
                     <span class="lr-cite">Senarath (2021)</span>
-                    Best when initial requirements are unclear and for interactive web systems with multiple forms and screens. Flexible for <strong>solo development</strong> whereas Scrum Agile requires a Scrum Master, Product Owner and Cross-Functional Team.
+                    Best when initial requirements are unclear and for interactive web systems with multiple forms and screens. Remains <strong>flexible</strong> without fixed team structures whereas Scrum Agile requires a Scrum Master, Product Owner and Cross-Functional Team.
                   </div>
 
                   <div class="lr-point">
@@ -344,14 +366,14 @@
                     Adopted Prototyping for iterative refinement and user-centered design in web gold prediction systems requiring continuous feedback.
                   </div>
 
-                  <div class="table-scroll" style="margin-top: auto;">
+                  <div class="table-scroll" style="flex: 0 0 auto;">
                     <table class="clean-table">
                       <thead>
                         <tr>
                           <th>SDLC Model (Samir, 2025)</th>
                           <th>Unclear Req.</th>
                           <th>Short Timeline</th>
-                          <th>Solo Fit</th>
+                          <th>Flexibility</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -359,7 +381,7 @@
                           <td><strong>Waterfall</strong></td>
                           <td><span class="pill pill-bad">Poor</span></td>
                           <td><span class="pill pill-bad">Poor</span></td>
-                          <td>Low</td>
+                          <td>Rigid</td>
                         </tr>
                         <tr>
                           <td><strong>Agile (Scrum)</strong></td>
@@ -371,7 +393,7 @@
                           <td class="col-hi"><strong>Prototyping</strong></td>
                           <td class="col-hi"><span class="pill pill-gold">Excellent</span></td>
                           <td class="col-hi"><span class="pill pill-gold">Excellent</span></td>
-                          <td class="col-hi">Flexible Solo</td>
+                          <td class="col-hi">Flexible</td>
                         </tr>
                       </tbody>
                     </table>
@@ -382,7 +404,7 @@
           </div>
 
           <div class="slide-foot">
-            <span>Direct Chapter 2 Justification: K-NN (K=5) for transparent Buy guidance · Prototyping for iterative solo development</span>
+            <span>Direct Chapter 2 Justification: K-NN (K=5) for transparent Buy guidance · Prototyping for flexible iterative development</span>
             <span>Chapter 2.5 &amp; 2.6</span>
           </div>
         </div>
@@ -405,7 +427,7 @@
           </div>
 
           <div class="slide-body">
-            <div class="table-card stagger" data-d="1" style="flex: 1;">
+            <div class="table-card fill-table stagger" data-d="1" style="flex: 1;">
               <div class="table-scroll">
                 <table class="clean-table">
                   <thead>
@@ -538,7 +560,7 @@
           </div>
 
           <div class="slide-body">
-            <div class="table-card stagger" data-d="1" style="flex: 1; padding: 14px;">
+            <div class="table-card fill-table stagger" data-d="1" style="flex: 1; padding: 14px;">
               <div class="table-scroll">
                 <table class="report-table">
                   <thead>
@@ -694,7 +716,7 @@
           </div>
 
           <div class="slide-body">
-            <div class="table-card stagger" data-d="1" style="flex: 1; padding: 14px;">
+            <div class="table-card fill-table stagger" data-d="1" style="flex: 1; padding: 14px;">
               <div class="table-scroll">
                 <table class="report-table">
                   <thead>

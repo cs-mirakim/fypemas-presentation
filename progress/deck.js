@@ -244,16 +244,48 @@
   fullscreenBtn.addEventListener('click', toggleFullscreen);
   exportPdfBtn.addEventListener('click', () => window.print());
 
-  /* ── 6. Lightbox Zoom for Any Image / Diagram / Gantt ───────────────── */
+  /* ── 6. Lightbox Zoom + Zero-Flash Preloader ────────────────────────── */
+  const preloadedUrls = new Set();
+
+  function preloadZoomAssets() {
+    document.querySelectorAll('[data-zoom-src]').forEach((el) => {
+      const url = el.dataset.zoomSrc;
+      if (url && !preloadedUrls.has(url)) {
+        preloadedUrls.add(url);
+        const img = new Image();
+        img.src = url;
+      }
+    });
+  }
+
+  let activeLightboxToken = 0;
+
   function openLightbox(src, caption) {
-    lightboxImg.src = src;
+    const token = ++activeLightboxToken;
+    lightboxImg.classList.remove('loaded');
+    lightboxImg.removeAttribute('src');
     lightboxImg.alt = caption || 'Zoomed visual';
     lightboxCaption.textContent = caption || '';
     lightbox.classList.add('open');
+
+    const loader = new Image();
+    loader.onload = () => {
+      if (token !== activeLightboxToken) return;
+      lightboxImg.src = src;
+      requestAnimationFrame(() => lightboxImg.classList.add('loaded'));
+    };
+    loader.onerror = () => {
+      if (token !== activeLightboxToken) return;
+      lightboxImg.src = src;
+      lightboxImg.classList.add('loaded');
+    };
+    loader.src = src;
   }
 
   function closeLightbox() {
+    activeLightboxToken++;
     lightbox.classList.remove('open');
+    lightboxImg.classList.remove('loaded');
   }
 
   document.querySelectorAll('[data-zoom-src]').forEach((el) => {
@@ -261,6 +293,8 @@
       openLightbox(el.dataset.zoomSrc, el.dataset.zoomCaption || '');
     });
   });
+
+  window.addEventListener('load', preloadZoomAssets);
 
   lightboxClose.addEventListener('click', closeLightbox);
   lightbox.addEventListener('click', (e) => {
