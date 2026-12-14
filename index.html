@@ -10,22 +10,22 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-stage: #EAE5DC;
-      --bg-surface: #FAF8F3;
-      --bg-elevated: #F1ECE2;
-      --bg-anchor: #171512;
-      --anchor-ink: #FAF8F3;
-      --anchor-muted: #B8B1A3;
-      --border: #D8D0C1;
-      --border-strong: #B6AC9A;
-      --text-1: #171512;
-      --text-2: #524C43;
-      --text-3: #635C52;
-      --gold: #8A6212;
-      --gold-bright: #B8861B;
-      --gold-light: #F3E5AB;
-      --gold-10: rgba(138, 98, 18, 0.10);
-      --gold-20: rgba(138, 98, 18, 0.20);
+      --bg-stage: #F1F5F9;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F8FAFC;
+      --bg-anchor: #0F172A;
+      --anchor-ink: #F8FAFC;
+      --anchor-muted: #94A3B8;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-1: #0F172A;
+      --text-2: #334155;
+      --text-3: #64748B;
+      --gold: #9A6B11;
+      --gold-bright: #C89624;
+      --gold-light: #FDE68A;
+      --gold-10: rgba(200, 150, 36, 0.10);
+      --gold-20: rgba(200, 150, 36, 0.22);
       --emerald: #0F766E;
       --emerald-10: rgba(15, 118, 110, 0.12);
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -40,6 +40,11 @@
     html, body {
       min-height: 100%;
       background-color: var(--bg-stage);
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.065) 1.15px, transparent 1.15px),
+        radial-gradient(rgba(200, 150, 36, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
       color: var(--text-1);
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;

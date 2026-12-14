@@ -295,7 +295,11 @@
   }
 
   fullscreenBtn.addEventListener('click', toggleFullscreen);
-  exportPdfBtn.addEventListener('click', () => window.print());
+  exportPdfBtn.addEventListener('click', () => {
+    toggleSidebar(false);
+    toggleNotes(false);
+    setTimeout(() => window.print(), 80);
+  });
 
   /* ── 6. Lightbox Zoom + Zero-Flash Preloader ────────────────────────── */
   const preloadedUrls = new Set();
