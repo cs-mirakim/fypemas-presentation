@@ -1053,6 +1053,32 @@ body.sidebar-open .sidebar-backdrop {
   align-items: center;
 }
 
+.story-step.step-sol {
+  background: var(--bg-anchor-grad);
+  border-color: transparent;
+  color: var(--anchor-ink);
+  box-shadow: 0 14px 28px -10px rgba(154, 52, 18, 0.28);
+}
+
+.story-step.step-sol .step-num {
+  background: #FFFFFF;
+  border-color: transparent;
+  color: #9A3412;
+  font-weight: 700;
+}
+
+.story-step.step-sol .step-title {
+  color: #FFFFFF;
+}
+
+.story-step.step-sol .step-desc {
+  color: var(--anchor-muted);
+}
+
+.story-step.step-sol .step-desc strong {
+  color: #FFFFFF;
+}
+
 .step-num {
   font-family: var(--font-mono);
   font-size: 13px;
