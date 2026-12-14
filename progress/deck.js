@@ -1,19 +1,14 @@
 /* ==========================================================================
    CSP650 Progress Deck Engine
-   - Responsive 1280x720 stage scaler
-   - Directional morph transitions + keyboard/touch navigation + URL hash sync
+   - Full-viewport responsive navigation + keyboard/touch swipe + URL hash sync
    - Tabular count-up numbers on slide entry
    - 15:00 countdown timer, Speaker Notes [S], Fullscreen [F], Lightbox zoom
-   - Interactive Prototype Evolution tab switcher (Slide 10)
+   - Interactive Prototype Evolution tab switcher
    ========================================================================== */
 
 (function () {
-  const STAGE_W = 1280;
-  const STAGE_H = 720;
-
   const slides = Array.from(document.querySelectorAll('.slide'));
   const total = slides.length;
-  const stageWrap = document.getElementById('stageWrap');
   const viewport = document.getElementById('viewport');
   const progressFill = document.getElementById('progressFill');
   const slideCounter = document.getElementById('slideCounter');
@@ -38,21 +33,7 @@
 
   let currentIndex = 0;
 
-  /* ── 1. Responsive 1280x720 Auto-Scaler ─────────────────────────────── */
-  function fitStage() {
-    if (!viewport || !stageWrap) return;
-    const padX = window.innerWidth < 640 ? 12 : 32;
-    const padY = window.innerWidth < 640 ? 12 : 28;
-    const availW = Math.max(320, viewport.clientWidth - padX);
-    const availH = Math.max(240, viewport.clientHeight - padY);
-    const scale = Math.min(availW / STAGE_W, availH / STAGE_H, 1.35);
-    stageWrap.style.transform = `scale(${scale.toFixed(4)})`;
-  }
-
-  window.addEventListener('resize', fitStage);
-  fitStage();
-
-  /* ── 2. Count-Up Animation for Numeric Metrics ──────────────────────── */
+  /* ── 1. Count-Up Animation for Numeric Metrics ──────────────────────── */
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function animateCounters(slideEl) {
@@ -93,7 +74,7 @@
     });
   }
 
-  /* ── 3. Slide Navigation with Directional Morph ─────────────────────── */
+  /* ── 2. Slide Navigation with Directional Morph ─────────────────────── */
   const pad2 = (n) => String(n).padStart(2, '0');
 
   function updateNotes(slideEl, idx) {
@@ -112,10 +93,11 @@
       if (i === nextIdx) {
         if (goingBack) {
           s.classList.add('from-left');
-          void s.offsetWidth; // trigger directional start before activating
+          void s.offsetWidth;
         }
         s.classList.add('active');
         s.classList.remove('from-left');
+        s.scrollTop = 0;
       } else if (i < nextIdx) {
         s.classList.add('from-left');
       }
@@ -174,22 +156,32 @@
     }
   });
 
-  /* Touch swipe navigation */
+  /* Touch swipe navigation (ignores horizontal table scrolls) */
   let touchX = null;
+  let touchY = null;
+  let insideScrollTable = false;
+
   viewport.addEventListener('touchstart', (e) => {
-    if (e.touches.length === 1) touchX = e.touches[0].clientX;
+    if (e.touches.length === 1) {
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+      insideScrollTable = Boolean(e.target.closest('.table-scroll'));
+    }
   }, { passive: true });
+
   viewport.addEventListener('touchend', (e) => {
-    if (touchX === null) return;
+    if (touchX === null || insideScrollTable) return;
     const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
     touchX = null;
-    if (Math.abs(dx) > 55) {
+    touchY = null;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       if (dx < 0) goTo(currentIndex + 1);
       else goTo(currentIndex - 1);
     }
   }, { passive: true });
 
-  /* ── 4. Speaker Notes Drawer ────────────────────────────────────────── */
+  /* ── 3. Speaker Notes Drawer ────────────────────────────────────────── */
   function toggleNotes(force) {
     const willOpen = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('open');
     notesDrawer.classList.toggle('open', willOpen);
@@ -199,7 +191,7 @@
   notesBtn.addEventListener('click', () => toggleNotes());
   notesClose.addEventListener('click', () => toggleNotes(false));
 
-  /* ── 5. 15-Minute Countdown Timer ───────────────────────────────────── */
+  /* ── 4. 15-Minute Countdown Timer ───────────────────────────────────── */
   const TOTAL_SECS = 15 * 60;
   let remaining = TOTAL_SECS;
   let timerId = null;
@@ -240,7 +232,7 @@
 
   renderTimer();
 
-  /* ── 6. Fullscreen & Export PDF ─────────────────────────────────────── */
+  /* ── 5. Fullscreen & Export PDF ─────────────────────────────────────── */
   function toggleFullscreen() {
     if (!document.fullscreenElement) {
       document.documentElement.requestFullscreen?.().catch(() => {});
@@ -252,7 +244,7 @@
   fullscreenBtn.addEventListener('click', toggleFullscreen);
   exportPdfBtn.addEventListener('click', () => window.print());
 
-  /* ── 7. Lightbox Zoom for Any Image / Diagram / Gantt ───────────────── */
+  /* ── 6. Lightbox Zoom for Any Image / Diagram / Gantt ───────────────── */
   function openLightbox(src, caption) {
     lightboxImg.src = src;
     lightboxImg.alt = caption || 'Zoomed visual';
@@ -275,7 +267,7 @@
     if (e.target === lightbox) closeLightbox();
   });
 
-  /* ── 8. Interactive Prototype Tab Switcher (Slide 10) ───────────────── */
+  /* ── 7. Interactive Prototype Tab Switcher ──────────────────────────── */
   const protoTabs = Array.from(document.querySelectorAll('.proto-tab'));
   const protoStage = document.getElementById('protoStage');
   const protoImg = document.getElementById('protoImg');
@@ -302,8 +294,13 @@
     });
   });
 
-  /* ── 9. Initial Route Load (#slide-N) ───────────────────────────────── */
-  const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
-  const initialSlide = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
-  goTo(initialSlide, false);
+  /* ── 8. Initial Route Load & Browser Back/Forward (#slide-N) ────────── */
+  function syncFromHash() {
+    const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+    const idx = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
+    goTo(idx, false);
+  }
+
+  window.addEventListener('hashchange', syncFromHash);
+  syncFromHash();
 })();

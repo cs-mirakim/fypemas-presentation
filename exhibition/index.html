@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coming Soon — FYP Final Exhibition Showcase</title>
+  <title>Coming Soon - FYP Final Exhibition Showcase</title>
   <meta name="description" content="Final Exhibition Showcase teaser for Gold Investment Guide System for Public Gold Dealers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -329,9 +329,14 @@
 
     @media (max-width: 780px) {
       .frame-line { inset: 8px; }
-      .wrap { padding: 28px 22px; }
+      .wrap { padding: 24px 18px; gap: 28px; }
+      .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
       .pillars { grid-template-columns: 1fr; }
-      .countdown { grid-template-columns: repeat(4, 1fr); }
+      .countdown { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .cd-box { padding: 12px 8px; text-align: center; }
+      .cd-num { font-size: 22px; }
+      .actions { flex-direction: column; }
+      .btn-gold, .btn-ghost { justify-content: center; width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -396,11 +401,11 @@
         </div>
         <div class="pillar">
           <div class="pillar-k">02 · Zero-Edit Parser</div>
-          <div class="pillar-v">Live PDF GAP invoice parsing, deterministic 8% spread &amp; DCA break-even simulation, and A4 statements.</div>
+          <div class="pillar-v">Live PDF GAP invoice parsing, deterministic 8% spread &amp; DCA break-even simulation and A4 statements.</div>
         </div>
         <div class="pillar">
           <div class="pillar-k">03 · Full Validation</div>
-          <div class="pillar-v">Complete Iteration 2 stakeholder validation results, final SRS/SDD architecture, and live Vercel demo.</div>
+          <div class="pillar-v">Complete Iteration 2 stakeholder validation results, final SRS/SDD architecture and live Vercel demo.</div>
         </div>
       </div>
 
