@@ -10,22 +10,22 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-stage: #E6EBF2;
+      --bg-stage: #F4F5F7;
       --bg-surface: #FFFFFF;
-      --bg-elevated: #F8FAFC;
+      --bg-elevated: #FAF8F6;
       --bg-anchor: #B8420E;
       --anchor-ink: #FFFFFF;
       --anchor-muted: #FFEDD5;
-      --border: #CBD5E1;
-      --border-strong: #94A3B8;
+      --border: rgba(234, 88, 12, 0.28);
+      --border-strong: rgba(194, 65, 12, 0.48);
       --text-1: #0F172A;
       --text-2: #334155;
       --text-3: #64748B;
-      --gold: #A16207;
-      --gold-bright: #D97706;
+      --gold: #B45309;
+      --gold-bright: #EA580C;
       --gold-light: #FEF08A;
-      --gold-10: rgba(200, 150, 36, 0.10);
-      --gold-20: rgba(200, 150, 36, 0.22);
+      --gold-10: rgba(234, 88, 12, 0.10);
+      --gold-20: rgba(234, 88, 12, 0.24);
       --emerald: #0F766E;
       --emerald-10: rgba(15, 118, 110, 0.12);
       --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -41,10 +41,12 @@
       min-height: 100%;
       background-color: var(--bg-stage);
       background-image:
-        radial-gradient(rgba(15, 23, 42, 0.065) 1.15px, transparent 1.15px),
-        radial-gradient(rgba(200, 150, 36, 0.12) 1px, transparent 1px);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
+        radial-gradient(circle at 86% 12%, rgba(249, 115, 22, 0.16), transparent 40%),
+        radial-gradient(circle at 10% 88%, rgba(234, 88, 12, 0.12), transparent 42%),
+        radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(234, 88, 12, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+      background-position: 0 0, 0 0, 0 0, 12px 12px;
       color: var(--text-1);
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
@@ -237,8 +239,9 @@
       gap: 16px;
       padding: 16px 20px;
       background: var(--bg-surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 12px;
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.07);
       max-width: 520px;
       opacity: 0;
       transform: translateY(12px);
@@ -295,10 +298,10 @@
     }
 
     .deck-card.primary {
-      background: var(--bg-anchor);
+      background: linear-gradient(145deg, #C2410C 0%, #9A3412 100%);
       color: var(--anchor-ink);
-      border: 1px solid rgba(184, 134, 27, 0.45);
-      box-shadow: 0 22px 44px -12px rgba(23, 21, 18, 0.24);
+      border: 1px solid rgba(254, 240, 138, 0.36);
+      box-shadow: 0 22px 44px -12px rgba(154, 52, 18, 0.28);
       padding: 28px 30px;
       animation: cardEnter 650ms var(--ease-out) 380ms forwards;
     }
@@ -306,7 +309,8 @@
     .deck-card.secondary {
       background: var(--bg-surface);
       color: var(--text-1);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.07);
       padding: 24px 30px;
       animation: cardEnter 650ms var(--ease-out) 500ms forwards;
     }
@@ -379,9 +383,9 @@
     }
 
     .status-ready {
-      background: rgba(15, 118, 110, 0.22);
-      color: #5EEAD4;
-      border: 1px solid rgba(94, 234, 212, 0.28);
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.34);
     }
 
     .status-soon {

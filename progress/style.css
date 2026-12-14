@@ -4,9 +4,9 @@
    ========================================================================== */
 
 :root {
-  --bg-stage: #E6EBF2;
+  --bg-stage: #F4F5F7;
   --bg-surface: #FFFFFF;
-  --bg-elevated: #F8FAFC;
+  --bg-elevated: #FAF8F6;
   --bg-anchor: #B8420E;
   --bg-anchor-grad: linear-gradient(145deg, #C2410C 0%, #9A3412 100%);
   --anchor-surface: rgba(255, 255, 255, 0.13);
@@ -14,28 +14,28 @@
   --anchor-ink: #FFFFFF;
   --anchor-muted: #FFEDD5;
 
-  --border: #CBD5E1;
-  --border-subtle: #DCE3EC;
-  --border-strong: #94A3B8;
-  --card-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --border: rgba(234, 88, 12, 0.28);
+  --border-subtle: rgba(234, 88, 12, 0.14);
+  --border-strong: rgba(194, 65, 12, 0.48);
+  --card-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(194, 65, 12, 0.06);
 
   --text-1: #0F172A;
   --text-2: #334155;
   --text-3: #64748B;
 
-  --gold: #A16207;
-  --gold-bright: #D97706;
+  --gold: #B45309;
+  --gold-bright: #EA580C;
   --gold-light: #FEF08A;
-  --gold-soft: rgba(217, 119, 6, 0.12);
-  --gold-line: rgba(217, 119, 6, 0.36);
+  --gold-soft: rgba(234, 88, 12, 0.10);
+  --gold-line: rgba(234, 88, 12, 0.30);
 
   --emerald: #0F766E;
-  --emerald-soft: rgba(15, 118, 110, 0.11);
-  --emerald-line: rgba(15, 118, 110, 0.34);
+  --emerald-soft: rgba(15, 118, 110, 0.10);
+  --emerald-line: rgba(15, 118, 110, 0.28);
 
   --rust: #B91C1C;
   --rust-soft: rgba(185, 28, 28, 0.09);
-  --rust-line: rgba(185, 28, 28, 0.28);
+  --rust-line: rgba(185, 28, 28, 0.26);
 
   --amber: #C2410C;
   --amber-soft: rgba(194, 65, 12, 0.10);
@@ -442,13 +442,14 @@ body.sidebar-open .sidebar-backdrop {
 }
 
 /* ── Full-Viewport Responsive Deck Stage + Animated Precision Texture ──── */
+/* ── Full-Viewport Frost White Matte Stage + Warm Orange Radial Overlay ─ */
 .viewport {
   position: fixed;
   top: 3px;
   left: var(--rail-w);
   right: 0;
   bottom: 0;
-  background: linear-gradient(160deg, #E8EDF4 0%, #F1F4F8 55%, #EAEFF5 100%);
+  background: linear-gradient(155deg, #F4F5F7 0%, #FFFFFF 52%, #F3F4F6 100%);
   overflow: hidden;
 }
 
@@ -457,24 +458,25 @@ body.sidebar-open .sidebar-backdrop {
   position: absolute;
   inset: -48px;
   background-image:
-    radial-gradient(rgba(15, 23, 42, 0.085) 1.15px, transparent 1.15px),
-    radial-gradient(rgba(194, 65, 12, 0.12) 1px, transparent 1px);
+    radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px),
+    radial-gradient(rgba(234, 88, 12, 0.13) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: 0 0, 12px 12px;
-  mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.9) 85%);
-  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.9) 85%);
+  mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.88) 86%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.88) 86%);
   pointer-events: none;
   z-index: 0;
-  animation: bullionGridDrift 26s linear infinite;
+  animation: bullionGridDrift 28s linear infinite;
 }
 
 .viewport::after {
   content: "";
   position: absolute;
-  inset: -12%;
+  inset: -14%;
   background:
-    radial-gradient(circle at 86% 14%, rgba(234, 88, 12, 0.085), transparent 38%),
-    radial-gradient(circle at 12% 88%, rgba(217, 119, 6, 0.07), transparent 40%);
+    radial-gradient(circle at 86% 12%, rgba(249, 115, 22, 0.17), transparent 40%),
+    radial-gradient(circle at 10% 88%, rgba(234, 88, 12, 0.13), transparent 42%),
+    radial-gradient(circle at 48% 50%, rgba(255, 247, 237, 0.65), transparent 65%);
   pointer-events: none;
   z-index: 0;
   animation: bullionHaloFloat 18s ease-in-out infinite alternate;
@@ -928,7 +930,6 @@ body.sidebar-open .sidebar-backdrop {
   padding: clamp(18px, 2vh, 24px) clamp(20px, 2vw, 26px);
   background: #FFFFFF;
   border: 1.5px solid var(--border);
-  border-left: 4px solid var(--amber);
   border-radius: 12px;
   box-shadow: var(--card-shadow);
 }
@@ -1020,18 +1021,14 @@ body.sidebar-open .sidebar-backdrop {
   padding: clamp(18px, 2vh, 24px) clamp(20px, 2vw, 26px);
   background: #FFFFFF;
   border: 1.5px solid var(--border);
-  border-left: 4px solid var(--gold-bright);
   border-radius: 12px;
   box-shadow: var(--card-shadow);
   align-items: center;
 }
 
-.story-step.step-gap { border-left-color: var(--rust); }
-
 .story-step.step-sol {
   background: #FFFFFF;
-  border: 1.5px solid var(--emerald-line);
-  border-left: 4px solid var(--emerald);
+  border: 1.5px solid var(--border-strong);
 }
 
 .step-num {
@@ -1041,14 +1038,16 @@ body.sidebar-open .sidebar-backdrop {
   width: 38px;
   height: 38px;
   border-radius: 9px;
-  background: var(--bg-elevated);
-  color: var(--text-1);
+  background: #FFF7ED;
+  border: 1px solid var(--border);
+  color: #9A3412;
   display: grid;
   place-items: center;
 }
 
 .step-sol .step-num {
-  background: var(--emerald);
+  background: var(--bg-anchor-grad);
+  border-color: transparent;
   color: #FFFFFF;
 }
 
@@ -1217,14 +1216,6 @@ body.sidebar-open .sidebar-backdrop {
   min-height: 0;
 }
 
-.lr-pillar.knn-pillar {
-  border-top: 3px solid var(--gold-bright);
-}
-
-.lr-pillar.proto-pillar {
-  border-top: 3px solid var(--emerald);
-}
-
 .lr-head-row {
   display: flex;
   align-items: center;
@@ -1338,17 +1329,17 @@ body.sidebar-open .sidebar-backdrop {
   letter-spacing: 0.06em;
   color: var(--text-1);
   padding: 11px 12px;
-  border-bottom: 2px solid var(--border-strong);
-  border-right: 1px solid var(--border);
-  background: #EFF3F8;
+  border-bottom: 1.5px solid var(--border-strong);
+  border-right: 1px solid #E2E8F0;
+  background: #F4F5F7;
 }
 
 .clean-table th:last-child { border-right: none; }
 
 .clean-table td {
   padding: 12px 12px;
-  border-bottom: 1.5px solid var(--border);
-  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1.5px solid #E2E8F0;
+  border-right: 1px solid #EEF2F6;
   color: var(--text-2);
   background: #FFFFFF;
   vertical-align: top;
@@ -1358,7 +1349,7 @@ body.sidebar-open .sidebar-backdrop {
 .clean-table td:last-child { border-right: none; }
 
 .clean-table tbody tr:nth-child(even) td {
-  background: #F6F8FB;
+  background: #F9FAFB;
 }
 
 .clean-table tr:last-child td { border-bottom: none; }
@@ -1367,8 +1358,12 @@ body.sidebar-open .sidebar-backdrop {
   background: #FFF7ED !important;
   color: var(--text-1);
   font-weight: 600;
-  border-left: 2.5px solid #EA580C;
-  border-bottom: 1.5px solid #FDBA74 !important;
+  border-bottom: 1.5px solid #FED7AA !important;
+}
+
+.clean-table th.col-hi,
+.clean-table td.col-hi:last-child:not(:first-child) {
+  border-left: 1px solid #FDBA74;
 }
 
 .clean-table tbody tr:nth-child(even) td.col-hi {
@@ -1382,7 +1377,7 @@ body.sidebar-open .sidebar-backdrop {
 .clean-table th.col-hi {
   background: #9A3412 !important;
   color: #FEF08A !important;
-  border-left: 2.5px solid #9A3412;
+  border-left: 1px solid #9A3412;
   border-bottom-color: #9A3412;
 }
 
@@ -1423,7 +1418,7 @@ body.sidebar-open .sidebar-backdrop {
   font-size: 13px;
   letter-spacing: 0.02em;
   padding: 8px 12px;
-  border-top: 2px solid var(--gold-bright);
+  border-top: 1.5px solid var(--border-strong);
 }
 
 .report-table .phase-cell {
@@ -1468,7 +1463,7 @@ body.sidebar-open .sidebar-backdrop {
   padding: 14px 16px;
   border-radius: 10px;
   background: var(--bg-elevated);
-  border-left: 3px solid var(--gold);
+  border: 1.5px solid var(--border);
   font-size: clamp(12.5px, 0.94vw, 13.8px);
   line-height: 1.52;
   color: var(--text-2);
@@ -2577,7 +2572,7 @@ body.sidebar-open .sidebar-backdrop {
     bottom: auto !important;
     width: 1440px !important;
     height: auto !important;
-    background: #EEF2F7 !important;
+    background: #F4F5F7 !important;
     overflow: visible !important;
   }
 
@@ -2594,7 +2589,7 @@ body.sidebar-open .sidebar-backdrop {
     min-height: 810px !important;
     max-height: 810px !important;
     overflow: hidden !important;
-    background: #EEF2F7 !important;
+    background: radial-gradient(circle at 88% 10%, rgba(255, 237, 213, 0.7), transparent 40%), #F4F5F7 !important;
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
