@@ -52,7 +52,7 @@
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
             <circle cx="12" cy="12" r="3"/>
           </svg>
-          <span>Q&amp;A (4)</span>
+          <span>Q&amp;A (5)</span>
         </button>
       </div>
       <nav id="slideNavList" class="slide-nav-list" aria-label="Slide index"></nav>
@@ -1371,7 +1371,7 @@
 
           <div class="slide-foot">
             <span>Q&amp;A Reference · Visual &amp; Theoretical Trail: Hadi et al. (2025) + Samir (2025) + Senarath (2021)</span>
-            <span>Appendix 1 of 4</span>
+            <span>Appendix 1 of 5</span>
           </div>
         </div>
       </section>
@@ -1471,20 +1471,136 @@
 
           <div class="slide-foot">
             <span>Click any textbook excerpt above to verify the exact primary source with supervisor or examiners</span>
-            <span>Appendix 2 of 4</span>
+            <span>Appendix 2 of 5</span>
           </div>
         </div>
       </section>
 
       <!-- ===============================================================
-           SLIDE 15: APPENDIX 03 - KNN BUY/HOLD SCOPE & 96.58% REALITY
+           SLIDE 15: APPENDIX 03 - FULL DATA PREPARATION, CLEANING & EVAL
            =============================================================== -->
-      <section class="slide" data-appendix="true" data-section="A3 · K-NN Deep Dive"
+      <section class="slide" data-appendix="true" data-section="A3 · Data & AI Pipeline"
+        data-notes="This appendix walks step by step through how all raw data was prepared, cleaned, converted, engineered and evaluated across scripts/seed_merged_data.ts and scripts/evaluate_knn.ts. I merged Kaggle 1980-Mar 2026 gold prices with 149-day Yahoo Finance GC=F gap data, dropped the first 50 NaN warm-up rows to obtain 12,149 chronological records, converted USD/oz to MYR/gram using (USD/oz * MYR Rate) / 31.1034768, engineered continuous RSI-14 and MACD(12,26,9) into 12,116 complete feature rows and ran four evaluations with strict train-only Min-Max scaling: Chronological 80/20 split (96.58%), 5-Fold CV (95.46%), 500-Day Walk-Forward (94.68% & MAPE 0.72%) and Altair AI Studio audit (96.57%).">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div>
+              <div class="kicker">Appendix 03 · Q&amp;A End-to-End Data &amp; ML Pipeline</div>
+              <h2 class="slide-title">
+                <span class="reveal-line"><span>From 3 Raw Sources to Data Cleaning, Feature Engineering &amp; Evaluation</span></span>
+              </h2>
+            </div>
+            <span class="slide-tag highlight">12,199 Raw &#8594; 12,149 Cleaned &#8594; 12,116 Feature Rows</span>
+          </div>
+
+          <div class="slide-body qa-appendix-grid">
+            <div class="flow5-ribbon stagger" data-d="1">
+              <div class="flow5-node">
+                <div class="flow5-k">Step 1 · Raw Merge</div>
+                <div class="flow5-t">3 Data Sources</div>
+                <div class="flow5-s">Merged Kaggle archive + Yahoo <code>GC=F</code> gap-fill (12,199 sorted points) + 3x daily PG live scraper.</div>
+              </div>
+              <div class="flow5-node">
+                <div class="flow5-k">Step 2 · Cleaning</div>
+                <div class="flow5-t">Warm-Up &amp; Unit Fix</div>
+                <div class="flow5-s">Dropped first 50 NaN rows (&#8594; 12,149) and converted <code>USD/oz</code> to <code>MYR/g</code> (&#247; 31.1034768).</div>
+              </div>
+              <div class="flow5-node">
+                <div class="flow5-k">Step 3 · Features</div>
+                <div class="flow5-t">Technical Indicators</div>
+                <div class="flow5-s">Generated continuous <strong>RSI-14</strong>, <strong>MACD (12,26,9)</strong> &amp; Signal &#8594; 12,116 valid rows.</div>
+              </div>
+              <div class="flow5-node">
+                <div class="flow5-k">Step 4 · Train/Test</div>
+                <div class="flow5-t">Label &amp; Min-Max</div>
+                <div class="flow5-s">Rule labels (<code>RSI&#8804;52</code> discount) + 80/20 chronological split; Min-Max fit on Train only.</div>
+              </div>
+              <div class="flow5-node hi">
+                <div class="flow5-k">Step 5 · Verified</div>
+                <div class="flow5-t">4-Way Evaluation</div>
+                <div class="flow5-s">96.58% Split · 95.46% 5-Fold CV · 94.68% 500d Walk-Forward · 96.57% Altair.</div>
+              </div>
+            </div>
+
+            <div class="etl-bottom-grid stagger" data-d="2">
+              <div class="table-card fill-table" style="padding: 13px 15px;">
+                <div class="card-label" style="margin-bottom: 8px;">
+                  <span>Implemented Pipeline Scripts &amp; Transformations</span>
+                  <span>Reproducible Codebase</span>
+                </div>
+                <div class="table-scroll">
+                  <table class="clean-table">
+                    <thead>
+                      <tr>
+                        <th style="width: 24%;">Stage</th>
+                        <th style="width: 44%;">Exact Rule / Formula Applied</th>
+                        <th class="col-hi" style="width: 32%;">Output &amp; Destination</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Merge &amp; Trim</strong></td>
+                        <td><code>seed_merged_data.ts</code> merges <code>gold_dataset.csv</code> + <code>gap_data.csv</code>, sorts by date &amp; slices <code>ROWS_TO_DROP = 50</code>.</td>
+                        <td class="col-hi">12,149 continuous sorted daily records (1980-2026)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Unit Conversion</strong></td>
+                        <td><code>(closeUsd * usdToMyrRate) / 31.1034768</code> rounded to 4 decimals (<code>MYR/gram</code>).</td>
+                        <td class="col-hi">Unified MYR/g scale matching Public Gold GAP</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Indicator Prep</strong></td>
+                        <td>Continuous <code>RSI-14</code> &amp; <code>MACD (12,26,9)</code> via <code>technicalindicators</code>; first 33 offset nulls excluded.</td>
+                        <td class="col-hi">12,116 complete rows seeded to <code>historical_prices</code></td>
+                      </tr>
+                      <tr>
+                        <td><strong>Live Sync &amp; Eval</strong></td>
+                        <td><code>app/api/scraper/sync</code> Cron (12:05 AM, 8 AM, 12 PM MYT) + <code>evaluate_knn.ts</code> benchmarked <code>K&#8712;[1..9]</code>.</td>
+                        <td class="col-hi"><code>K=5</code> selected: 96.58% Acc &amp; 0.72% MAPE</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="diff-list-panel">
+                <div class="card-label" style="margin-bottom: 0;">
+                  <span>Methodological Safeguards Built In</span>
+                  <span>Zero Data Leakage</span>
+                </div>
+                <div class="diff-items">
+                  <div class="diff-item">
+                    <strong>1. Strictly Chronological 80/20 Evaluation</strong>
+                    <span>Trained on older history (9,692 days) and tested strictly forward on unseen recent years (2,424 days) instead of random shuffling that leaks future prices.</span>
+                  </div>
+                  <div class="diff-item">
+                    <strong>2. Train-Only Min-Max Normalization Bounds</strong>
+                    <span>In both <code>lib/ml/knn.ts</code> and <code>evaluate_knn.ts</code>, feature min/max bounds are computed solely from training rows then clamped onto queries.</span>
+                  </div>
+                  <div class="diff-item">
+                    <strong>3. Production 500-Day Sliding Window Verification</strong>
+                    <span>Matches real Vercel production behavior across 2,424 live walk-forward days (<strong>94.68% Acc</strong>, <strong>MAE &#177;RM 2.51/g</strong>, <strong>MAPE 0.72%</strong>).</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Q&amp;A Reference · Full pipeline verifiable via scripts/seed_merged_data.ts &amp; scripts/evaluate_knn.ts</span>
+            <span>Appendix 3 of 5</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 16: APPENDIX 04 - KNN BUY/HOLD SCOPE & 96.58% REALITY
+           =============================================================== -->
+      <section class="slide" data-appendix="true" data-section="A4 · K-NN Deep Dive"
         data-notes="Two key technical questions are often asked about our K-NN engine. First, why remove SELL and predict only BUY and HOLD? Because in Public Gold GAP, selling depends on each individual downliner's weighted DCA purchase cost and spread (default 8%), not market price indicators alone. Two investors on the same day can have opposite optimal decisions: Investor A at RM450/g profits and should SELL while Investor B at RM618/g would realize a loss and should HOLD. Deterministic math in lib/pg/spread.ts handles SELL with zero prediction error. Second, does 96.58% mean the AI almost never makes mistakes? Honestly, no. That accuracy reflects how closely K-NN matches historical technical discount zones across 2,424 test days, where 14 False Positives and 69 False Negatives still occurred while live 500-day Walk-Forward accuracy is 94.68%. So K-NN serves strictly as a confidence-scored advisory aid for dealers rather than autonomous trading.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
-              <div class="kicker">Appendix 03 · Q&amp;A AI Model Defense</div>
+              <div class="kicker">Appendix 04 · Q&amp;A AI Model Defense</div>
               <h2 class="slide-title">
                 <span class="reveal-line"><span>Why K-NN Predicts BUY/HOLD Only &amp; What 96.58% Really Means</span></span>
               </h2>
@@ -1573,97 +1689,80 @@
 
           <div class="slide-foot">
             <span>Balanced Technical Defense: Clear domain separation + transparent acknowledgment of ML limitations</span>
-            <span>Appendix 3 of 4</span>
+            <span>Appendix 4 of 5</span>
           </div>
         </div>
       </section>
 
       <!-- ===============================================================
-           SLIDE 16: APPENDIX 04 - 3-SOURCE PIPELINE & INVOICE INTEGRITY
+           SLIDE 17: APPENDIX 05 - INVOICE PARSER MECHANISM & REAL SAMPLES
            =============================================================== -->
-      <section class="slide" data-appendix="true" data-section="A4 · Data & Parser"
-        data-notes="This appendix defends two technical data questions. First, how our 3-source gold price pipeline bridges Kaggle historical data (12,046 records from 1980 to March 2026) with Yahoo Finance GC=F futures (103 gap-fill records to August 2026) into 12,149 continuous daily records converted from USD/oz to MYR/gram (12,116 complete feature rows), then stays current via automated Public Gold scraping 3 times daily using Vercel Cron plus 30-second cache revalidation. Second, why manual editing is intentionally disabled on the GAP Invoice Parser: allowing manual edits to parsed weights or RM amounts could distort DCA cost and net profit calculations. Our parser extracts 7 attributes automatically via pdfjs-dist and Regex, blocks duplicates by reference number and only allows dealers to delete mismatched preview rows before permanent storage.">
+      <section class="slide" data-appendix="true" data-section="A5 · Invoice Parser Proof"
+        data-notes="Here is the detailed mechanism of our PDF Invoice Parser implemented in upload-invoice-modal.tsx alongside both real Public Gold receipt types I used to design and test the Regex rules. First, pdfjs-dist reads page 1 text directly in-browser (up to 10 PDFs per batch with /api/invoices/parse fallback). Second, our classifier detects whether the document is a Buyback Receipt (PV Red) or Purchase Proforma Invoice (Green). Third, tailored Regex extracts all 7 attributes with 0.0001g precision and normalizes dates to ISO YYYY-MM-DD. Fourth, duplicate Doc/Receipt numbers are rejected and manual editing is blocked to preserve official receipt authenticity. Notice on the right both real samples (with IC, telephone and bank account PII safely redacted and parsed Regex fields highlighted).">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
-              <div class="kicker">Appendix 04 · Q&amp;A Data Engineering &amp; Integrity</div>
+              <div class="kicker">Appendix 05 · Q&amp;A Receipt Automation Mechanism</div>
               <h2 class="slide-title">
-                <span class="reveal-line"><span>3-Source Gold Price Pipeline &amp; Invoice Parser Integrity Control</span></span>
+                <span class="reveal-line"><span>PDF Invoice Parser Pipeline, Integrity Control &amp; Official Samples</span></span>
               </h2>
             </div>
-            <span class="slide-tag emerald">12,149 Daily Records · Zero Manual Receipt Edit</span>
+            <span class="slide-tag emerald">pdfjs-dist + Regex · Purchase &amp; Buyback Proofs</span>
           </div>
 
           <div class="slide-body">
-            <div class="knn-qa-split">
-              <!-- Left Column: 3-Source Gold Price Pipeline -->
-              <div class="qa-col-card stagger" data-d="1">
+            <div class="parser-split">
+              <!-- Left: 4-Stage Parser Mechanism -->
+              <div class="qa-col-card stagger" data-d="1" style="padding: 13px 15px;">
                 <div class="lr-head-row">
-                  <h3 class="lr-choice-title">1. Continuous 3-Source Price Pipeline</h3>
-                  <span class="pill pill-gold">1980-Present</span>
+                  <h3 class="lr-choice-title">How the Parser Works (4 Stages)</h3>
+                  <span class="pill pill-gold">Max 10 PDFs/Batch</span>
                 </div>
 
-                <div class="pipeline-steps">
-                  <div class="pipe-row">
-                    <div class="pipe-badge">SOURCE 1<br />Kaggle</div>
-                    <div class="pipe-copy">
-                      <strong>Historical Archive (1980 to Mar 2026 · 12,046 records)</strong>
-                      <span>Provides long-term daily gold price benchmark in USD/Troy Ounce for structural market similarity across bull and bear cycles.</span>
-                    </div>
+                <div class="parser-stages">
+                  <div class="parser-stage">
+                    <strong>1. Dual-Path Text Extraction (<code>pdfjs-dist</code>)</strong>
+                    <span>Extracts page 1 text directly inside the browser (<code>page.getTextContent()</code>) for speed and privacy, auto-falling back to <code>/api/invoices/parse</code> if text &lt; 20 chars.</span>
                   </div>
 
-                  <div class="pipe-row">
-                    <div class="pipe-badge">SOURCE 2<br />GC=F Fill</div>
-                    <div class="pipe-copy">
-                      <strong>Yahoo Finance Gap-Fill (Mar-Aug 2026 · 103 records)</strong>
-                      <span>Closes date gaps via <code>scripts/seed_merged_data.ts</code> and converts USD/oz &#8594; MYR/g into <strong>12,149 continuous records</strong> (<strong>12,116</strong> complete RSI/MACD feature rows).</span>
-                    </div>
+                  <div class="parser-stage">
+                    <strong>2. Document Type Classifier (Purchase vs Buyback)</strong>
+                    <span>Detects <code>/Buy\s*Back\s*Receipt|PV\s*\d+/i</code> to route into <strong>Red PV Buyback Parser</strong>; otherwise executes <strong>Green Proforma Purchase Parser</strong>.</span>
                   </div>
 
-                  <div class="pipe-row cron-row">
-                    <div class="pipe-badge">SOURCE 3<br />PG Live</div>
-                    <div class="pipe-copy">
-                      <strong>Vercel Cron Auto-Scraper (3x Daily + 30s Cache)</strong>
-                      <span><code>app/api/scraper/sync/route.ts</code> syncs live Public Gold GAP prices at <strong>12:05 AM, 8:00 AM and 12:00 PM MYT</strong> with 30s cache revalidation.</span>
-                    </div>
+                  <div class="parser-stage">
+                    <strong>3. 7-Attribute Regex Extraction &amp; Date Normalization</strong>
+                    <span>Matches <code>Doc No / PV</code>, converts <code>DD/MM/YYYY &#8594; YYYY-MM-DD</code>, extracts product, <strong>Price/g</strong>, <strong>0.0001g</strong> precision weight &amp; <code>MYR Total</code>.</span>
+                  </div>
+
+                  <div class="parser-stage" style="border-color: var(--rust-line); background: rgba(185, 28, 28, 0.05);">
+                    <strong>4. Duplicate Reject &amp; Zero-Edit Audit Lock</strong>
+                    <span>Checks <code>existingSet + batchSeenSet</code> to block duplicates. Manual edits on extracted numbers are blocked; dealers may only <strong>Delete</strong> invalid preview rows before saving.</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Right Column: Invoice Parser Integrity Control -->
-              <div class="qa-col-card stagger" data-d="2">
-                <div class="lr-head-row">
-                  <h3 class="lr-choice-title">2. Why Ban Manual Edits on Parsed Invoices?</h3>
-                  <span class="pill pill-bad">Audit Integrity</span>
-                </div>
-
-                <div class="mini-err-bar">
-                  <div class="err-tile">
-                    <div class="err-v">7 Fields</div>
-                    <div class="err-l">Regex Auto-Extracted</div>
+              <!-- Right: Real Annotated Sample Invoices (Green & Red) -->
+              <div class="invoice-samples-col stagger" data-d="2">
+                <div class="inv-sample-card">
+                  <div class="diag-header">
+                    <span class="diag-title" style="font-size: 13px;">Sample 1 · Purchase Invoice (Inflow · Green)</span>
+                    <span class="pill pill-good">Doc #20429444 · 0.5009g</span>
                   </div>
-                  <div class="err-tile">
-                    <div class="err-v">0.0001g</div>
-                    <div class="err-l">4-Decimal Gram Lock</div>
-                  </div>
-                  <div class="err-tile">
-                    <div class="err-v" style="color: var(--emerald);">2 Formats</div>
-                    <div class="err-l">Buy Green &amp; PV Red</div>
+                  <div class="zoom-frame" data-zoom-src="assets/inv-green-sample.png" data-zoom-caption="Official Public Gold Purchase Proforma Invoice (#20429444) - Highlighted Regex fields, PII redacted">
+                    <img src="assets/inv-green-sample.png" alt="Annotated Public Gold Purchase Proforma Invoice" />
+                    <span class="zoom-hint">Click to zoom invoice</span>
                   </div>
                 </div>
 
-                <div class="diff-items" style="flex: 1;">
-                  <div class="diff-item">
-                    <strong>Protects Official Public Gold Receipt Authenticity</strong>
-                    <span>Blocking manual editing of extracted grams, price/g or total RM prevents altered capital figures from skewing <strong>DCA average cost</strong> or net profit outcomes.</span>
+                <div class="inv-sample-card">
+                  <div class="diag-header">
+                    <span class="diag-title" style="font-size: 13px;">Sample 2 · Buyback Receipt (Outflow · Red PV)</span>
+                    <span class="pill pill-bad">PV 1016011 · -0.3000g</span>
                   </div>
-                  <div class="diff-item">
-                    <strong>Automated Duplicate Reference &amp; Integrity Guards</strong>
-                    <span><code>pdfjs-dist</code> parser checks reference numbers against existing PostgreSQL rows and flags duplicates before allowing permanent commit.</span>
-                  </div>
-                  <div class="diff-item">
-                    <strong>Safe Error Recovery Without Data Tampering</strong>
-                    <span>If any preview row mismatches the physical receipt, dealers can <strong>only delete the preview row</strong> and re-upload a clean official PDF.</span>
+                  <div class="zoom-frame" data-zoom-src="assets/inv-red-sample.png" data-zoom-caption="Official Public Gold Buyback Receipt (PV 1016011) - Highlighted Regex fields, IC/Tel/Bank PII redacted">
+                    <img src="assets/inv-red-sample.png" alt="Annotated Public Gold Buyback Receipt PV" />
+                    <span class="zoom-hint">Click to zoom receipt</span>
                   </div>
                 </div>
               </div>
@@ -1671,8 +1770,8 @@
           </div>
 
           <div class="slide-foot">
-            <span>Q&amp;A Reference · Continuous ML dataset integrity paired with tamper-resistant receipt ingestion</span>
-            <span>Appendix 4 of 4</span>
+            <span>Q&amp;A Reference · Orange boxes highlight exact Regex targets; personal IC, phone &amp; bank details redacted</span>
+            <span>Appendix 5 of 5</span>
           </div>
         </div>
       </section>
