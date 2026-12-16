@@ -2383,6 +2383,339 @@ body.sidebar-open .sidebar-backdrop {
 .arch-btn:active { transform: scale(0.97); }
 
 /* ==========================================================================
+   APPENDIX SLIDES (13-15): Q&A DEEP-DIVE REFERENCE CARDS
+   ========================================================================== */
+.qa-appendix-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+}
+
+.step4-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.step-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 14px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.step-card.final-step {
+  background: var(--bg-anchor-grad);
+  border-color: transparent;
+  color: var(--anchor-ink);
+}
+
+.step-k {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.step-card.final-step .step-k { color: var(--gold-light); }
+
+.step-h {
+  font-family: var(--font-display);
+  font-size: clamp(13.5px, 1.05vw, 15.5px);
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.step-card.final-step .step-h { color: #FFFFFF; }
+
+.step-p {
+  font-size: clamp(11.8px, 0.88vw, 13px);
+  line-height: 1.44;
+  color: var(--text-2);
+}
+
+.step-card.final-step .step-p { color: var(--anchor-muted); }
+
+.app1-bottom {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+}
+
+.dual-diag-box {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: var(--card-shadow);
+  display: grid;
+  grid-template-columns: 1fr 28px 1.12fr;
+  gap: 10px;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.mini-diag-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.mini-diag-cap {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.diff-list-panel {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.diff-items {
+  flex: 1;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.diff-item {
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.diff-item strong {
+  font-family: var(--font-display);
+  font-size: 13.2px;
+  color: var(--text-1);
+}
+
+.diff-item span {
+  font-size: 12.2px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* Appendix 2: 5-step horizontal ribbon + 3 textbook proof cards */
+.flow5-ribbon {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.flow5-node {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: var(--card-shadow);
+}
+
+.flow5-node.hi {
+  background: var(--bg-anchor-grad);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+
+.flow5-k {
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  color: var(--amber);
+  margin-bottom: 3px;
+}
+
+.flow5-node.hi .flow5-k { color: var(--gold-light); }
+
+.flow5-t {
+  font-family: var(--font-display);
+  font-size: 12.8px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 2px;
+}
+
+.flow5-node.hi .flow5-t { color: #FFFFFF; }
+
+.flow5-s {
+  font-size: 11.4px;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.flow5-node.hi .flow5-s { color: var(--anchor-muted); }
+
+.proof3-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.proof-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+}
+
+.proof-quote {
+  font-size: 12px;
+  line-height: 1.44;
+  color: var(--text-2);
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--amber);
+  font-style: italic;
+}
+
+.proof-apply {
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--text-1);
+}
+
+/* Appendix 3: K-NN Scope & 96.58% Reality */
+.knn-qa-split {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 18px;
+  height: 100%;
+  min-height: 0;
+}
+
+.qa-col-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-height: 0;
+}
+
+.counter-example-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ce-box {
+  padding: 11px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 12.2px;
+  line-height: 1.44;
+  color: var(--text-2);
+}
+
+.ce-box.sell-ex {
+  background: rgba(15, 118, 110, 0.08);
+  border-color: var(--emerald-line);
+}
+
+.ce-box.hold-ex {
+  background: rgba(185, 28, 28, 0.07);
+  border-color: var(--rust-line);
+}
+
+.ce-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.ce-box.sell-ex .ce-tag { color: var(--emerald); }
+.ce-box.hold-ex .ce-tag { color: var(--rust); }
+
+.formula-pill-box {
+  padding: 11px 14px;
+  border-radius: 9px;
+  background: var(--bg-anchor-grad);
+  color: #FFFFFF;
+  font-size: 12.4px;
+  line-height: 1.48;
+}
+
+.formula-pill-box code {
+  font-family: var(--font-mono);
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.mini-err-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.err-tile {
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.err-v {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.err-l {
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
    SPEAKER NOTES DRAWER [S] & LIGHTBOX
    ========================================================================== */
 .notes-drawer {
@@ -2743,6 +3076,43 @@ body.sidebar-open .sidebar-backdrop {
     flex: none !important;
     overflow-wrap: anywhere;
   }
+
+  .step4-strip,
+  .app1-bottom,
+  .dual-diag-box,
+  .flow5-ribbon,
+  .proof3-grid,
+  .knn-qa-split,
+  .counter-example-grid,
+  .mini-err-bar {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto !important;
+  }
+
+  .qa-appendix-grid,
+  .step-card,
+  .dual-diag-box,
+  .diff-list-panel,
+  .diff-items,
+  .flow5-node,
+  .proof-card,
+  .qa-col-card {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    overflow: visible !important;
+    flex: none !important;
+  }
+
+  .step4-strip .step-card,
+  .flow5-ribbon .flow5-node,
+  .diff-items {
+    grid-template-rows: none;
+  }
+
+  .dual-diag-box .evo-arrow { padding: 2px 0; }
 
   .req-step-h { flex-wrap: wrap; }
 

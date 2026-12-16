@@ -22,7 +22,7 @@
           <path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
       </button>
-      <div id="railCounter" class="rail-counter" aria-hidden="true">01<span>/12</span></div>
+      <div id="railCounter" class="rail-counter" aria-hidden="true">01<span>/15</span></div>
       <div class="rail-spacer"></div>
       <div class="rail-nav">
         <button id="railPrevBtn" class="rail-btn" type="button" aria-label="Previous slide" title="Previous slide">&#8592;</button>
@@ -41,7 +41,7 @@
 
       <a class="portal-back" href="../" title="Back to Presentation Portal">&#8592; Back to Portal</a>
 
-      <div class="sidebar-section-lbl">Slides (12)</div>
+      <div class="sidebar-section-lbl">Slides (15)</div>
       <nav id="slideNavList" class="slide-nav-list" aria-label="Slide index"></nav>
 
       <div class="sidebar-foot">
@@ -54,7 +54,7 @@
 
         <div class="nav-group" role="group" aria-label="Slide navigation">
           <button id="prevBtn" class="nav-arrow" type="button" aria-label="Previous slide">&#8592;</button>
-          <div id="slideCounter" class="slide-counter" aria-live="polite">01 <span>/ 12</span></div>
+          <div id="slideCounter" class="slide-counter" aria-live="polite">01 <span>/ 15</span></div>
           <button id="nextBtn" class="nav-arrow" type="button" aria-label="Next slide">&#8594;</button>
         </div>
 
@@ -68,7 +68,7 @@
     <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
     </svg>
-    <span id="mobileFabCounter">01 / 12</span>
+    <span id="mobileFabCounter">01 / 15</span>
   </button>
 
   <main id="viewport" class="viewport" role="region" aria-label="CSP650 Progress Presentation">
@@ -1256,7 +1256,311 @@
 
           <div class="slide-foot">
             <span>Muhammad Amir Hakim Bin Noorzah (2025159215) · Supervisor: Madam Fauziah binti Ahmad</span>
-            <span>End of Progress Presentation · 12 / 12</span>
+            <span>End of Main Presentation · Q&amp;A Deep-Dive Appendices Follow (13-15)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 13: APPENDIX 01 - METHODOLOGY ADAPTATION FLOW
+           =============================================================== -->
+      <section class="slide" data-section="A1 · Methodology Flow"
+        data-notes="This Q&A slide walks step by step through how our Evolutionary Prototyping diagram was derived. Starting from Hadi et al. (2025), their web gold prediction diagram contained an unlabeled dashed loop and a separate post-prototype Implementation block. Samir (2025) defines that pattern as Throwaway Prototyping where the prototype is discarded before building the final system. Following Senarath (2021) and because our Next.js, Supabase and Vercel stack continuously evolves a single live codebase, I replaced the dashed line with an explicit Approved? Yes/No stakeholder gate and removed the redundant rebuild block while keeping phase names general so future researchers can reuse the framework.">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div>
+              <div class="kicker">Appendix 01 · Q&amp;A Methodology Deep Dive</div>
+              <h2 class="slide-title">
+                <span class="reveal-line"><span>How Literature Throwaway Model Evolved Into Evolutionary Diagram</span></span>
+              </h2>
+            </div>
+            <span class="slide-tag highlight">Supported by Senarath (2021) &amp; Samir (2025)</span>
+          </div>
+
+          <div class="slide-body qa-appendix-grid">
+            <div class="step4-strip stagger" data-d="1">
+              <article class="step-card">
+                <div class="step-k">Step 1 · Literature Baseline</div>
+                <h3 class="step-h">Hadi et al. (2025)</h3>
+                <p class="step-p">Baseline gold prediction flow ran <strong>Planning &#8594; Analysis/Design/Impl &#8594; Prototype &#8594; Implementation &#8594; System</strong> with an unlabeled dashed return loop.</p>
+              </article>
+
+              <article class="step-card">
+                <div class="step-k">Step 2 · Concept Diagnosis</div>
+                <h3 class="step-h">Samir (2025, p. 32)</h3>
+                <p class="step-p"><em>"Throwaway Prototyping builds a quick prototype to explore requirements, then discards it before developing the final system"</em> (explaining the baseline rebuild block).</p>
+              </article>
+
+              <article class="step-card">
+                <div class="step-k">Step 3 · Taxonomy Shift</div>
+                <h3 class="step-h">Senarath (2021, pp. 8-9)</h3>
+                <p class="step-p">Distinguishes <strong>Evolutionary Prototyping</strong> among 4 prototyping types: one live core codebase continuously matures across stakeholder cycles.</p>
+              </article>
+
+              <article class="step-card final-step">
+                <div class="step-k">Step 4 · Final Framework</div>
+                <h3 class="step-h">Adapted Reusable Flow</h3>
+                <p class="step-p">Removed extra rebuild block, replaced dashed loop with explicit <strong>Approved? (Yes/No)</strong> gate and kept phase names general for future reuse.</p>
+              </article>
+            </div>
+
+            <div class="app1-bottom stagger" data-d="2">
+              <div class="dual-diag-box">
+                <div class="mini-diag-col">
+                  <div class="mini-diag-cap">
+                    <span>Literature Baseline</span>
+                    <span class="pill pill-bad">Throwaway</span>
+                  </div>
+                  <div class="zoom-frame" data-zoom-src="assets/rajah-2-6-throwaway.png" data-zoom-caption="Literature Baseline (Hadi et al., 2025) showing unlabeled dashed loop & redundant post-prototype Implementation block">
+                    <img src="assets/rajah-2-6-throwaway.png" alt="Literature Throwaway Diagram" />
+                    <span class="zoom-hint">Zoom</span>
+                  </div>
+                </div>
+
+                <div class="evo-arrow" aria-hidden="true">
+                  <div class="evo-arrow-circle" style="width: 32px; height: 32px; font-size: 15px;">&#8594;</div>
+                </div>
+
+                <div class="mini-diag-col">
+                  <div class="mini-diag-cap">
+                    <span>Adapted Evolutionary Lifecycle</span>
+                    <span class="pill pill-good">Final</span>
+                  </div>
+                  <div class="zoom-frame" data-zoom-src="assets/fig-3-1-evolutionary.png" data-zoom-caption="Adapted Evolutionary Prototyping Model: explicit Approved? gate & direct progression to Final System">
+                    <img src="assets/fig-3-1-evolutionary.png" alt="Adapted Evolutionary Diagram" />
+                    <span class="zoom-hint">Zoom</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="diff-list-panel">
+                <div class="card-label" style="margin-bottom: 0;">
+                  <span>Three Structural Refinements</span>
+                  <span>Reusable Design</span>
+                </div>
+                <div class="diff-items">
+                  <div class="diff-item">
+                    <strong>1. Replaced Unclear Dashed Line With Explicit Decision Gate</strong>
+                    <span>Solid labeled arrows connect Prototype to an <strong>Approved?</strong> diamond: <em>No</em> returns to <strong>Analysis</strong> to capture new feedback, while <em>Yes</em> advances to completion.</span>
+                  </div>
+                  <div class="diff-item">
+                    <strong>2. Removed Redundant Post-Prototype Implementation Block</strong>
+                    <span>Because Next.js, Supabase and Vercel evolve one live repository continuously, no separate from-scratch rewrite occurs after final approval.</span>
+                  </div>
+                  <div class="diff-item">
+                    <strong>3. Preserved General Framework Reusability</strong>
+                    <span>Diagram intentionally displays generic phase labels rather than project-specific iteration counts so future teams can adopt the model cleanly.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Q&amp;A Reference · Visual &amp; Theoretical Trail: Hadi et al. (2025) + Samir (2025) + Senarath (2021)</span>
+            <span>Appendix 1 of 3</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 14: APPENDIX 02 - USER GOAL, CRUD & REQUIREMENTS BACKUP
+           =============================================================== -->
+      <section class="slide" data-section="A2 · Textbook Backup"
+        data-notes="This slide provides direct textbook backing to clarify how stakeholder interviews become Use Cases, System Requirements (FR/NFR) and the Use Case Diagram. First, Satzinger et al. (7th ed., Ch. 3 p. 74) instructs eliciting user goals in imperative Verb-Noun form as preliminary Use Cases. Second, Satzinger (Ch. 5 p. 146-147) uses CRUD validation across domain entities to catch missing Use Cases (for us: Login, Delete Dealer Account and Approve/Reject). Third, IREB CPRE v3.0.1 (p. 19) establishes that User/Stakeholder Requirements precede detailed System Requirements (FR1-15 & NFR1-5), which then solidify the final hierarchical UC1-UC10 list. Click any textbook crop below to zoom the original page.">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div>
+              <div class="kicker">Appendix 02 · Q&amp;A Academic Backup</div>
+              <h2 class="slide-title">
+                <span class="reveal-line"><span>Textbook Proof: User Goal, CRUD Matrix &amp; Requirements Flow</span></span>
+              </h2>
+            </div>
+            <span class="slide-tag emerald">Satzinger (7th ed.) &amp; IREB CPRE v3.0.1</span>
+          </div>
+
+          <div class="slide-body qa-appendix-grid">
+            <div class="flow5-ribbon stagger" data-d="1">
+              <div class="flow5-node">
+                <div class="flow5-k">01 · Elicitation</div>
+                <div class="flow5-t">User Needs</div>
+                <div class="flow5-s">Interviews &amp; Prototype 1 feedback captured in plain stakeholder words.</div>
+              </div>
+              <div class="flow5-node">
+                <div class="flow5-k">02 · Satzinger Ch. 3</div>
+                <div class="flow5-t">User Goal Technique</div>
+                <div class="flow5-s">Extracts Verb-Noun actor goals into preliminary Use Cases.</div>
+              </div>
+              <div class="flow5-node">
+                <div class="flow5-k">03 · Satzinger Ch. 5</div>
+                <div class="flow5-t">CRUD Matrix Audit</div>
+                <div class="flow5-s">Cross-checks entities to catch missing Register, Login &amp; Delete flows.</div>
+              </div>
+              <div class="flow5-node">
+                <div class="flow5-k">04 · IREB EU 3.1.2</div>
+                <div class="flow5-t">System Requirements</div>
+                <div class="flow5-s">Specifies testable FR1-FR15 &amp; NFR1-NFR5 before final lock.</div>
+              </div>
+              <div class="flow5-node hi">
+                <div class="flow5-k">05 · Final Output</div>
+                <div class="flow5-t">UC1-UC10 Diagram</div>
+                <div class="flow5-s">Final hierarchical Use Case scope &amp; Verb-Noun UML diagram.</div>
+              </div>
+            </div>
+
+            <div class="proof3-grid stagger" data-d="2">
+              <article class="proof-card">
+                <div class="diag-header">
+                  <span class="diag-title" style="font-size: 14px;">Satzinger (2016) · Ch. 3, p. 74</span>
+                  <span class="pill pill-gold">User Goal</span>
+                </div>
+                <blockquote class="proof-quote">
+                  "Encourage them to state each goal in the imperative <strong>verb-noun form</strong>, such as Add customer, Update order... Create a list of preliminary use cases organized by type of user."
+                </blockquote>
+                <p class="proof-apply"><strong>Applied here:</strong> Every Use Case starts directly with a verb (e.g. <em>Register Dealer Account</em>, <em>View Buy Recommendations</em>) without <code>UC:</code> prefix in UML.</p>
+                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-usergoal.png" data-zoom-caption="Satzinger, Jackson & Burd (7th ed., Ch. 3, p. 74): User Goal Technique & Verb-Noun Naming">
+                  <img src="assets/ref-satzinger-usergoal.png" alt="Satzinger User Goal Technique textbook page 74" />
+                  <span class="zoom-hint">Click to zoom book page</span>
+                </div>
+              </article>
+
+              <article class="proof-card">
+                <div class="diag-header">
+                  <span class="diag-title" style="font-size: 14px;">Satzinger (2016) · Ch. 5, p. 146</span>
+                  <span class="pill pill-gold">CRUD Cross-Check</span>
+                </div>
+                <blockquote class="proof-quote">
+                  "The <strong>CRUD technique</strong> is best used to take already identified use cases and verify that there are use cases for create, read, update, and delete as a cross-check."
+                </blockquote>
+                <p class="proof-apply"><strong>Applied here:</strong> Auditing domain entities exposed missing lifecycle actions (<em>Login Account</em>, <em>Delete Dealer Account</em> &amp; Admin approval).</p>
+                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-crud.png" data-zoom-caption="Satzinger, Jackson & Burd (7th ed., Ch. 5, pp. 146-147): CRUD Technique to Validate Use Cases">
+                  <img src="assets/ref-satzinger-crud.png" alt="Satzinger CRUD Technique textbook page 146" />
+                  <span class="zoom-hint">Click to zoom book page</span>
+                </div>
+              </article>
+
+              <article class="proof-card">
+                <div class="diag-header">
+                  <span class="diag-title" style="font-size: 14px;">IREB CPRE v3.0.1 · p. 19</span>
+                  <span class="pill pill-good">Abstraction Flow</span>
+                </div>
+                <blockquote class="proof-quote">
+                  "When business requirements and stakeholder requirements are expressed in durable work products... they <strong>precede the specification of system requirements</strong>."
+                </blockquote>
+                <p class="proof-apply"><strong>Applied here:</strong> User Requirements precede FR/NFR specifications, which then lock the finalized hierarchical Use Case list.</p>
+                <div class="zoom-frame" data-zoom-src="assets/ref-ireb-reqs.png" data-zoom-caption="IREB CPRE Foundation Level Syllabus v3.0.1 (EU 3.1.2, p. 19): Categories & Abstraction Levels">
+                  <img src="assets/ref-ireb-reqs.png" alt="IREB CPRE Syllabus page 19" />
+                  <span class="zoom-hint">Click to zoom syllabus</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Click any textbook excerpt above to verify the exact primary source with supervisor or examiners</span>
+            <span>Appendix 2 of 3</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 15: APPENDIX 03 - KNN BUY/HOLD SCOPE & 96.58% REALITY
+           =============================================================== -->
+      <section class="slide" data-section="A3 · K-NN Deep Dive"
+        data-notes="Two key technical questions are often asked about our K-NN engine. First, why remove SELL and predict only BUY and HOLD? Because in Public Gold GAP, selling depends on each individual downliner's weighted DCA purchase cost and spread (default 8%), not market price indicators alone. Two investors on the same day can have opposite optimal decisions: Investor A at RM450/g profits and should SELL while Investor B at RM618/g would realize a loss and should HOLD. Deterministic math in lib/pg/spread.ts handles SELL with zero prediction error. Second, does 96.58% mean the AI almost never makes mistakes? Honestly, no. That accuracy reflects how closely K-NN matches historical technical discount zones across 2,424 test days, where 14 False Positives and 69 False Negatives still occurred while live 500-day Walk-Forward accuracy is 94.68%. So K-NN serves strictly as a confidence-scored advisory aid for dealers rather than autonomous trading.">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div>
+              <div class="kicker">Appendix 03 · Q&amp;A AI Model Defense</div>
+              <h2 class="slide-title">
+                <span class="reveal-line"><span>Why K-NN Predicts BUY/HOLD Only &amp; What 96.58% Really Means</span></span>
+              </h2>
+            </div>
+            <span class="slide-tag">Critical Reflection · Advisory Boundary</span>
+          </div>
+
+          <div class="slide-body">
+            <div class="knn-qa-split">
+              <!-- Left: Why remove SELL from KNN -->
+              <div class="qa-col-card stagger" data-d="1">
+                <div class="lr-head-row">
+                  <h3 class="lr-choice-title">1. Why Exclude SELL From K-NN?</h3>
+                  <span class="pill pill-good">Deterministic Sell</span>
+                </div>
+
+                <p class="step-p" style="font-size: 13px;">
+                  Unlike entry timing (shared market price dip), <strong>GAP Sell profitability depends on each investor's personal DCA cost &amp; 8% spread</strong>. No anonymous market classifier can know what a specific downliner paid per gram.
+                </p>
+
+                <div class="counter-example-grid">
+                  <div class="ce-box sell-ex">
+                    <span class="ce-tag">Same Day: RM 538/g (8% Spread)</span>
+                    <strong>Investor A (Avg DCA: RM 450/g)</strong><br />
+                    Break-Even: <strong>RM 489.13/g</strong><br />
+                    Net Profit &gt; 0 &#8594; Optimal Action: <strong>SELL</strong>
+                  </div>
+                  <div class="ce-box hold-ex">
+                    <span class="ce-tag">Same Day: RM 538/g (8% Spread)</span>
+                    <strong>Investor B (Avg DCA: RM 618/g)</strong><br />
+                    Break-Even: <strong>RM 671.74/g</strong><br />
+                    Below Cost &#8594; Optimal Action: <strong>HOLD</strong>
+                  </div>
+                </div>
+
+                <div class="formula-pill-box">
+                  <strong>Exact Math Engine (<code>lib/pg/spread.ts</code>):</strong><br />
+                  <code>Break-Even = Avg DCA / (1 - Spread)</code> · Signals <code>SELL</code> strictly when Net Profit &gt; RM 0, freeing K-NN (<code>K=5</code>) to specialize in binary <strong>BUY / HOLD</strong> discount zones.
+                </div>
+
+                <div class="diff-item" style="flex: 1;">
+                  <strong>Resulting Architecture Benefit (3-Class &#8594; 2-Class Clean Split)</strong>
+                  <span>Removing subjective Sell labels prevents contradictory class overlap across investors with different entry costs. K-NN handles shared market entry timing while deterministic accounting guarantees exact RM &amp; break-even accuracy on exit.</span>
+                </div>
+              </div>
+
+              <!-- Right: Does 96.58% mean error-free? -->
+              <div class="qa-col-card stagger" data-d="2">
+                <div class="lr-head-row">
+                  <h3 class="lr-choice-title">2. Does 96.58% Mean Error-Free?</h3>
+                  <span class="pill pill-bad">Honest Answer: No</span>
+                </div>
+
+                <div class="mini-err-bar">
+                  <div class="err-tile">
+                    <div class="err-v">14 Days</div>
+                    <div class="err-l">False Positives (1.06%)</div>
+                  </div>
+                  <div class="err-tile">
+                    <div class="err-v">69 Days</div>
+                    <div class="err-l">False Negatives (5.01%)</div>
+                  </div>
+                  <div class="err-tile">
+                    <div class="err-v" style="color: var(--emerald);">94.68%</div>
+                    <div class="err-l">Live 500d Walk-Forward</div>
+                  </div>
+                </div>
+
+                <div class="diff-items" style="flex: 1;">
+                  <div class="diff-item">
+                    <strong>What 96.58% Actually Measures (Pattern Alignment, Not Profit Guarantee)</strong>
+                    <span>It measures how faithfully K-NN reproduces the defined <strong>technical discount rule</strong> (SMA-14, RSI &amp; MACD) across 2,424 historical test days, not future certainty.</span>
+                  </div>
+                  <div class="diff-item">
+                    <strong>Where Errors Still Occur (FP &amp; FN Trade-Off)</strong>
+                    <span>Test split still produced <strong>14 False Positives</strong> (premature BUY alerts; 98.94% Precision) and <strong>69 False Negatives</strong> (missed discounts; 94.99% Recall).</span>
+                  </div>
+                  <div class="diff-item">
+                    <strong>Shock Sensitivity &amp; Human-in-the-Loop Safeguard</strong>
+                    <span>During the rapid 2024-2026 rally, 500-day Walk-Forward accuracy softens to <strong>94.68%</strong> (MAE &#177;RM 2.51/g). Thus the UI exposes vote counts (e.g. 5/5) as <strong>dealer decision support</strong>, not auto-trading.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Balanced Technical Defense: Clear domain separation + transparent acknowledgment of ML limitations</span>
+            <span>Appendix 3 of 3</span>
           </div>
         </div>
       </section>
