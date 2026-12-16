@@ -22,7 +22,7 @@
           <path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
       </button>
-      <div id="railCounter" class="rail-counter" aria-hidden="true">01<span>/15</span></div>
+      <div id="railCounter" class="rail-counter" aria-hidden="true">01<span>/12</span></div>
       <div class="rail-spacer"></div>
       <div class="rail-nav">
         <button id="railPrevBtn" class="rail-btn" type="button" aria-label="Previous slide" title="Previous slide">&#8592;</button>
@@ -41,7 +41,20 @@
 
       <a class="portal-back" href="../" title="Back to Presentation Portal">&#8592; Back to Portal</a>
 
-      <div class="sidebar-section-lbl">Slides (15)</div>
+      <div class="sidebar-list-head">
+        <span id="sidebarListLabel" class="sidebar-section-lbl">Slides (12)</span>
+        <button id="appendixToggleBtn" class="appendix-eye-btn" type="button" aria-pressed="false" title="Toggle Q&amp;A Appendix slides visibility (A)">
+          <svg class="eye-icon eye-closed" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+          <svg class="eye-icon eye-open" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>Q&amp;A (4)</span>
+        </button>
+      </div>
       <nav id="slideNavList" class="slide-nav-list" aria-label="Slide index"></nav>
 
       <div class="sidebar-foot">
@@ -54,11 +67,11 @@
 
         <div class="nav-group" role="group" aria-label="Slide navigation">
           <button id="prevBtn" class="nav-arrow" type="button" aria-label="Previous slide">&#8592;</button>
-          <div id="slideCounter" class="slide-counter" aria-live="polite">01 <span>/ 15</span></div>
+          <div id="slideCounter" class="slide-counter" aria-live="polite">01 <span>/ 12</span></div>
           <button id="nextBtn" class="nav-arrow" type="button" aria-label="Next slide">&#8594;</button>
         </div>
 
-        <div class="sidebar-hint">Keys: &#8592; &#8594; · S Notes · F Full · M Menu</div>
+        <div class="sidebar-hint">Keys: &#8592; &#8594; · S Notes · A Appendix · M Menu</div>
       </div>
     </div>
   </aside>
@@ -68,7 +81,7 @@
     <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
     </svg>
-    <span id="mobileFabCounter">01 / 15</span>
+    <span id="mobileFabCounter">01 / 12</span>
   </button>
 
   <main id="viewport" class="viewport" role="region" aria-label="CSP650 Progress Presentation">
@@ -1256,7 +1269,7 @@
 
           <div class="slide-foot">
             <span>Muhammad Amir Hakim Bin Noorzah (2025159215) · Supervisor: Madam Fauziah binti Ahmad</span>
-            <span>End of Main Presentation · Q&amp;A Deep-Dive Appendices Follow (13-15)</span>
+            <span>End of Progress Presentation · Q&amp;A Appendix via Menu Eye Toggle</span>
           </div>
         </div>
       </section>
@@ -1264,7 +1277,7 @@
       <!-- ===============================================================
            SLIDE 13: APPENDIX 01 - METHODOLOGY ADAPTATION FLOW
            =============================================================== -->
-      <section class="slide" data-section="A1 · Methodology Flow"
+      <section class="slide" data-appendix="true" data-section="A1 · Methodology Flow"
         data-notes="This Q&A slide walks step by step through how our Evolutionary Prototyping diagram was derived. Starting from Hadi et al. (2025), their web gold prediction diagram contained an unlabeled dashed loop and a separate post-prototype Implementation block. Samir (2025) defines that pattern as Throwaway Prototyping where the prototype is discarded before building the final system. Following Senarath (2021) and because our Next.js, Supabase and Vercel stack continuously evolves a single live codebase, I replaced the dashed line with an explicit Approved? Yes/No stakeholder gate and removed the redundant rebuild block while keeping phase names general so future researchers can reuse the framework.">
         <div class="slide-inner">
           <div class="slide-head">
@@ -1358,7 +1371,7 @@
 
           <div class="slide-foot">
             <span>Q&amp;A Reference · Visual &amp; Theoretical Trail: Hadi et al. (2025) + Samir (2025) + Senarath (2021)</span>
-            <span>Appendix 1 of 3</span>
+            <span>Appendix 1 of 4</span>
           </div>
         </div>
       </section>
@@ -1366,7 +1379,7 @@
       <!-- ===============================================================
            SLIDE 14: APPENDIX 02 - USER GOAL, CRUD & REQUIREMENTS BACKUP
            =============================================================== -->
-      <section class="slide" data-section="A2 · Textbook Backup"
+      <section class="slide" data-appendix="true" data-section="A2 · Textbook Backup"
         data-notes="This slide provides direct textbook backing to clarify how stakeholder interviews become Use Cases, System Requirements (FR/NFR) and the Use Case Diagram. First, Satzinger et al. (7th ed., Ch. 3 p. 74) instructs eliciting user goals in imperative Verb-Noun form as preliminary Use Cases. Second, Satzinger (Ch. 5 p. 146-147) uses CRUD validation across domain entities to catch missing Use Cases (for us: Login, Delete Dealer Account and Approve/Reject). Third, IREB CPRE v3.0.1 (p. 19) establishes that User/Stakeholder Requirements precede detailed System Requirements (FR1-15 & NFR1-5), which then solidify the final hierarchical UC1-UC10 list. Click any textbook crop below to zoom the original page.">
         <div class="slide-inner">
           <div class="slide-head">
@@ -1458,7 +1471,7 @@
 
           <div class="slide-foot">
             <span>Click any textbook excerpt above to verify the exact primary source with supervisor or examiners</span>
-            <span>Appendix 2 of 3</span>
+            <span>Appendix 2 of 4</span>
           </div>
         </div>
       </section>
@@ -1466,7 +1479,7 @@
       <!-- ===============================================================
            SLIDE 15: APPENDIX 03 - KNN BUY/HOLD SCOPE & 96.58% REALITY
            =============================================================== -->
-      <section class="slide" data-section="A3 · K-NN Deep Dive"
+      <section class="slide" data-appendix="true" data-section="A3 · K-NN Deep Dive"
         data-notes="Two key technical questions are often asked about our K-NN engine. First, why remove SELL and predict only BUY and HOLD? Because in Public Gold GAP, selling depends on each individual downliner's weighted DCA purchase cost and spread (default 8%), not market price indicators alone. Two investors on the same day can have opposite optimal decisions: Investor A at RM450/g profits and should SELL while Investor B at RM618/g would realize a loss and should HOLD. Deterministic math in lib/pg/spread.ts handles SELL with zero prediction error. Second, does 96.58% mean the AI almost never makes mistakes? Honestly, no. That accuracy reflects how closely K-NN matches historical technical discount zones across 2,424 test days, where 14 False Positives and 69 False Negatives still occurred while live 500-day Walk-Forward accuracy is 94.68%. So K-NN serves strictly as a confidence-scored advisory aid for dealers rather than autonomous trading.">
         <div class="slide-inner">
           <div class="slide-head">
@@ -1560,7 +1573,106 @@
 
           <div class="slide-foot">
             <span>Balanced Technical Defense: Clear domain separation + transparent acknowledgment of ML limitations</span>
-            <span>Appendix 3 of 3</span>
+            <span>Appendix 3 of 4</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 16: APPENDIX 04 - 3-SOURCE PIPELINE & INVOICE INTEGRITY
+           =============================================================== -->
+      <section class="slide" data-appendix="true" data-section="A4 · Data & Parser"
+        data-notes="This appendix defends two technical data questions. First, how our 3-source gold price pipeline bridges Kaggle historical data (12,046 records from 1980 to March 2026) with Yahoo Finance GC=F futures (103 gap-fill records to August 2026) into 12,149 continuous daily records converted from USD/oz to MYR/gram (12,116 complete feature rows), then stays current via automated Public Gold scraping 3 times daily using Vercel Cron plus 30-second cache revalidation. Second, why manual editing is intentionally disabled on the GAP Invoice Parser: allowing manual edits to parsed weights or RM amounts could distort DCA cost and net profit calculations. Our parser extracts 7 attributes automatically via pdfjs-dist and Regex, blocks duplicates by reference number and only allows dealers to delete mismatched preview rows before permanent storage.">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div>
+              <div class="kicker">Appendix 04 · Q&amp;A Data Engineering &amp; Integrity</div>
+              <h2 class="slide-title">
+                <span class="reveal-line"><span>3-Source Gold Price Pipeline &amp; Invoice Parser Integrity Control</span></span>
+              </h2>
+            </div>
+            <span class="slide-tag emerald">12,149 Daily Records · Zero Manual Receipt Edit</span>
+          </div>
+
+          <div class="slide-body">
+            <div class="knn-qa-split">
+              <!-- Left Column: 3-Source Gold Price Pipeline -->
+              <div class="qa-col-card stagger" data-d="1">
+                <div class="lr-head-row">
+                  <h3 class="lr-choice-title">1. Continuous 3-Source Price Pipeline</h3>
+                  <span class="pill pill-gold">1980-Present</span>
+                </div>
+
+                <div class="pipeline-steps">
+                  <div class="pipe-row">
+                    <div class="pipe-badge">SOURCE 1<br />Kaggle</div>
+                    <div class="pipe-copy">
+                      <strong>Historical Archive (1980 to Mar 2026 · 12,046 records)</strong>
+                      <span>Provides long-term daily gold price benchmark in USD/Troy Ounce for structural market similarity across bull and bear cycles.</span>
+                    </div>
+                  </div>
+
+                  <div class="pipe-row">
+                    <div class="pipe-badge">SOURCE 2<br />GC=F Fill</div>
+                    <div class="pipe-copy">
+                      <strong>Yahoo Finance Gap-Fill (Mar-Aug 2026 · 103 records)</strong>
+                      <span>Closes date gaps via <code>scripts/seed_merged_data.ts</code> and converts USD/oz &#8594; MYR/g into <strong>12,149 continuous records</strong> (<strong>12,116</strong> complete RSI/MACD feature rows).</span>
+                    </div>
+                  </div>
+
+                  <div class="pipe-row cron-row">
+                    <div class="pipe-badge">SOURCE 3<br />PG Live</div>
+                    <div class="pipe-copy">
+                      <strong>Vercel Cron Auto-Scraper (3x Daily + 30s Cache)</strong>
+                      <span><code>app/api/scraper/sync/route.ts</code> syncs live Public Gold GAP prices at <strong>12:05 AM, 8:00 AM and 12:00 PM MYT</strong> with 30s cache revalidation.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Invoice Parser Integrity Control -->
+              <div class="qa-col-card stagger" data-d="2">
+                <div class="lr-head-row">
+                  <h3 class="lr-choice-title">2. Why Ban Manual Edits on Parsed Invoices?</h3>
+                  <span class="pill pill-bad">Audit Integrity</span>
+                </div>
+
+                <div class="mini-err-bar">
+                  <div class="err-tile">
+                    <div class="err-v">7 Fields</div>
+                    <div class="err-l">Regex Auto-Extracted</div>
+                  </div>
+                  <div class="err-tile">
+                    <div class="err-v">0.0001g</div>
+                    <div class="err-l">4-Decimal Gram Lock</div>
+                  </div>
+                  <div class="err-tile">
+                    <div class="err-v" style="color: var(--emerald);">2 Formats</div>
+                    <div class="err-l">Buy Green &amp; PV Red</div>
+                  </div>
+                </div>
+
+                <div class="diff-items" style="flex: 1;">
+                  <div class="diff-item">
+                    <strong>Protects Official Public Gold Receipt Authenticity</strong>
+                    <span>Blocking manual editing of extracted grams, price/g or total RM prevents altered capital figures from skewing <strong>DCA average cost</strong> or net profit outcomes.</span>
+                  </div>
+                  <div class="diff-item">
+                    <strong>Automated Duplicate Reference &amp; Integrity Guards</strong>
+                    <span><code>pdfjs-dist</code> parser checks reference numbers against existing PostgreSQL rows and flags duplicates before allowing permanent commit.</span>
+                  </div>
+                  <div class="diff-item">
+                    <strong>Safe Error Recovery Without Data Tampering</strong>
+                    <span>If any preview row mismatches the physical receipt, dealers can <strong>only delete the preview row</strong> and re-upload a clean official PDF.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Q&amp;A Reference · Continuous ML dataset integrity paired with tamper-resistant receipt ingestion</span>
+            <span>Appendix 4 of 4</span>
           </div>
         </div>
       </section>

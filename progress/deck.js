@@ -7,8 +7,7 @@
    ========================================================================== */
 
 (function () {
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  const total = slides.length;
+  const allSlides = Array.from(document.querySelectorAll('.slide'));
   const viewport = document.getElementById('viewport');
   const progressFill = document.getElementById('progressFill');
   const slideCounter = document.getElementById('slideCounter');
@@ -25,6 +24,8 @@
   const sidebarBackdrop = document.getElementById('sidebarBackdrop');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const slideNavList = document.getElementById('slideNavList');
+  const sidebarListLabel = document.getElementById('sidebarListLabel');
+  const appendixToggleBtn = document.getElementById('appendixToggleBtn');
 
   const notesBtn = document.getElementById('notesBtn');
   const notesDrawer = document.getElementById('notesDrawer');
@@ -41,7 +42,14 @@
   const lightboxCaption = document.getElementById('lightboxCaption');
   const lightboxClose = document.getElementById('lightboxClose');
 
+  let showAppendix = false;
   let currentIndex = 0;
+
+  function getActiveSlides() {
+    return showAppendix
+      ? allSlides
+      : allSlides.filter((s) => s.dataset.appendix !== 'true');
+  }
 
   /* ── 1. Count-Up Animation for Numeric Metrics ──────────────────────── */
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -97,22 +105,62 @@
   sidebarBackdrop?.addEventListener('click', () => toggleSidebar(false));
   mobileMenuBtn?.addEventListener('click', () => toggleSidebar());
 
-  const navButtons = slides.map((s, idx) => {
+  let dividerInserted = false;
+  const navButtons = allSlides.map((s, idx) => {
+    const isAppendix = s.dataset.appendix === 'true';
+    if (isAppendix && !dividerInserted) {
+      dividerInserted = true;
+      const divider = document.createElement('div');
+      divider.className = 'slide-nav-divider';
+      divider.textContent = 'Q&A Appendix (Hidden in Main Flow)';
+      slideNavList?.appendChild(divider);
+    }
+
     const raw = s.dataset.section || `Slide ${idx + 1}`;
     const parts = raw.split('·');
-    const num = String(idx + 1).padStart(2, '0');
+    const num = isAppendix ? parts[0].trim() : String(idx + 1).padStart(2, '0');
     const label = parts.length > 1 ? parts.slice(1).join('·').trim() : raw;
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'slide-nav-item';
+    btn.className = `slide-nav-item${isAppendix ? ' is-appendix' : ''}`;
     btn.innerHTML = `<span class="slide-nav-num">${num}</span><span class="slide-nav-name"></span>`;
     btn.querySelector('.slide-nav-name').textContent = label;
     btn.addEventListener('click', () => {
+      if (isAppendix && !showAppendix) setAppendixVisibility(true, false);
       goTo(idx);
       toggleSidebar(false);
     });
     slideNavList?.appendChild(btn);
     return btn;
+  });
+
+  function setAppendixVisibility(visible, syncUi = true) {
+    showAppendix = Boolean(visible);
+    document.body.classList.toggle('appendix-visible', showAppendix);
+    appendixToggleBtn?.setAttribute('aria-pressed', String(showAppendix));
+    const activeTotal = getActiveSlides().length;
+    if (sidebarListLabel) sidebarListLabel.textContent = `Slides (${activeTotal})`;
+
+    if (!showAppendix && allSlides[currentIndex]?.dataset.appendix === 'true') {
+      const mainSlides = getActiveSlides();
+      if (syncUi) goTo(Math.max(0, mainSlides.length - 1));
+      return;
+    }
+
+    if (syncUi) {
+      slideCounter.innerHTML = `${pad2(currentIndex + 1)} <span>/ ${pad2(activeTotal)}</span>`;
+      if (railCounter) railCounter.innerHTML = `${pad2(currentIndex + 1)}<span>/${pad2(activeTotal)}</span>`;
+      if (mobileFabCounter) mobileFabCounter.textContent = `${pad2(currentIndex + 1)} / ${pad2(activeTotal)}`;
+      progressFill.style.width = `${(((currentIndex + 1) / activeTotal) * 100).toFixed(2)}%`;
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex >= activeTotal - 1;
+      if (railPrevBtn) railPrevBtn.disabled = currentIndex === 0;
+      if (railNextBtn) railNextBtn.disabled = currentIndex >= activeTotal - 1;
+    }
+  }
+
+  appendixToggleBtn?.addEventListener('click', () => {
+    setAppendixVisibility(!showAppendix);
   });
 
   /* ── 2. Slide Navigation with Directional Morph ─────────────────────── */
@@ -126,10 +174,12 @@
   }
 
   function goTo(targetIdx, pushHash = true) {
+    const activeSlides = getActiveSlides();
+    const total = activeSlides.length;
     const nextIdx = Math.max(0, Math.min(total - 1, targetIdx));
     const goingBack = nextIdx < currentIndex;
 
-    slides.forEach((s, i) => {
+    allSlides.forEach((s, i) => {
       s.classList.remove('active', 'from-left');
       if (i === nextIdx) {
         if (goingBack) {
@@ -146,7 +196,7 @@
     });
 
     currentIndex = nextIdx;
-    const activeSlide = slides[currentIndex];
+    const activeSlide = allSlides[currentIndex];
 
     slideCounter.innerHTML = `${pad2(currentIndex + 1)} <span>/ ${pad2(total)}</span>`;
     if (railCounter) railCounter.innerHTML = `${pad2(currentIndex + 1)}<span>/${pad2(total)}</span>`;
@@ -157,9 +207,9 @@
     navButtons.forEach((btn, i) => btn.classList.toggle('active', i === currentIndex));
 
     prevBtn.disabled = currentIndex === 0;
-    nextBtn.disabled = currentIndex === total - 1;
+    nextBtn.disabled = currentIndex >= total - 1;
     if (railPrevBtn) railPrevBtn.disabled = currentIndex === 0;
-    if (railNextBtn) railNextBtn.disabled = currentIndex === total - 1;
+    if (railNextBtn) railNextBtn.disabled = currentIndex >= total - 1;
 
     updateNotes(activeSlide, currentIndex);
     animateCounters(activeSlide);
@@ -194,10 +244,13 @@
       goTo(0);
     } else if (e.key === 'End') {
       e.preventDefault();
-      goTo(total - 1);
+      goTo(getActiveSlides().length - 1);
     } else if (e.key.toLowerCase() === 's') {
       e.preventDefault();
       toggleNotes();
+    } else if (e.key.toLowerCase() === 'a') {
+      e.preventDefault();
+      setAppendixVisibility(!showAppendix);
     } else if (e.key.toLowerCase() === 'f') {
       e.preventDefault();
       toggleFullscreen();
@@ -390,6 +443,9 @@
   function syncFromHash() {
     const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
     const idx = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
+    if (allSlides[idx]?.dataset.appendix === 'true') {
+      setAppendixVisibility(true, false);
+    }
     goTo(idx, false);
   }
 

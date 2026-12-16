@@ -262,6 +262,69 @@ body.sidebar-open .sidebar-backdrop {
   max-width: 196px;
 }
 
+.sidebar-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.appendix-eye-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.appendix-eye-btn:hover {
+  border-color: var(--gold);
+  color: var(--text-1);
+}
+
+.appendix-eye-btn .eye-open { display: none; }
+body.appendix-visible .appendix-eye-btn {
+  background: var(--bg-anchor);
+  border-color: var(--bg-anchor);
+  color: var(--gold-light);
+}
+body.appendix-visible .appendix-eye-btn .eye-closed { display: none; }
+body.appendix-visible .appendix-eye-btn .eye-open { display: inline-block; }
+
+.slide-nav-item.is-appendix {
+  display: none;
+  border-left: 2px solid rgba(234, 88, 12, 0.35);
+}
+
+body.appendix-visible .slide-nav-item.is-appendix {
+  display: flex;
+}
+
+.slide-nav-divider {
+  display: none;
+  margin: 6px 2px 3px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+body.appendix-visible .slide-nav-divider {
+  display: block;
+}
+
 .sidebar-section-lbl {
   font-family: var(--font-mono);
   font-size: 10px;
@@ -2715,6 +2778,66 @@ body.sidebar-open .sidebar-backdrop {
   margin-top: 2px;
 }
 
+.pipeline-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+.pipe-row {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  flex: 1;
+}
+
+.pipe-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  padding: 5px 6px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--amber);
+}
+
+.pipe-row.cron-row {
+  background: rgba(15, 118, 110, 0.08);
+  border-color: var(--emerald-line);
+}
+
+.pipe-row.cron-row .pipe-badge {
+  color: var(--emerald);
+  border-color: var(--emerald-line);
+}
+
+.pipe-copy > strong:first-child {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--text-1);
+  margin-bottom: 3px;
+}
+
+.pipe-copy p,
+.pipe-copy span {
+  font-size: 12px;
+  line-height: 1.44;
+  color: var(--text-2);
+}
+
+.pipe-copy span strong {
+  color: var(--text-1);
+}
+
 /* ==========================================================================
    SPEAKER NOTES DRAWER [S] & LIGHTBOX
    ========================================================================== */
@@ -3232,6 +3355,14 @@ body.sidebar-open .sidebar-backdrop {
     transition: none !important;
     page-break-after: always !important;
     break-after: page !important;
+  }
+
+  .slide[data-appendix="true"] {
+    display: none !important;
+  }
+
+  body.appendix-visible .slide[data-appendix="true"] {
+    display: block !important;
   }
 
   .slide:last-child {
