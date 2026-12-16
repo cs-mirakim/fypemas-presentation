@@ -91,7 +91,7 @@
            SLIDE 01: SIMPLE COVER
            =============================================================== -->
       <section class="slide active" data-section="01 · Cover"
-        data-notes="Assalamualaikum and greetings Dr. Mas. Today I am sharing my CSP650 project progress for the Gold Investment Guide System for Public Gold Dealers, supervised by Madam Fauziah binti Ahmad. I will walk briefly through the background, objectives, revamped LR and methodology before highlighting my Chapter 4 findings, AI validation journey and current state.">
+        data-notes="Assalamualaikum and good day Dr. Maslina. My name is Muhammad Amir Hakim and my supervisor is Madam Fauziah binti Ahmad. Today I will share my progress on the Gold Investment Guide System for Public Gold Dealers. First, let me explain who uses this system.">
         <div class="slide-inner">
           <div class="cover-top-strip stagger" data-d="1">
             <span class="cover-course-pill">CSP650 · Project Progress Presentation</span>
@@ -153,7 +153,7 @@
            SLIDE 02: BACKGROUND OF STUDY (STORYTELLING FLOW FROM CH 1)
            =============================================================== -->
       <section class="slide" data-section="02 · Background of Study"
-        data-notes="Start with who our stakeholder is and Public Gold's current business process from Chapter 1.1: Public Gold has 18 branches in Malaysia and operates on a Dealer-Investor ecosystem where every investor registers under a Dealer to accumulate GAP physical gold from RM100. Because PG carries the highest physical GAP spread at 6 to 9 percent covering 18 branches, Gold ATMs, buy-back guarantee and Ar-Rahnu, maintaining a strong dealer-investor relationship is vital. However, Chapter 1.2 shows this relationship breaks when investors expect instant returns or panic sell, driven by four root causes: stagnant financial literacy (57.1 to 59.1), present bias, self-directed behavior and the lack of structured dealer tools. A data-backed web guidance system offers a possible solution, which leads directly into our objectives and scope on the next slide.">
+        data-notes="Public Gold has 18 branches in Malaysia where investors join under a Dealer to save physical gold from RM100. Because Public Gold charges a 6 to 9 percent price gap, investors must hold long term to profit. The problem is many panic sell or expect quick gains due to low financial knowledge, rushing for profit, investing alone and no proper dealer tool. So a web guide helps dealers advise them better. Next, our objectives and scope.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -271,7 +271,7 @@
            SLIDE 03: OBJECTIVES & SCOPE
            =============================================================== -->
       <section class="slide" data-section="03 · Objectives & Scope"
-        data-notes="To turn that possible solution into a concrete engineering plan, here are the three verbatim Research Objectives from Chapter 1.4 on the left: identify requirements, design using KNN and spread formulas and develop the prototype. On the right is the clearly bounded Project Scope from Chapter 1.5 covering target users including Live Admin, GAP Account product focus, web guidance boundary and our 3-source data pipeline.">
+        data-notes="Here are our three objectives on the left: find user needs, design the system with K-NN AI and spread math then build the prototype. On the right is our scope so the project stays focused: Dealers, Guests and Live Admin users, GAP gold accounts only, web advice only and three gold price sources. Next, let us see why I picked this AI model and method.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -362,7 +362,7 @@
            SLIDE 04: LITERATURE REVIEW (1/2) - KNN & EVOLUTIONARY PROTOTYPING
            =============================================================== -->
       <section class="slide" data-section="04 · Literature Review (1/2)"
-        data-notes="In Chapter 2, I justified our two core technical choices: K-NN and System Prototyping. For K-NN, Hadi et al. (2025) achieved 85.85% at K=3 and Rodriguez-Serrano et al. (2024) explained why increasing K improves estimation on larger datasets, leading to K=5. For Methodology, prototyping was chosen over rigid Waterfall and team-heavy Scrum Agile. More importantly, I refined Chapter 2.6.1 (Jadual 2.10) using Senarath (2021) and Samir (2025) to contrast Throwaway Prototyping (Rajah 2.6) conceptually against Evolutionary Prototyping, setting up the diagram transformation in Slide 6.">
+        data-notes="I chose K-NN because Hadi et al. (2025) got 85.85 percent accuracy at K equals 3 and Rodriguez-Serrano et al. (2024) showed bigger datasets work better with a larger K so I used K equals 5. I also chose Prototyping over Waterfall and Scrum because changes are easier. The table below compares Throwaway, where drafts are rebuilt from zero, against Evolutionary, where the draft becomes the final system. Next, past studies behind our features.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -463,7 +463,7 @@
            SLIDE 05: LITERATURE REVIEW (2/2) - GAP -> SOLUTION MAPPING
            =============================================================== -->
       <section class="slide" data-section="05 · Literature Review (2/2)"
-        data-notes="Here are the 5 key academic studies and market systems from Chapter 2. Each row directly connects the existing gap to the exact module implemented in this system so you can see how every feature solves a real documented gap.">
+        data-notes="Here are five studies and gold apps I compared. Each row shows what was missing on the left and what I built on the right. Past AI papers only guided solo investors without dealer tools or Public Gold's 6 to 9 percent price gap. Meanwhile, gold apps only show prices without buy advice. So I combined all three in one web tool. Next, how I changed the prototyping diagram.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -535,7 +535,7 @@
            SLIDE 06: RESEARCH METHODOLOGY (1/3) - DIAGRAM EVOLUTION
            =============================================================== -->
       <section class="slide" data-section="06 · Methodology Evolution"
-        data-notes="Building directly on the conceptual Throwaway vs Evolutionary comparison in Slide 4 (Chapter 2.6.1), this slide shows how I transformed the methodology diagram in Chapter 3. Previously I reused Figure 2.6 from Hadi et al. (2025), which is Throwaway Prototyping with an ambiguous dashed loop and an extra Implementation block after System Prototype. Because I built directly on Next.js, Supabase and Vercel, Figure 3.1 adapts the model into a generalizable Evolutionary Prototyping diagram with explicit arrows and an Approved? decision gate leading straight to the Final System.">
+        data-notes="Based on the table in Slide 4, I updated our prototyping diagram. On the left, the old study had an unclear dashed line and an extra build box, which meant throwing away the draft and rebuilding. On the right is my updated model using Next.js, Supabase and Vercel. I changed the dashed line into clear arrows with an Approved check, so the approved draft becomes the final site. Next, Iteration 1.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -596,7 +596,7 @@
            SLIDE 07: RESEARCH METHODOLOGY MATRIX (PART 1: PLANNING + ITER 1)
            =============================================================== -->
       <section class="slide" data-section="07 · Methodology (1/2)"
-        data-notes="Here is our Research Methodology Matrix split cleanly across two slides. Part 1 covers Planning and the 1st Iteration: building the core Buy KNN model with evaluation and Sell Spread/DCA module, then deploying Prototype 1 initially on Vercel Hosting so Cik Izzati could test it easily and give structured feedback.">
+        data-notes="Here is Part 1 of my work plan. In Planning, I interviewed my stakeholder Cik Izzati and reviewed past studies. In Iteration 1, I gathered the first needs, designed the database and built Prototype 1. It already had the K-NN Buy guide, 8 percent Spread Sell math and our three price sources. I put it on Vercel so Cik Izzati could test and give feedback. Next, Iteration 2.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -752,7 +752,7 @@
            SLIDE 08: RESEARCH METHODOLOGY MATRIX (PART 2: 2ND ITERATION)
            =============================================================== -->
       <section class="slide" data-section="08 · Methodology (2/2)"
-        data-notes="Part 2 of the Methodology Matrix covers the 2nd Iteration. Here stakeholder feedback from Prototype 1 drives Analysis, Design and Implementation for the PDF invoice parser, WhatsApp status poster, A4 statement, EN/BM bilingual toggle, account deletion, Google OAuth live /admin approval and finalized live production deployment on Vercel. All three research objectives (RO1, RO2 and RO3) are mapped and verified here.">
+        data-notes="In Iteration 2, Cik Izzati's feedback guided the final updates. We added the PDF receipt scanner, WhatsApp poster, A4 sell report, English and Malay toggle, account delete safety and the live Admin panel on Vercel. After testing, she approved the live system in Meet 2. Next, let me show how her feedback became the Use Case diagram.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -885,7 +885,7 @@
            SLIDE 09: CHAPTER 4 FINDINGS (1/2) - REQUIREMENTS & USE CASE
            =============================================================== -->
       <section class="slide" data-section="09 · Use Case Findings"
-        data-notes="Moving into our system findings up to the updated Use Case Diagram. Starting from Cik Izzati's interviews and Prototype 1 Feedback (10 points including EN/BM bilingual support, live /admin, session isolation and dealer/admin account deletion), I applied Satzinger's User Goal Technique and CRUD Matrix to specify System Requirements FR1 to FR15 and NFR1 to NFR5 first, then finalized our 10 Use Cases (UC1 to UC10) and Use Case Diagram with clean verb-first UML labels.">
+        data-notes="To turn interviews and 10 feedback points into the Use Case diagram, I followed three simple steps. First, I used the User Goal method to list actions in plain words. Second, I ran a CRUD table check across our data to catch missing actions like Login, Approve Dealer or Delete Account. Third, I wrote system rules FR1 to FR15 and NFR1 to NFR5, then locked in 10 Use Cases. Next, our biggest AI finding.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -957,7 +957,7 @@
            SLIDE 10: PROJECT HIGHLIGHT - K-NN K=5 & ALTAIR VERIFICATION
            =============================================================== -->
       <section class="slide" data-section="10 · AI Validation Highlight"
-        data-notes="This is our biggest technical highlight. By separating Sell decisions out of K-NN into deterministic 8% Spread + DCA math and expanding our dataset to 12,149 records (1980-2026) with K=5, my native TypeScript K-NN model achieved 96.58% accuracy and 98.94% BUY precision (only 14 false positives out of 2,424 test days). To prove my custom code was valid, I rebuilt the exact 10-operator pipeline in Altair AI Studio from my Business Analytics class this semester and got 96.57% with the exact same TP=1,307, FP=14 and FN=69!">
+        data-notes="This is my biggest finding. My TypeScript K-NN reached 96.58 percent accuracy and 98.94 percent Buy precision, with only 14 wrong buy calls in 2,424 test days. First, I removed Sell from AI because selling depends on each investor's personal buy price, so spread math handles Sell with zero errors. Second, I used 12,149 days of data and K equals 5. Altair AI Studio from my class also scored 96.57 percent, proving my code works! Next, my build journey.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -1055,7 +1055,7 @@
            SLIDE 11: CURRENT STATE (1/2) - JOURNEY, STAKEHOLDER & PROTOTYPES
            =============================================================== -->
       <section class="slide" data-section="11 · Current State (1/2)"
-        data-notes="Now for the personal side of where the project stands. I am not an AI-track student so I started early during the August semester break to handle the entire AI lifecycle: merging Kaggle, Yahoo Finance and Public Gold scraping, converting USD/oz to MYR/g and cleaning everything in Python and TypeScript since I was not fluent in WEKA. This semester's Business Analytics class taught scraping and Altair AI Studio, which verified my code works accurately! Both Meet #1 (face-to-face) and Meet #2 (Google Meet on the live Vercel build including full EN/BM toggle, account deletion and Live /admin) are now completed and validated by Cik Nurizzati Safiah.">
+        data-notes="Here is my current progress. Since I am not an AI student, I started early during the August break to learn the full process. I merged Kaggle, Yahoo Finance and Public Gold prices, then cleaned and tested everything in Python and TypeScript because I was weak in WEKA. This semester, my Business Analytics class taught Altair AI Studio, which confirmed my code is right. Both Meet 1 and Meet 2 with Cik Izzati passed all eight checks. Finally, my timeline.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -1147,7 +1147,7 @@
            SLIDE 12: CURRENT STATE (2/2) - GANTT, DOCS STATUS & ROADMAP
            =============================================================== -->
       <section class="slide" data-section="12 · Current State (2/2)"
-        data-notes="To wrap up, here is my schedule and documentation status. On the Gantt tracker, Milestone 2 is effectively complete: UC1 to UC10 are all live on Vercel including the EN/BM bilingual toggle, account deletion and live /admin panel with cookie session isolation and Meet #2 validation with Cik Izzati is done. Thesis Chapters 1-5 are updated (with Chapter 5 drafted early per Dr. Maslina's advice), while SRS and SDD are currently being refined to align with UC1-UC10 before the Final Exhibition. Thank you Dr. Maslina, I welcome your feedback and questions!">
+        data-notes="To wrap up, all main system work for Milestone 2 is complete on Vercel including all 10 Use Cases, English and Malay toggle, account delete safety and Live Admin. Meet 2 validation is also done. Thesis Chapters 1 to 5 are updated, with Chapter 5 written early as advised. Right now I am only updating SRS and SDD before the January 2027 Exhibition. Thank you Dr. Maslina.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -1278,7 +1278,7 @@
            SLIDE 13: APPENDIX 01 - METHODOLOGY ADAPTATION FLOW
            =============================================================== -->
       <section class="slide" data-appendix="true" data-section="A1 · Methodology Flow"
-        data-notes="This Q&A slide walks step by step through how our Evolutionary Prototyping diagram was derived. Starting from Hadi et al. (2025), their web gold prediction diagram contained an unlabeled dashed loop and a separate post-prototype Implementation block. Samir (2025) defines that pattern as Throwaway Prototyping where the prototype is discarded before building the final system. Following Senarath (2021) and because our Next.js, Supabase and Vercel stack continuously evolves a single live codebase, I replaced the dashed line with an explicit Approved? Yes/No stakeholder gate and removed the redundant rebuild block while keeping phase names general so future researchers can reuse the framework.">
+        data-notes="If asked how I changed the methodology diagram, here are the four steps. First, Hadi et al. (2025) had a dashed return line and an extra build box. Second, Samir (2025) defines that as Throwaway Prototyping. Third, Senarath (2021) explains Evolutionary Prototyping keeps improving the same draft. Since I use Next.js, Supabase and Vercel, Step 4 removes the extra build box and adds an Approved check.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -1380,7 +1380,7 @@
            SLIDE 14: APPENDIX 02 - USER GOAL, CRUD & REQUIREMENTS BACKUP
            =============================================================== -->
       <section class="slide" data-appendix="true" data-section="A2 · Textbook Backup"
-        data-notes="This slide provides direct textbook backing to clarify how stakeholder interviews become Use Cases, System Requirements (FR/NFR) and the Use Case Diagram. First, Satzinger et al. (7th ed., Ch. 3 p. 74) instructs eliciting user goals in imperative Verb-Noun form as preliminary Use Cases. Second, Satzinger (Ch. 5 p. 146-147) uses CRUD validation across domain entities to catch missing Use Cases (for us: Login, Delete Dealer Account and Approve/Reject). Third, IREB CPRE v3.0.1 (p. 19) establishes that User/Stakeholder Requirements precede detailed System Requirements (FR1-15 & NFR1-5), which then solidify the final hierarchical UC1-UC10 list. Click any textbook crop below to zoom the original page.">
+        data-notes="If asked for book proof on how I wrote requirements, here are the exact pages. First, Satzinger Chapter 3 starts with user goals in simple action-noun words. Second, Satzinger Chapter 5 uses a CRUD table to catch missing actions like Login, Delete Account and Approve Dealer. Third, IREB shows plain user needs come before system rules and then become our final 10 Use Cases. Click any image to zoom.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -1480,7 +1480,7 @@
            SLIDE 15: APPENDIX 03 - FULL DATA PREPARATION, CLEANING & EVAL
            =============================================================== -->
       <section class="slide" data-appendix="true" data-section="A3 · Data & AI Pipeline"
-        data-notes="This appendix walks step by step through how all raw data was prepared, cleaned, converted, engineered and evaluated across scripts/seed_merged_data.ts and scripts/evaluate_knn.ts. I merged Kaggle 1980-Mar 2026 gold prices with 149-day Yahoo Finance GC=F gap data, dropped the first 50 NaN warm-up rows to obtain 12,149 chronological records, converted USD/oz to MYR/gram using (USD/oz * MYR Rate) / 31.1034768, engineered continuous RSI-14 and MACD(12,26,9) into 12,116 complete feature rows and ran four evaluations with strict train-only Min-Max scaling: Chronological 80/20 split (96.58%), 5-Fold CV (95.46%), 500-Day Walk-Forward (94.68% & MAPE 0.72%) and Altair AI Studio audit (96.57%).">
+        data-notes="If asked how I prepared and tested the AI data, here are the four steps. First, I merged Kaggle 1980 to 2026 prices with Yahoo Finance and our Public Gold scraper. Second, I dropped 50 blank warm-up rows to keep 12,149 clean days and changed USD per ounce to Ringgit per gram. Third, I built RSI and MACD values and scaled training data only to avoid cheating. Fourth, all four tests scored between 94.68 and 96.58 percent.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -1596,7 +1596,7 @@
            SLIDE 16: APPENDIX 04 - KNN BUY/HOLD SCOPE & 96.58% REALITY
            =============================================================== -->
       <section class="slide" data-appendix="true" data-section="A4 · K-NN Deep Dive"
-        data-notes="Two key technical questions are often asked about our K-NN engine. First, why remove SELL and predict only BUY and HOLD? Because in Public Gold GAP, selling depends on each individual downliner's weighted DCA purchase cost and spread (default 8%), not market price indicators alone. Two investors on the same day can have opposite optimal decisions: Investor A at RM450/g profits and should SELL while Investor B at RM618/g would realize a loss and should HOLD. Deterministic math in lib/pg/spread.ts handles SELL with zero prediction error. Second, does 96.58% mean the AI almost never makes mistakes? Honestly, no. That accuracy reflects how closely K-NN matches historical technical discount zones across 2,424 test days, where 14 False Positives and 69 False Negatives still occurred while live 500-day Walk-Forward accuracy is 94.68%. So K-NN serves strictly as a confidence-scored advisory aid for dealers rather than autonomous trading.">
+        data-notes="If asked why K-NN skips Sell and what 96.58 percent means, here is the simple answer. Two investors on the same day pay different prices: Investor A at RM450 profits and can sell, while Investor B at RM618 would lose and should hold, so spread math calculates Sell personally. Also, 96.58 percent still had 14 wrong buys and 69 missed buys, with 94.68 percent in live tests. So AI is a guide, not an auto-bot.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
@@ -1698,7 +1698,7 @@
            SLIDE 17: APPENDIX 05 - INVOICE PARSER MECHANISM & REAL SAMPLES
            =============================================================== -->
       <section class="slide" data-appendix="true" data-section="A5 · Invoice Parser Proof"
-        data-notes="Here is the detailed mechanism of our PDF Invoice Parser implemented in upload-invoice-modal.tsx alongside both real Public Gold receipt types I used to design and test the Regex rules. First, pdfjs-dist reads page 1 text directly in-browser (up to 10 PDFs per batch with /api/invoices/parse fallback). Second, our classifier detects whether the document is a Buyback Receipt (PV Red) or Purchase Proforma Invoice (Green). Third, tailored Regex extracts all 7 attributes with 0.0001g precision and normalizes dates to ISO YYYY-MM-DD. Fourth, duplicate Doc/Receipt numbers are rejected and manual editing is blocked to preserve official receipt authenticity. Notice on the right both real samples (with IC, telephone and bank account PII safely redacted and parsed Regex fields highlighted).">
+        data-notes="If asked how the PDF scanner works, here are four steps plus real receipt samples. First, the browser reads page 1 of up to 10 PDFs with a server backup. Second, it detects green purchase or red buyback receipts. Third, Regex pulls seven exact details like reference number, date, weight and price without manual edits so records stay genuine. Fourth, duplicate numbers are blocked. Real redacted samples are shown on the right.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
