@@ -1327,6 +1327,20 @@ body.sidebar-open .sidebar-backdrop {
   margin-bottom: 3px;
 }
 
+.lr-table-wrap {
+  flex: 1 1 auto !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.lr-table-wrap .clean-table {
+  height: 100%;
+}
+
+.lr-table-wrap .clean-table td {
+  vertical-align: middle;
+}
+
 .lr-split {
   display: grid;
   grid-template-columns: 1.38fr 0.62fr;
