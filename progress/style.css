@@ -1909,7 +1909,7 @@ body.sidebar-open .sidebar-backdrop {
 }
 
 .story-node {
-  padding: 18px 20px;
+  padding: 13px 16px;
   border-radius: 11px;
   background: #FFFFFF;
   border: 1.5px solid var(--border);
@@ -1946,8 +1946,9 @@ body.sidebar-open .sidebar-backdrop {
 
 .meet-pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 106px minmax(0, 1fr);
   gap: 10px;
+  align-items: stretch;
 }
 
 .meet-thumb-wrap {
@@ -1956,15 +1957,27 @@ body.sidebar-open .sidebar-backdrop {
   overflow: hidden;
   border: 1px solid rgba(254, 240, 138, 0.45);
   cursor: zoom-in;
-  background: #7C2D12;
+  background: #0F172A;
+  height: 138px;
 }
 
 .meet-thumb-wrap .meet-photo {
   width: 100%;
-  height: 76px;
+  height: 100%;
   border: none;
   border-radius: 0;
   display: block;
+  object-fit: cover;
+}
+
+.meet-thumb-wrap.portrait .meet-photo {
+  object-fit: cover;
+  object-position: center 62%;
+}
+
+.meet-thumb-wrap.wide .meet-photo {
+  object-fit: contain;
+  background: #0F172A;
 }
 
 .meet-thumb-cap {
@@ -2535,7 +2548,8 @@ body.sidebar-open .sidebar-backdrop {
   .step-title { font-size: 15px; margin-bottom: 3px; }
   .step-desc { font-size: 12.4px; line-height: 1.4; }
   .meet-card { padding: 10px 12px; gap: 6px; }
-  .meet-thumb-wrap .meet-photo { height: 64px; }
+  .meet-pair { grid-template-columns: 88px minmax(0, 1fr); }
+  .meet-thumb-wrap { height: 112px; }
   .scope-panel { padding: 14px; gap: 10px; }
   .scope-card { padding: 12px 14px; }
   .obj-item { padding: 11px 14px; }
@@ -2756,8 +2770,10 @@ body.sidebar-open .sidebar-backdrop {
   .uc-mini-grid { grid-template-columns: 1fr; }
 
   .meet-card { padding: 12px; }
-  .meet-pair { grid-template-columns: 1fr; gap: 8px; }
-  .meet-thumb-wrap .meet-photo { width: 100%; height: 145px; }
+  .meet-pair { grid-template-columns: 1fr; gap: 10px; }
+  .meet-thumb-wrap { height: auto !important; }
+  .meet-thumb-wrap.portrait .meet-photo { width: 100%; height: 260px; object-fit: cover; object-position: center 58%; }
+  .meet-thumb-wrap.wide .meet-photo { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
 
   .doc-row { grid-template-columns: 1fr; gap: 6px; }
   .gap-banner { flex-direction: column; align-items: flex-start; gap: 8px; }
