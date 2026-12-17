@@ -107,7 +107,7 @@
               </h1>
               <div class="cover-rule-draw" aria-hidden="true"></div>
               <p class="cover-sub stagger" data-d="2">
-                A web-based decision support platform combining K-Nearest Neighbor (K-NN) Buy guidance with deterministic Spread and DCA Sell calculations to help dealers guide long-term physical gold investors.
+                A web-based decision support platform combining K-Nearest Neighbor (K-NN) Buy guidance with exact Spread and DCA Sell math to help dealers guide long-term physical gold investors.
               </p>
             </div>
 
@@ -352,7 +352,7 @@
           </div>
 
           <div class="slide-foot">
-            <span>Buy Guidance = Predictive (K-NN K=5) · Sell Guidance = Deterministic Math (Spread + DCA)</span>
+            <span>Buy Guidance = Predictive (K-NN K=5) · Sell Guidance = Exact Math (Spread + DCA)</span>
             <span>Objectives &amp; Scope</span>
           </div>
         </div>
@@ -492,7 +492,7 @@
                       <td><strong>Hadi et al. (2025)</strong><br /><span class="pill pill-gold" style="margin-top:4px;">Academic</span></td>
                       <td>Web K-NN Buy/Hold/Sell (85.85%), RSI, MACD, ROC &amp; Confidence Score</td>
                       <td>Personal investors only; no dealer downliner hub and no Public Gold 6-9% physical spread logic.</td>
-                      <td class="col-hi">Multi-downliner PG Code portfolio hub + deterministic 8% Spread &amp; DCA Sell simulator (separate from K-NN).</td>
+                      <td class="col-hi">Multi-downliner PG Code portfolio hub + exact 8% Spread &amp; DCA Sell calculator (separate from K-NN).</td>
                     </tr>
                     <tr>
                       <td><strong>Narendran (2024)</strong><br /><span class="pill pill-gold" style="margin-top:4px;">Academic</span></td>
@@ -985,7 +985,7 @@
               </div>
               <div class="kpi">
                 <div class="kpi-val" data-count="0.72" data-decimals="2" data-suffix="%">0.72%</div>
-                <div class="kpi-lbl">Walk-Forward MAPE</div>
+                <div class="kpi-lbl">Avg. Price Error (MAPE)</div>
               </div>
               <div class="kpi">
                 <div class="kpi-val" data-count="12149" data-comma="true">12,149</div>
@@ -998,22 +998,22 @@
                 <div class="insight-card stagger" data-d="2">
                   <h3>Why Accuracy Jumped Above Literature (85.85% &#8594; 96.58%)</h3>
                   <p>
-                    1. <strong>Separated Sell from K-NN:</strong> Sell depends on known investor DCA cost and 8% spread rather than blind prediction. K-NN focuses purely on binary <code>BUY / HOLD</code>.<br />
-                    2. <strong>Tuned K=3 &#8594; K=5:</strong> Across 12,116 complete feature rows (9.5x larger than Hadi et al., 2025), <code>K=5</code> smooths short-term noise without underfitting.
+                    1. <strong>Separated Sell from K-NN:</strong> Sell depends on each investor's buy cost and 8% price gap rather than guessing. K-NN only chooses between <code>BUY</code> and <code>HOLD</code>.<br />
+                    2. <strong>Tuned K=3 &#8594; K=5:</strong> Across 12,116 cleaned daily records (9.5x larger than Hadi et al., 2025), checking <code>K=5</code> past days gives calmer signals during sudden price swings.
                   </p>
                 </div>
 
                 <div class="insight-card stagger" data-d="3">
-                  <h3>Exact Cross-Tool Parity (Chronological 80/20 Split)</h3>
+                  <h3>Double-Checked in Altair AI Studio (80/20 Time Split)</h3>
                   <p>
-                    Independent verification in <strong>Altair AI Studio 2026.1.1</strong> using identical linear split and Min-Max normalization yielded <strong>100% identical counts</strong> across all 2,423 overlapping test days: <code>TP = 1,307</code>, <code>FP = 14</code> and <code>FN = 69</code> (1-row TN rounding difference: 1,034 vs 1,033).
+                    Running the exact same past-to-future 80/20 test in <strong>Altair AI Studio 2026.1.1</strong> gave matching results across 2,423 test days: <code>1,307</code> correct Buy (TP), <code>14</code> wrong Buy (FP) and <code>69</code> missed Buy (FN), with just a 1-day Hold rounding gap (1,034 vs 1,033).
                   </p>
                 </div>
 
                 <div class="insight-card stagger" data-d="4" style="background: var(--bg-elevated);">
-                  <h3>Production Sliding Window &amp; Error Check</h3>
+                  <h3>Recent 500-Day Test &amp; Daily Price Error</h3>
                   <p>
-                    Live 500-day Walk-Forward simulation sustains <strong>94.68% accuracy</strong> with daily tracking error <strong>MAE = &#177;RM 2.51/g</strong> and <strong>MAPE = 0.72%</strong> (<em>Highly Accurate</em> &lt;10%, Lewis 1982).
+                    Testing day by day across the latest 500 days stays steady at <strong>94.68% accuracy</strong>, with predicted daily gold price differing by only <strong>&#177;RM 2.51/g</strong> on average (<strong>0.72% MAPE</strong>, rated <em>Highly Accurate</em> &lt;10% by Lewis, 1982).
                   </p>
                 </div>
               </div>
@@ -1512,12 +1512,12 @@
               <div class="flow5-node">
                 <div class="flow5-k">Step 4 · Train/Test</div>
                 <div class="flow5-t">Label &amp; Min-Max</div>
-                <div class="flow5-s">Rule labels (<code>RSI&#8804;52</code> discount) + 80/20 chronological split; Min-Max fit on Train only.</div>
+                <div class="flow5-s">Rule labels (<code>RSI&#8804;52</code> discount) + past-to-future 80/20 split; Min-Max fit on Train only.</div>
               </div>
               <div class="flow5-node hi">
                 <div class="flow5-k">Step 5 · Verified</div>
                 <div class="flow5-t">4-Way Evaluation</div>
-                <div class="flow5-s">96.58% Split · 95.46% 5-Fold CV · 94.68% 500d Walk-Forward · 96.57% Altair.</div>
+                <div class="flow5-s">96.58% Split · 95.46% 5-Fold CV · 94.68% 500d Recent Test · 96.57% Altair.</div>
               </div>
             </div>
 
@@ -1569,16 +1569,16 @@
                 </div>
                 <div class="diff-items">
                   <div class="diff-item">
-                    <strong>1. Strictly Chronological 80/20 Evaluation</strong>
-                    <span>Trained on older history (9,692 days) and tested strictly forward on unseen recent years (2,424 days) instead of random shuffling that leaks future prices.</span>
+                    <strong>1. Past-to-Future 80/20 Split (No Future Cheating)</strong>
+                    <span>Trained on older history (9,692 days) and tested only on unseen recent years (2,424 days) instead of random mixing that leaks future prices.</span>
                   </div>
                   <div class="diff-item">
-                    <strong>2. Train-Only Min-Max Normalization Bounds</strong>
-                    <span>In both <code>lib/ml/knn.ts</code> and <code>evaluate_knn.ts</code>, feature min/max bounds are computed solely from training rows then clamped onto queries.</span>
+                    <strong>2. Train-Only Scaling Range</strong>
+                    <span>Both <code>lib/ml/knn.ts</code> and <code>evaluate_knn.ts</code> lock min-max number ranges using training days only so test days stay unseen.</span>
                   </div>
                   <div class="diff-item">
-                    <strong>3. Production 500-Day Sliding Window Verification</strong>
-                    <span>Matches real Vercel production behavior across 2,424 live walk-forward days (<strong>94.68% Acc</strong>, <strong>MAE &#177;RM 2.51/g</strong>, <strong>MAPE 0.72%</strong>).</span>
+                    <strong>3. Recent 500-Day Day-by-Day Test</strong>
+                    <span>Matches how the live Vercel app behaves day by day over recent price moves (<strong>94.68% Acc</strong>, avg error <strong>&#177;RM 2.51/g</strong> and <strong>0.72% MAPE</strong>).</span>
                   </div>
                 </div>
               </div>
@@ -1614,7 +1614,7 @@
               <div class="qa-col-card stagger" data-d="1">
                 <div class="lr-head-row">
                   <h3 class="lr-choice-title">1. Why Exclude SELL From K-NN?</h3>
-                  <span class="pill pill-good">Deterministic Sell</span>
+                  <span class="pill pill-good">Exact Math Formula</span>
                 </div>
 
                 <p class="step-p" style="font-size: 13px;">
@@ -1638,12 +1638,12 @@
 
                 <div class="formula-pill-box">
                   <strong>Exact Math Engine (<code>lib/pg/spread.ts</code>):</strong><br />
-                  <code>Break-Even = Avg DCA / (1 - Spread)</code> · Signals <code>SELL</code> strictly when Net Profit &gt; RM 0, freeing K-NN (<code>K=5</code>) to specialize in binary <strong>BUY / HOLD</strong> discount zones.
+                  <code>Break-Even = Avg DCA / (1 - Spread)</code> · Signals <code>SELL</code> strictly when Net Profit &gt; RM 0, freeing K-NN (<code>K=5</code>) to focus only on <strong>BUY / HOLD</strong> discount zones.
                 </div>
 
                 <div class="diff-item" style="flex: 1;">
                   <strong>Resulting Architecture Benefit (3-Class &#8594; 2-Class Clean Split)</strong>
-                  <span>Removing subjective Sell labels prevents contradictory class overlap across investors with different entry costs. K-NN handles shared market entry timing while deterministic accounting guarantees exact RM &amp; break-even accuracy on exit.</span>
+                  <span>Removing personal Sell decisions stops conflicting signals between investors with different buy prices. K-NN handles market Buy timing while exact accounting math gives exact RM profit &amp; break-even figures on Sell.</span>
                 </div>
               </div>
 
@@ -1665,7 +1665,7 @@
                   </div>
                   <div class="err-tile">
                     <div class="err-v" style="color: var(--emerald);">94.68%</div>
-                    <div class="err-l">Live 500d Walk-Forward</div>
+                    <div class="err-l">Recent 500-Day Test</div>
                   </div>
                 </div>
 
@@ -1679,8 +1679,8 @@
                     <span>Test split still produced <strong>14 False Positives</strong> (premature BUY alerts; 98.94% Precision) and <strong>69 False Negatives</strong> (missed discounts; 94.99% Recall).</span>
                   </div>
                   <div class="diff-item">
-                    <strong>Shock Sensitivity &amp; Human-in-the-Loop Safeguard</strong>
-                    <span>During the rapid 2024-2026 rally, 500-day Walk-Forward accuracy softens to <strong>94.68%</strong> (MAE &#177;RM 2.51/g). Thus the UI exposes vote counts (e.g. 5/5) as <strong>dealer decision support</strong>, not auto-trading.</span>
+                    <strong>Fast Price Jump Effect &amp; Dealer Control</strong>
+                    <span>During the sharp 2024-2026 rally, day-by-day 500-day accuracy softens slightly to <strong>94.68%</strong> (avg error &#177;RM 2.51/g). So the UI shows K-NN votes (e.g. 5/5) as a <strong>guide for dealers</strong>, not automatic trading.</span>
                   </div>
                 </div>
               </div>
