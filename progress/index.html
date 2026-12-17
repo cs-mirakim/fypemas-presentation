@@ -52,7 +52,7 @@
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
             <circle cx="12" cy="12" r="3"/>
           </svg>
-          <span>Q&amp;A (5)</span>
+          <span>Q&amp;A (6)</span>
         </button>
       </div>
       <nav id="slideNavList" class="slide-nav-list" aria-label="Slide index"></nav>
@@ -1371,7 +1371,7 @@
 
           <div class="slide-foot">
             <span>Q&amp;A Reference · Visual &amp; Theoretical Trail: Hadi et al. (2025) + Samir (2025) + Senarath (2021)</span>
-            <span>Appendix 1 of 5</span>
+            <span>Appendix 1 of 6</span>
           </div>
         </div>
       </section>
@@ -1471,7 +1471,7 @@
 
           <div class="slide-foot">
             <span>Click any textbook excerpt above to verify the exact primary source with supervisor or examiners</span>
-            <span>Appendix 2 of 5</span>
+            <span>Appendix 2 of 6</span>
           </div>
         </div>
       </section>
@@ -1587,7 +1587,7 @@
 
           <div class="slide-foot">
             <span>Q&amp;A Reference · Full pipeline verifiable via scripts/seed_merged_data.ts &amp; scripts/evaluate_knn.ts</span>
-            <span>Appendix 3 of 5</span>
+            <span>Appendix 3 of 6</span>
           </div>
         </div>
       </section>
@@ -1689,7 +1689,7 @@
 
           <div class="slide-foot">
             <span>Balanced Technical Defense: Clear domain separation + transparent acknowledgment of ML limitations</span>
-            <span>Appendix 4 of 5</span>
+            <span>Appendix 4 of 6</span>
           </div>
         </div>
       </section>
@@ -1771,7 +1771,84 @@
 
           <div class="slide-foot">
             <span>Q&amp;A Reference · Orange boxes highlight exact Regex targets; personal IC, phone &amp; bank details redacted</span>
-            <span>Appendix 5 of 5</span>
+            <span>Appendix 5 of 6</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 18: APPENDIX 06 - DOMAIN CLASS DIAGRAM & EXPLANATION
+           =============================================================== -->
+      <section class="slide" data-appendix="true" data-section="A6 · Domain Class"
+        data-notes="If asked about my Domain Class Diagram, it shows the eight main data boxes in my system. First, I used the Noun Technique from Satzinger to pick six stored items: Administrator, DealerRegistration, Dealer, Investor, GoldInvoice and GoldPriceRecord. Second, I used Brainstorming to add BuyGuidance and SellGuidance so AI Buy advice stays separate from personal Sell math. You can click the diagram to zoom in.">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div>
+              <div class="kicker">Appendix 06 · Q&amp;A Design &amp; Data Structure</div>
+              <h2 class="slide-title">
+                <span class="reveal-line"><span>Domain Class Diagram: How System Data Connects</span></span>
+              </h2>
+            </div>
+            <span class="slide-tag emerald">8 Classes · Noun &amp; Brainstorming</span>
+          </div>
+
+          <div class="slide-body">
+            <div class="uc-split">
+              <div class="req-flow">
+                <div class="req-step stagger" data-d="1">
+                  <div class="req-step-h">
+                    <span>1. How These 8 Classes Were Found</span>
+                    <span class="pill pill-gold">Satzinger Ch. 4</span>
+                  </div>
+                  <p class="req-step-p">
+                    <strong>Noun Technique (6 Core Items):</strong> Picked real nouns from user interviews (<code>Administrator</code>, <code>DealerRegistration</code>, <code>Dealer</code>, <code>Investor</code>, <code>GoldInvoice</code>, <code>GoldPriceRecord</code>).<br />
+                    <strong>Brainstorming (2 Helper Classes):</strong> Added <code>BuyGuidance</code> &amp; <code>SellGuidance</code> for live calculations without extra static tables.
+                  </p>
+                </div>
+
+                <div class="req-step stagger" data-d="2">
+                  <div class="req-step-h">
+                    <span>2. Three Main Flows in This Diagram</span>
+                    <span class="pill">Plain Explanation</span>
+                  </div>
+                  <p class="req-step-p">
+                    <strong>Access:</strong> <code>Administrator</code> checks <code>DealerRegistration</code> before approving a <code>Dealer</code>.<br />
+                    <strong>Portfolio:</strong> One <code>Dealer</code> manages many <code>Investor</code> profiles; each investor owns many <code>GoldInvoice</code> receipts.<br />
+                    <strong>Guidance Split:</strong> <code>BuyGuidance</code> checks <code>GoldPriceRecord</code>; <code>SellGuidance</code> combines <code>GoldInvoice</code> + <code>GoldPriceRecord</code>.
+                  </p>
+                </div>
+
+                <div class="uc-pills-box stagger" data-d="3">
+                  <div class="panel-eyebrow" style="margin-bottom: 4px;">Domain Class to Supabase Mapping</div>
+                  <div class="uc-mini-grid">
+                    <div><strong>Administrator</strong> &#8594; <code>public.admin</code></div>
+                    <div><strong>DealerRegistration</strong> &#8594; <code>dealer_registrations</code></div>
+                    <div><strong>Dealer</strong> &#8594; <code>auth.users</code> (OAuth)</div>
+                    <div><strong>Investor</strong> &#8594; <code>public.investors</code></div>
+                    <div><strong>GoldInvoice</strong> &#8594; <code>public.invoices</code></div>
+                    <div><strong>GoldPriceRecord</strong> &#8594; <code>daily</code> &amp; <code>historical</code></div>
+                    <div><strong>BuyGuidance</strong> &#8594; Live K-NN Engine</div>
+                    <div><strong>SellGuidance</strong> &#8594; Live Spread + DCA</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="diagram-panel new-ver stagger" data-d="2" style="padding: 16px;">
+                <div class="diag-header">
+                  <span class="diag-title">Domain Class Diagram</span>
+                  <span class="pill">8 Classes · 1-to-Many Links</span>
+                </div>
+                <div class="zoom-frame" data-zoom-src="assets/domain-class-diagram.png" data-zoom-caption="Domain Class Diagram (8 Classes: Access Control, Portfolio & Separated Buy/Sell Guidance)">
+                  <img src="assets/domain-class-diagram.png" alt="Domain Class Diagram with 8 Domain Classes" />
+                  <span class="zoom-hint">Click to zoom full screen</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Shows how system concepts connect before mapping into physical Supabase tables</span>
+            <span>Appendix 6 of 6</span>
           </div>
         </div>
       </section>
