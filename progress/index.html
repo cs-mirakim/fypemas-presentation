@@ -1371,98 +1371,232 @@
 
           <div class="slide-foot">
             <span>Q&amp;A Reference · Visual &amp; Theoretical Trail: Hadi et al. (2025) + Samir (2025) + Senarath (2021)</span>
-            <span>Appendix 1 of 6</span>
+            <span>Appendix 1 of 8</span>
           </div>
         </div>
       </section>
 
       <!-- ===============================================================
-           SLIDE 14: APPENDIX 02 - USER GOAL, CRUD & REQUIREMENTS BACKUP
+           SLIDE 14A: APPENDIX 02A - FULL TEXTBOOK FLOW & ELICITATION
            =============================================================== -->
-      <section class="slide" data-appendix="true" data-section="A2 · Textbook Backup"
-        data-notes="If asked for book proof on how I wrote requirements, here are the exact pages. First, Satzinger Chapter 3 starts with user goals in simple action-noun words. Second, Satzinger Chapter 5 uses a CRUD table to catch missing actions like Login, Delete Account and Approve Dealer. Third, IREB shows plain user needs come before system rules and then become our final 10 Use Cases. Click any image to zoom.">
+      <section class="slide" data-appendix="true" data-section="A2A · Textbook Flow"
+        data-notes="If asked how I turned interviews into system requirements, this slide shows the exact six steps from our textbook. We start with structured interviews, list user goals, pick out nouns, check attributes, run a CRUD table check and lock the final 10 use cases with testable rules. Below are the two book pages proving how we interview users and how diagrams check each other. Next, how we extract use cases and data.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
-              <div class="kicker">Appendix 02 · Q&amp;A Academic Backup</div>
+              <div class="kicker">Appendix 02A · Q&amp;A Academic Backup (1 of 3)</div>
               <h2 class="slide-title">
-                <span class="reveal-line"><span>Textbook Proof: User Goal, CRUD Matrix &amp; Requirements Flow</span></span>
+                <span class="reveal-line"><span>End-to-End Requirements Flow &amp; Interview Method</span></span>
               </h2>
             </div>
-            <span class="slide-tag emerald">Satzinger (7th ed.) &amp; IREB CPRE v3.0.1</span>
+            <span class="slide-tag emerald">Satzinger (7th ed., 2016)</span>
           </div>
 
           <div class="slide-body qa-appendix-grid">
-            <div class="flow5-ribbon stagger" data-d="1">
+            <div class="flow6-ribbon stagger" data-d="1">
               <div class="flow5-node">
-                <div class="flow5-k">01 · Elicitation</div>
-                <div class="flow5-t">User Needs</div>
-                <div class="flow5-s">Interviews &amp; Prototype 1 feedback captured in plain stakeholder words.</div>
+                <div class="flow5-k">01 · Ch. 2, p. 51</div>
+                <div class="flow5-t">Interview</div>
+                <div class="flow5-s">Open, closed &amp; "what if" questions captured in transcript.</div>
               </div>
               <div class="flow5-node">
-                <div class="flow5-k">02 · Satzinger Ch. 3</div>
-                <div class="flow5-t">User Goal Technique</div>
-                <div class="flow5-s">Extracts Verb-Noun actor goals into preliminary Use Cases.</div>
+                <div class="flow5-k">02 · Ch. 3, p. 74</div>
+                <div class="flow5-t">User Goal</div>
+                <div class="flow5-s">Verb-noun goals become preliminary use cases.</div>
               </div>
               <div class="flow5-node">
-                <div class="flow5-k">03 · Satzinger Ch. 5</div>
-                <div class="flow5-t">CRUD Matrix Audit</div>
-                <div class="flow5-s">Cross-checks entities to catch missing Register, Login &amp; Delete flows.</div>
+                <div class="flow5-k">03 · Ch. 4, p. 97</div>
+                <div class="flow5-t">Noun Triage</div>
+                <div class="flow5-s">Sort each noun into Include, Research or Exclude.</div>
               </div>
               <div class="flow5-node">
-                <div class="flow5-k">04 · IREB EU 3.1.2</div>
-                <div class="flow5-t">System Requirements</div>
-                <div class="flow5-s">Specifies testable FR1-FR15 &amp; NFR1-NFR5 before final lock.</div>
+                <div class="flow5-k">04 · Ch. 4, p. 98</div>
+                <div class="flow5-t">Attribute Check</div>
+                <div class="flow5-s">Resolve Research items into entity fields or formulas.</div>
+              </div>
+              <div class="flow5-node">
+                <div class="flow5-k">05 · Ch. 5, p. 147</div>
+                <div class="flow5-t">CRUD Matrix</div>
+                <div class="flow5-s">Entity vs use case table catches missing operations.</div>
               </div>
               <div class="flow5-node hi">
-                <div class="flow5-k">05 · Final Output</div>
-                <div class="flow5-t">UC1-UC10 Diagram</div>
-                <div class="flow5-s">Final hierarchical Use Case scope &amp; Verb-Noun UML diagram.</div>
+                <div class="flow5-k">06 · Final Output</div>
+                <div class="flow5-t">UC1-UC10 &amp; FR/NFR</div>
+                <div class="flow5-s">Final UML diagram &amp; clear testable system rules.</div>
               </div>
             </div>
 
-            <div class="proof3-grid stagger" data-d="2">
+            <div class="proof2-grid stagger" data-d="2">
               <article class="proof-card">
                 <div class="diag-header">
-                  <span class="diag-title" style="font-size: 14px;">Satzinger (2016) · Ch. 3, p. 74</span>
+                  <span class="diag-title" style="font-size: 14px;">Satzinger (2016) · Ch. 2, pp. 51-52</span>
+                  <span class="pill pill-gold">Interviewing</span>
+                </div>
+                <blockquote class="proof-quote">
+                  "A discussion that starts with <strong>open-ended questions</strong> usually shifts gradually to <strong>closed-ended questions</strong> that elicit or confirm specific details of a business process."
+                </blockquote>
+                <p class="proof-apply"><strong>Applied here:</strong> Structured interviews separate direct stakeholder answers from researcher technical notes, with exception checks for spread, price close and privacy.</p>
+                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-interview.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 2, p. 51): Question Types for Stakeholder Interviews">
+                  <img src="assets/ref-satzinger-interview.png" alt="Satzinger Interview Question Types page 51" />
+                  <span class="zoom-hint">Click to zoom book page</span>
+                </div>
+              </article>
+
+              <article class="proof-card">
+                <div class="diag-header">
+                  <span class="diag-title" style="font-size: 14px;">Satzinger (2016) · Ch. 5, p. 148</span>
+                  <span class="pill pill-good">Model Sync</span>
+                </div>
+                <blockquote class="proof-quote">
+                  "The <strong>use case diagram</strong> and the <strong>domain model class diagram</strong> are the primary models from which others draw information... development of a new diagram often helps refine and correct a previous diagram."
+                </blockquote>
+                <p class="proof-apply"><strong>Applied here:</strong> Our two iterations refine use cases and domain entities side by side instead of pretending analysis happens once without feedback.</p>
+                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-fig5-14.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 5, p. 148, Figure 5-14): Relationships Among Object-Oriented Requirements Models">
+                  <img src="assets/ref-satzinger-fig5-14.png" alt="Satzinger Figure 5-14 relationships among models" />
+                  <span class="zoom-hint">Click to zoom book page</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Click any textbook excerpt above to verify exact primary sources during Q&amp;A</span>
+            <span>Appendix 2 of 8</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 14B: APPENDIX 02B - USER GOAL, NOUN & ATTRIBUTES
+           =============================================================== -->
+      <section class="slide" data-appendix="true" data-section="A2B · Goal, Noun &amp; Attr"
+        data-notes="Here are the three book pages showing how we turn plain interview sentences into clean use cases and data tables. First, the User Goal method writes goals in action-noun words. Second, the Noun method sorts every single noun into Include, Research or Exclude. Third, we resolve Research items into fields inside an entity, like PG Code inside Investor. Next, how CRUD checks for gaps and how we write clear system rules.">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div>
+              <div class="kicker">Appendix 02B · Q&amp;A Academic Backup (2 of 3)</div>
+              <h2 class="slide-title">
+                <span class="reveal-line"><span>From Transcript to Use Cases &amp; Entities: Goal, Noun &amp; Attributes</span></span>
+              </h2>
+            </div>
+            <span class="slide-tag emerald">Satzinger Ch. 3 &amp; Ch. 4</span>
+          </div>
+
+          <div class="slide-body qa-appendix-grid">
+            <div class="proof3-grid stagger" data-d="1">
+              <article class="proof-card">
+                <div class="diag-header">
+                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 3, p. 74</span>
                   <span class="pill pill-gold">User Goal</span>
                 </div>
                 <blockquote class="proof-quote">
-                  "Encourage them to state each goal in the imperative <strong>verb-noun form</strong>, such as Add customer, Update order... Create a list of preliminary use cases organized by type of user."
+                  "Encourage them to state each goal in the imperative <strong>verb-noun form</strong>... Create a list of <strong>preliminary use cases</strong> organized by type of user."
                 </blockquote>
-                <p class="proof-apply"><strong>Applied here:</strong> Every Use Case starts directly with a verb (e.g. <em>Register Dealer Account</em>, <em>View Buy Recommendations</em>) without <code>UC:</code> prefix in UML.</p>
-                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-usergoal.png" data-zoom-caption="Satzinger, Jackson & Burd (7th ed., Ch. 3, p. 74): User Goal Technique & Verb-Noun Naming">
-                  <img src="assets/ref-satzinger-usergoal.png" alt="Satzinger User Goal Technique textbook page 74" />
+                <p class="proof-apply"><strong>Applied here:</strong> Dealer goals become verb-first preliminary use cases (e.g. <em>View Buy Recommendation</em>, <em>Manage Investor Portfolio</em>, <em>Log In Dealer Account</em>).</p>
+                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-usergoal.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 3, p. 74, Figure 3-2): User Goal Technique">
+                  <img src="assets/ref-satzinger-usergoal.png" alt="Satzinger User Goal Technique Figure 3-2 page 74" />
                   <span class="zoom-hint">Click to zoom book page</span>
                 </div>
               </article>
 
               <article class="proof-card">
                 <div class="diag-header">
-                  <span class="diag-title" style="font-size: 14px;">Satzinger (2016) · Ch. 5, p. 146</span>
-                  <span class="pill pill-gold">CRUD Cross-Check</span>
+                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 4, p. 97</span>
+                  <span class="pill pill-gold">Noun Technique</span>
                 </div>
                 <blockquote class="proof-quote">
-                  "The <strong>CRUD technique</strong> is best used to take already identified use cases and verify that there are use cases for create, read, update, and delete as a cross-check."
+                  "Create a master list of all nouns identified and then note whether each one should be <strong>included, excluded or researched further</strong>."
                 </blockquote>
-                <p class="proof-apply"><strong>Applied here:</strong> Auditing domain entities exposed missing lifecycle actions (<em>Login Account</em>, <em>Delete Dealer Account</em> &amp; Admin approval).</p>
-                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-crud.png" data-zoom-caption="Satzinger, Jackson & Burd (7th ed., Ch. 5, pp. 146-147): CRUD Technique to Validate Use Cases">
-                  <img src="assets/ref-satzinger-crud.png" alt="Satzinger CRUD Technique textbook page 146" />
+                <p class="proof-apply"><strong>Applied here:</strong> Every noun is listed one by one. <em>GoldPrice</em> &amp; <em>Investor</em> are Included, outputs like <em>Graf Trend</em> &amp; <em>Vault</em> are Excluded, fields go to Research.</p>
+                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-noun.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 4, p. 97, Figure 4-2): Noun Technique Include, Research and Exclude">
+                  <img src="assets/ref-satzinger-noun.png" alt="Satzinger Noun Technique Figure 4-2 page 97" />
                   <span class="zoom-hint">Click to zoom book page</span>
                 </div>
               </article>
 
               <article class="proof-card">
                 <div class="diag-header">
-                  <span class="diag-title" style="font-size: 14px;">IREB CPRE v3.0.1 · p. 19</span>
-                  <span class="pill pill-good">Abstraction Flow</span>
+                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 4, p. 98</span>
+                  <span class="pill pill-good">Attributes</span>
                 </div>
                 <blockquote class="proof-quote">
-                  "When business requirements and stakeholder requirements are expressed in durable work products... they <strong>precede the specification of system requirements</strong>."
+                  "As you refine your list of nouns, you may redefine many nouns as <strong>attributes</strong>... The attribute that uniquely identifies the thing is called an <strong>identifier or key</strong>."
                 </blockquote>
-                <p class="proof-apply"><strong>Applied here:</strong> User Requirements precede FR/NFR specifications, which then lock the finalized hierarchical Use Case list.</p>
-                <div class="zoom-frame" data-zoom-src="assets/ref-ireb-reqs.png" data-zoom-caption="IREB CPRE Foundation Level Syllabus v3.0.1 (EU 3.1.2, p. 19): Categories & Abstraction Levels">
-                  <img src="assets/ref-ireb-reqs.png" alt="IREB CPRE Syllabus page 19" />
+                <p class="proof-apply"><strong>Applied here:</strong> Research items are resolved cleanly into attributes (<em>pg_code</em> as key inside <em>Investor</em>, <em>weight_grams</em> inside <em>GoldInvoice</em>) or spread parameters (6%-9%, default 8% GAP).</p>
+                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-attributes.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 4, p. 98, Figure 4-3): Attributes and Identifiers">
+                  <img src="assets/ref-satzinger-attributes.png" alt="Satzinger Attributes of Things Figure 4-3 page 98" />
+                  <span class="zoom-hint">Click to zoom book page</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Every domain entity and table column traces back to a single-noun triage decision</span>
+            <span>Appendix 3 of 8</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 14C: APPENDIX 02C - CRUD MATRIX & WRITING FR/NFR
+           =============================================================== -->
+      <section class="slide" data-appendix="true" data-section="A2C · CRUD &amp; FR/NFR"
+        data-notes="This final proof slide answers two common examiner questions. First, why Investor has C, R, U and D in our CRUD table even though investors do not log in: book Figure 5-13 shows rows are stored data records, not users. The Dealer performs those actions. Second, we group non-functional rules using FURPS and write clear sentences without vague words following IREB guidelines.">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div>
+              <div class="kicker">Appendix 02C · Q&amp;A Academic Backup (3 of 3)</div>
+              <h2 class="slide-title">
+                <span class="reveal-line"><span>CRUD Matrix Validation &amp; Writing Clear FR/NFR</span></span>
+              </h2>
+            </div>
+            <span class="slide-tag emerald">Satzinger Ch. 5, Ch. 2 &amp; IREB</span>
+          </div>
+
+          <div class="slide-body qa-appendix-grid">
+            <div class="proof3-grid stagger" data-d="1">
+              <article class="proof-card">
+                <div class="diag-header">
+                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 5, p. 147</span>
+                  <span class="pill pill-gold">CRUD Matrix</span>
+                </div>
+                <blockquote class="proof-quote">
+                  "The <strong>CRUD technique</strong> is best used to take already identified use cases and verify that there are use cases for create, read, update and delete as a cross-check."
+                </blockquote>
+                <p class="proof-apply"><strong>Why <em>Investor</em> has C, R, U, D:</strong> Like <em>Sale</em> &amp; <em>Account</em> in Figure 5-13, rows are <strong>data records</strong> (not login actors). The <strong>Dealer</strong> performs all CRUD actions.</p>
+                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-crud.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 5, p. 147, Figure 5-13): CRUD Table Showing Use Cases vs Domain Classes">
+                  <img src="assets/ref-satzinger-crud.png" alt="Satzinger CRUD Table Figure 5-13 page 147" />
+                  <span class="zoom-hint">Click to zoom book page</span>
+                </div>
+              </article>
+
+              <article class="proof-card">
+                <div class="diag-header">
+                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 2, p. 46</span>
+                  <span class="pill pill-gold">FURPS</span>
+                </div>
+                <blockquote class="proof-quote">
+                  "FURPS is an acronym that stands for <strong>functional, usability, reliability, performance and security</strong> requirements."
+                </blockquote>
+                <p class="proof-apply"><strong>Applied here:</strong> Every NFR is tagged by FURPS category: Security (dealer login isolation), Reliability (last-updated price close), Performance (3-5s load) &amp; Usability (responsive + EN/BM).</p>
+                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-furps.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 2, p. 46, Figure 2-3): FURPS Categories">
+                  <img src="assets/ref-satzinger-furps.png" alt="Satzinger FURPS Figure 2-3 page 46" />
+                  <span class="zoom-hint">Click to zoom book page</span>
+                </div>
+              </article>
+
+              <article class="proof-card">
+                <div class="diag-header">
+                  <span class="diag-title" style="font-size: 13.5px;">IREB CPRE v3.0.1 · p. 22</span>
+                  <span class="pill pill-good">Quality Rules</span>
+                </div>
+                <blockquote class="proof-quote">
+                  "Writing good natural-language-based requirements can be supported by: writing short and well-structured sentences... <strong>avoiding vague or ambiguous terms</strong>."
+                </blockquote>
+                <p class="proof-apply"><strong>Applied here:</strong> Every FR/NFR traces directly to a verbatim interview quote or feedback item with measurable limits (e.g. 3-5 seconds, max 10 PDFs, 7 extracted fields).</p>
+                <div class="zoom-frame" data-zoom-src="assets/ref-ireb-eu32.png" data-zoom-caption="IREB CPRE Foundation Level Syllabus v3.0.1 (EU 3.2, p. 22): Natural-Language Requirements Quality">
+                  <img src="assets/ref-ireb-eu32.png" alt="IREB CPRE Syllabus EU 3.2 page 22" />
                   <span class="zoom-hint">Click to zoom syllabus</span>
                 </div>
               </article>
@@ -1470,8 +1604,8 @@
           </div>
 
           <div class="slide-foot">
-            <span>Click any textbook excerpt above to verify the exact primary source with supervisor or examiners</span>
-            <span>Appendix 2 of 6</span>
+            <span>Exact primary sources verify both our process order and requirement quality</span>
+            <span>Appendix 4 of 8</span>
           </div>
         </div>
       </section>
@@ -1587,7 +1721,7 @@
 
           <div class="slide-foot">
             <span>Q&amp;A Reference · Full pipeline verifiable via scripts/seed_merged_data.ts &amp; scripts/evaluate_knn.ts</span>
-            <span>Appendix 3 of 6</span>
+            <span>Appendix 5 of 8</span>
           </div>
         </div>
       </section>
@@ -1689,7 +1823,7 @@
 
           <div class="slide-foot">
             <span>Balanced Technical Defense: Clear domain separation + transparent acknowledgment of ML limitations</span>
-            <span>Appendix 4 of 6</span>
+            <span>Appendix 6 of 8</span>
           </div>
         </div>
       </section>
@@ -1771,7 +1905,7 @@
 
           <div class="slide-foot">
             <span>Q&amp;A Reference · Orange boxes highlight exact Regex targets; personal IC, phone &amp; bank details redacted</span>
-            <span>Appendix 5 of 6</span>
+            <span>Appendix 7 of 8</span>
           </div>
         </div>
       </section>
@@ -1848,7 +1982,7 @@
 
           <div class="slide-foot">
             <span>Shows how system concepts connect before mapping into physical Supabase tables</span>
-            <span>Appendix 6 of 6</span>
+            <span>Appendix 8 of 8</span>
           </div>
         </div>
       </section>
