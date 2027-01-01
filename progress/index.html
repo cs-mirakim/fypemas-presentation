@@ -1371,7 +1371,7 @@
 
           <div class="slide-foot">
             <span>Q&amp;A Reference · Visual &amp; Theoretical Trail: Hadi et al. (2025) + Samir (2025) + Senarath (2021)</span>
-            <span>Appendix 1 of 8</span>
+            <span>Appendix 1 of 9</span>
           </div>
         </div>
       </section>
@@ -1380,11 +1380,11 @@
            SLIDE 14A: APPENDIX 02A - FULL TEXTBOOK FLOW & ELICITATION
            =============================================================== -->
       <section class="slide" data-appendix="true" data-section="A2A · Textbook Flow"
-        data-notes="If asked how I turned interviews into system requirements, this slide shows the exact six steps from our textbook. We start with structured interviews, list user goals, pick out nouns, check attributes, run a CRUD table check and lock the final 10 use cases with testable rules. Below are the two book pages proving how we interview users and how diagrams check each other. Next, how we extract use cases and data.">
+        data-notes="This slide shows our exact 6-step requirements flow from Satzinger (7th ed., 2016). Below, the highlighted textbook excerpts prove two things: first, we started with open-ended interview questions (SQ1-SQ2) and shifted to closed-ended specific questions (SQ4, SQ8, SQ9); second, our Use Case Diagram and Domain Class Diagram were kept in sync across Iteration 1 and Iteration 2, not drawn once without feedback.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
-              <div class="kicker">Appendix 02A · Q&amp;A Academic Backup (1 of 3)</div>
+              <div class="kicker">Appendix 02A · Q&amp;A Academic Backup (1 of 4)</div>
               <h2 class="slide-title">
                 <span class="reveal-line"><span>End-to-End Requirements Flow &amp; Interview Method</span></span>
               </h2>
@@ -1397,215 +1397,365 @@
               <div class="flow5-node">
                 <div class="flow5-k">01 · Ch. 2, p. 51</div>
                 <div class="flow5-t">Interview</div>
-                <div class="flow5-s">Open, closed &amp; "what if" questions captured in transcript.</div>
+                <div class="flow5-s">Open to closed Q&amp;A transcript (SQ1-SQ9).</div>
               </div>
               <div class="flow5-node">
                 <div class="flow5-k">02 · Ch. 3, p. 74</div>
                 <div class="flow5-t">User Goal</div>
-                <div class="flow5-s">Verb-noun goals become preliminary use cases.</div>
+                <div class="flow5-s">Verb-noun goals become preliminary UCs.</div>
               </div>
               <div class="flow5-node">
                 <div class="flow5-k">03 · Ch. 4, p. 97</div>
                 <div class="flow5-t">Noun Triage</div>
-                <div class="flow5-s">Sort each noun into Include, Research or Exclude.</div>
+                <div class="flow5-s">Include, Research or Exclude each noun.</div>
               </div>
               <div class="flow5-node">
                 <div class="flow5-k">04 · Ch. 4, p. 98</div>
-                <div class="flow5-t">Attribute Check</div>
-                <div class="flow5-s">Resolve Research items into entity fields or formulas.</div>
+                <div class="flow5-t">Attributes</div>
+                <div class="flow5-s">Resolve Research items into keys &amp; fields.</div>
               </div>
               <div class="flow5-node">
                 <div class="flow5-k">05 · Ch. 5, p. 147</div>
-                <div class="flow5-t">CRUD Matrix</div>
-                <div class="flow5-s">Entity vs use case table catches missing operations.</div>
+                <div class="flow5-t">CRUD Check</div>
+                <div class="flow5-s">Catch missing operations per entity.</div>
               </div>
               <div class="flow5-node hi">
-                <div class="flow5-k">06 · Final Output</div>
-                <div class="flow5-t">UC1-UC10 &amp; FR/NFR</div>
-                <div class="flow5-s">Final UML diagram &amp; clear testable system rules.</div>
+                <div class="flow5-k">06 · Ch. 2 + IREB</div>
+                <div class="flow5-t">UC1-10 &amp; FR/NFR</div>
+                <div class="flow5-s">FURPS grouping &amp; testable SRS rules.</div>
               </div>
             </div>
 
             <div class="proof2-grid stagger" data-d="2">
               <article class="proof-card">
                 <div class="diag-header">
-                  <span class="diag-title" style="font-size: 14px;">Satzinger (2016) · Ch. 2, pp. 51-52</span>
-                  <span class="pill pill-gold">Interviewing</span>
+                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 2, p. 51 · Interview Question Types</span>
+                  <span class="pill pill-gold">Step 01</span>
                 </div>
-                <blockquote class="proof-quote">
-                  "A discussion that starts with <strong>open-ended questions</strong> usually shifts gradually to <strong>closed-ended questions</strong> that elicit or confirm specific details of a business process."
-                </blockquote>
-                <p class="proof-apply"><strong>Applied here:</strong> Structured interviews separate direct stakeholder answers from researcher technical notes, with exception checks for spread, price close and privacy.</p>
                 <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-interview.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 2, p. 51): Question Types for Stakeholder Interviews">
-                  <img src="assets/ref-satzinger-interview.png" alt="Satzinger Interview Question Types page 51" />
-                  <span class="zoom-hint">Click to zoom book page</span>
+                  <img src="assets/ref-satzinger-interview-hl.png" alt="Highlighted Satzinger Interview Question Types page 51" />
+                  <span class="zoom-hint">Click to zoom original page</span>
+                </div>
+                <div class="proof-map-list">
+                  <div><span class="proof-map-tag tag-res">Open</span> <strong>SQ1, SQ2:</strong> <em>"How do daily operations run &amp; how do you guide buyers?"</em></div>
+                  <div><span class="proof-map-tag tag-inc">Closed</span> <strong>SQ4, SQ8, SQ9:</strong> Exact rules (6%-9% GAP spread, daily closing price, 3-5s load).</div>
                 </div>
               </article>
 
               <article class="proof-card">
                 <div class="diag-header">
-                  <span class="diag-title" style="font-size: 14px;">Satzinger (2016) · Ch. 5, p. 148</span>
-                  <span class="pill pill-good">Model Sync</span>
+                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 5, p. 148 · Fig. 5-14 Model Sync</span>
+                  <span class="pill pill-good">Iterative Link</span>
                 </div>
-                <blockquote class="proof-quote">
-                  "The <strong>use case diagram</strong> and the <strong>domain model class diagram</strong> are the primary models from which others draw information... development of a new diagram often helps refine and correct a previous diagram."
-                </blockquote>
-                <p class="proof-apply"><strong>Applied here:</strong> Our two iterations refine use cases and domain entities side by side instead of pretending analysis happens once without feedback.</p>
                 <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-fig5-14.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 5, p. 148, Figure 5-14): Relationships Among Object-Oriented Requirements Models">
-                  <img src="assets/ref-satzinger-fig5-14.png" alt="Satzinger Figure 5-14 relationships among models" />
-                  <span class="zoom-hint">Click to zoom book page</span>
+                  <img src="assets/ref-satzinger-fig5-14-hl.png" alt="Highlighted Satzinger Figure 5-14 model relationships" />
+                  <span class="zoom-hint">Click to zoom original page</span>
+                </div>
+                <div class="proof-map-list">
+                  <div><span class="proof-map-tag tag-res">Iter 1</span> 4 core Use Cases &harr; 4 domain classes (<em>GoldPrice, Investor, GoldTransaction, DealerReg</em>).</div>
+                  <div><span class="proof-map-tag tag-inc">Iter 2</span> Expanded together to <strong>UC1-UC10</strong> &harr; <strong>7 Supabase tables</strong> + SSDs &amp; DCDs.</div>
                 </div>
               </article>
             </div>
           </div>
 
           <div class="slide-foot">
-            <span>Click any textbook excerpt above to verify exact primary sources during Q&amp;A</span>
-            <span>Appendix 2 of 8</span>
+            <span>Highlighted boxes mark the exact textbook rules applied · click any excerpt for full uncropped page</span>
+            <span>Appendix 2 of 9</span>
           </div>
         </div>
       </section>
 
       <!-- ===============================================================
-           SLIDE 14B: APPENDIX 02B - USER GOAL, NOUN & ATTRIBUTES
+           SLIDE 14B: APPENDIX 02B - USER GOAL, NOUN & ATTRIBUTES (SIDE-BY-SIDE)
            =============================================================== -->
       <section class="slide" data-appendix="true" data-section="A2B · Goal, Noun &amp; Attr"
-        data-notes="Here are the three book pages showing how we turn plain interview sentences into clean use cases and data tables. First, the User Goal method writes goals in action-noun words. Second, the Noun method sorts every single noun into Include, Research or Exclude. Third, we resolve Research items into fields inside an entity, like PG Code inside Investor. Next, how CRUD checks for gaps and how we write clear system rules.">
+        data-notes="Here is the exact side-by-side proof showing how each sentence from Ms. Izzati's transcript becomes real use cases, entities and table columns. Top row: User Goal Figure 3-2 turns goals into verb-noun use cases. Middle row: Noun Technique Figure 4-2 sorts every noun into Include, Research or Exclude. Bottom row: Attributes Figure 4-3 resolves Research items like PG Code into an identifier key inside Investor, and spread rate into a formula parameter instead of a database table.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
-              <div class="kicker">Appendix 02B · Q&amp;A Academic Backup (2 of 3)</div>
+              <div class="kicker">Appendix 02B · Q&amp;A Academic Backup (2 of 4)</div>
               <h2 class="slide-title">
-                <span class="reveal-line"><span>From Transcript to Use Cases &amp; Entities: Goal, Noun &amp; Attributes</span></span>
+                <span class="reveal-line"><span>Transcript &rarr; Use Cases, Entities &amp; Keys (Side-by-Side Proof)</span></span>
               </h2>
             </div>
             <span class="slide-tag emerald">Satzinger Ch. 3 &amp; Ch. 4</span>
           </div>
 
           <div class="slide-body qa-appendix-grid">
-            <div class="proof3-grid stagger" data-d="1">
-              <article class="proof-card">
-                <div class="diag-header">
-                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 3, p. 74</span>
-                  <span class="pill pill-gold">User Goal</span>
+            <div class="proof-stack-3 stagger" data-d="1">
+
+              <!-- ROW 1: USER GOAL -->
+              <article class="proof-band">
+                <div class="proof-band-book">
+                  <div class="proof-band-head">
+                    <span class="proof-band-title">02 · User Goal · Fig. 3-2 (p. 74)</span>
+                    <span class="proof-map-tag tag-blu">Book Rule</span>
+                  </div>
+                  <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-usergoal.png" data-zoom-caption="Satzinger (7th ed., Ch. 3, p. 74, Figure 3-2): User Goal Technique">
+                    <img src="assets/ref-satzinger-usergoal-hl.png" alt="Highlighted Satzinger User Goal Technique Fig 3-2" />
+                    <span class="zoom-hint">Zoom</span>
+                  </div>
                 </div>
-                <blockquote class="proof-quote">
-                  "Encourage them to state each goal in the imperative <strong>verb-noun form</strong>... Create a list of <strong>preliminary use cases</strong> organized by type of user."
-                </blockquote>
-                <p class="proof-apply"><strong>Applied here:</strong> Dealer goals become verb-first preliminary use cases (e.g. <em>View Buy Recommendation</em>, <em>Manage Investor Portfolio</em>, <em>Log In Dealer Account</em>).</p>
-                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-usergoal.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 3, p. 74, Figure 3-2): User Goal Technique">
-                  <img src="assets/ref-satzinger-usergoal.png" alt="Satzinger User Goal Technique Figure 3-2 page 74" />
-                  <span class="zoom-hint">Click to zoom book page</span>
+                <div class="proof-band-arrow"><span>&rarr;</span></div>
+                <div class="proof-band-apply">
+                  <div class="proof-band-head">
+                    <span class="proof-band-title">Applied in Thesis Table 4.3a (Verb-Noun Form)</span>
+                    <span class="proof-map-tag tag-inc">Our Proof</span>
+                  </div>
+                  <table class="proof-mini-tbl">
+                    <thead><tr><th>Ref</th><th>Stakeholder Goal</th><th>Preliminary Use Case</th></tr></thead>
+                    <tbody>
+                      <tr><td>SQ2, 3, 8</td><td>Check daily BUY/HOLD guidance</td><td><strong>View Buy Recommendation</strong></td></tr>
+                      <tr><td>SQ5, 6</td><td>Organize downliner folders</td><td><strong>Manage Investor Portfolio</strong></td></tr>
+                      <tr><td>SQ4, 5</td><td>Check spread &amp; DCA break-even</td><td><strong>Simulate Sell Spread &amp; Break-Even</strong></td></tr>
+                      <tr><td>SQ7</td><td>Protect customer data access</td><td><strong>Log In Dealer Account</strong></td></tr>
+                    </tbody>
+                  </table>
                 </div>
               </article>
 
-              <article class="proof-card">
-                <div class="diag-header">
-                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 4, p. 97</span>
-                  <span class="pill pill-gold">Noun Technique</span>
+              <!-- ROW 2: NOUN TECHNIQUE -->
+              <article class="proof-band">
+                <div class="proof-band-book">
+                  <div class="proof-band-head">
+                    <span class="proof-band-title">03 · Noun Technique · Fig. 4-2 (p. 97)</span>
+                    <span class="proof-map-tag tag-blu">Book Rule</span>
+                  </div>
+                  <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-noun.png" data-zoom-caption="Satzinger (7th ed., Ch. 4, p. 97, Figure 4-2): Noun Technique Include, Research and Exclude">
+                    <img src="assets/ref-satzinger-noun-hl.png" alt="Highlighted Satzinger Noun Technique Fig 4-2" />
+                    <span class="zoom-hint">Zoom</span>
+                  </div>
                 </div>
-                <blockquote class="proof-quote">
-                  "Create a master list of all nouns identified and then note whether each one should be <strong>included, excluded or researched further</strong>."
-                </blockquote>
-                <p class="proof-apply"><strong>Applied here:</strong> Every noun is listed one by one. <em>GoldPrice</em> &amp; <em>Investor</em> are Included, outputs like <em>Graf Trend</em> &amp; <em>Vault</em> are Excluded, fields go to Research.</p>
-                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-noun.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 4, p. 97, Figure 4-2): Noun Technique Include, Research and Exclude">
-                  <img src="assets/ref-satzinger-noun.png" alt="Satzinger Noun Technique Figure 4-2 page 97" />
-                  <span class="zoom-hint">Click to zoom book page</span>
+                <div class="proof-band-arrow"><span>&rarr;</span></div>
+                <div class="proof-band-apply">
+                  <div class="proof-band-head">
+                    <span class="proof-band-title">Applied in Thesis Table 4.3b (Single-Noun Triage)</span>
+                    <span class="proof-map-tag tag-inc">Our Proof</span>
+                  </div>
+                  <table class="proof-mini-tbl">
+                    <thead><tr><th>Decision</th><th>Why (Book Rule)</th><th>Real fypemas Nouns</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="proof-map-tag tag-inc">Include</span></td><td>Key thing with many records</td><td><em>GoldPrice, Investor, GoldTransaction, DealerReg</em></td></tr>
+                      <tr><td><span class="proof-map-tag tag-res">Research</span></td><td>Field or parameter? Check first</td><td><em>PG Code, Phone no., Weight &amp; total, Spread 6%-9%</em></td></tr>
+                      <tr><td><span class="proof-map-tag tag-exc">Exclude</span></td><td>Out of scope or computed output</td><td><em>Vault, Seminar, BUY/HOLD signal, Profit report</em></td></tr>
+                    </tbody>
+                  </table>
                 </div>
               </article>
 
-              <article class="proof-card">
-                <div class="diag-header">
-                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 4, p. 98</span>
-                  <span class="pill pill-good">Attributes</span>
+              <!-- ROW 3: ATTRIBUTES & KEY -->
+              <article class="proof-band">
+                <div class="proof-band-book">
+                  <div class="proof-band-head">
+                    <span class="proof-band-title">04 · Attributes &amp; Key · Fig. 4-3 (p. 98)</span>
+                    <span class="proof-map-tag tag-blu">Book Rule</span>
+                  </div>
+                  <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-attributes.png" data-zoom-caption="Satzinger (7th ed., Ch. 4, p. 98, Figure 4-3): Attributes and Identifiers">
+                    <img src="assets/ref-satzinger-attributes-hl.png" alt="Highlighted Satzinger Attributes and Key Fig 4-3" />
+                    <span class="zoom-hint">Zoom</span>
+                  </div>
                 </div>
-                <blockquote class="proof-quote">
-                  "As you refine your list of nouns, you may redefine many nouns as <strong>attributes</strong>... The attribute that uniquely identifies the thing is called an <strong>identifier or key</strong>."
-                </blockquote>
-                <p class="proof-apply"><strong>Applied here:</strong> Research items are resolved cleanly into attributes (<em>pg_code</em> as key inside <em>Investor</em>, <em>weight_grams</em> inside <em>GoldInvoice</em>) or spread parameters (6%-9%, default 8% GAP).</p>
-                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-attributes.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 4, p. 98, Figure 4-3): Attributes and Identifiers">
-                  <img src="assets/ref-satzinger-attributes.png" alt="Satzinger Attributes of Things Figure 4-3 page 98" />
-                  <span class="zoom-hint">Click to zoom book page</span>
+                <div class="proof-band-arrow"><span>&rarr;</span></div>
+                <div class="proof-band-apply">
+                  <div class="proof-band-head">
+                    <span class="proof-band-title">Applied in Thesis Table 4.3c (Resolving Research Items)</span>
+                    <span class="proof-map-tag tag-inc">Our Proof</span>
+                  </div>
+                  <table class="proof-mini-tbl">
+                    <thead><tr><th>Research Item</th><th>Final Decision</th><th>Where It Lives Now</th></tr></thead>
+                    <tbody>
+                      <tr><td><strong>PG Code</strong> (SQ5)</td><td>Unique <strong>identifier / key</strong></td><td><code>investors.pg_code</code> (NOT NULL, UNIQUE/dealer)</td></tr>
+                      <tr><td><strong>Phone number</strong> (SQ5)</td><td>Contact attribute</td><td><code>investors.phone_number</code> (optional)</td></tr>
+                      <tr><td><strong>Weight &amp; total</strong></td><td>Transaction fields</td><td><code>invoices.weight_grams, purchase_price_total</code></td></tr>
+                      <tr><td><strong>Spread 6%-9%</strong> (SQ4)</td><td>Not an entity / table</td><td>Formula parameter (default 8% GAP 24K)</td></tr>
+                    </tbody>
+                  </table>
                 </div>
               </article>
+
             </div>
           </div>
 
           <div class="slide-foot">
-            <span>Every domain entity and table column traces back to a single-noun triage decision</span>
-            <span>Appendix 3 of 8</span>
+            <span>Left = highlighted Satzinger textbook proof · Right = real fypemas table row produced by that exact rule</span>
+            <span>Appendix 3 of 9</span>
           </div>
         </div>
       </section>
 
       <!-- ===============================================================
-           SLIDE 14C: APPENDIX 02C - CRUD MATRIX & WRITING FR/NFR
+           SLIDE 14C: APPENDIX 02C - CRUD MATRIX VALIDATION (CORRECTED AXES)
            =============================================================== -->
-      <section class="slide" data-appendix="true" data-section="A2C · CRUD &amp; FR/NFR"
-        data-notes="This final proof slide answers two common examiner questions. First, why Investor has C, R, U and D in our CRUD table even though investors do not log in: book Figure 5-13 shows rows are stored data records, not users. The Dealer performs those actions. Second, we group non-functional rules using FURPS and write clear sentences without vague words following IREB guidelines.">
+      <section class="slide" data-appendix="true" data-section="A2C · CRUD Matrix"
+        data-notes="This slide explains our CRUD check accurately. In Satzinger Figure 5-13, the rows are Use Cases and the columns are stored data entities, NOT login actors. The Dealer performs C, R, U and D on the Investor record just like a staff user edits Customer and Account in the book. It also shows the real gaps we caught between Iteration 1 and Iteration 2, which added UC6 invoice delete and UC10 Admin panel operations.">
         <div class="slide-inner">
           <div class="slide-head">
             <div>
-              <div class="kicker">Appendix 02C · Q&amp;A Academic Backup (3 of 3)</div>
+              <div class="kicker">Appendix 02C · Q&amp;A Academic Backup (3 of 4)</div>
               <h2 class="slide-title">
-                <span class="reveal-line"><span>CRUD Matrix Validation &amp; Writing Clear FR/NFR</span></span>
+                <span class="reveal-line"><span>CRUD Matrix Validation: Catching Missing Operations</span></span>
               </h2>
             </div>
-            <span class="slide-tag emerald">Satzinger Ch. 5, Ch. 2 &amp; IREB</span>
+            <span class="slide-tag emerald">Satzinger Ch. 5, p. 147</span>
           </div>
 
           <div class="slide-body qa-appendix-grid">
-            <div class="proof3-grid stagger" data-d="1">
+            <div class="proof-split-crud stagger" data-d="1">
+
               <article class="proof-card">
                 <div class="diag-header">
-                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 5, p. 147</span>
-                  <span class="pill pill-gold">CRUD Matrix</span>
+                  <span class="diag-title" style="font-size: 13.5px;">Book Proof · Figure 5-13 (p. 147)</span>
+                  <span class="pill pill-gold">Step 05</span>
                 </div>
-                <blockquote class="proof-quote">
-                  "The <strong>CRUD technique</strong> is best used to take already identified use cases and verify that there are use cases for create, read, update and delete as a cross-check."
-                </blockquote>
-                <p class="proof-apply"><strong>Why <em>Investor</em> has C, R, U, D:</strong> Like <em>Sale</em> &amp; <em>Account</em> in Figure 5-13, rows are <strong>data records</strong> (not login actors). The <strong>Dealer</strong> performs all CRUD actions.</p>
                 <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-crud.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 5, p. 147, Figure 5-13): CRUD Table Showing Use Cases vs Domain Classes">
-                  <img src="assets/ref-satzinger-crud.png" alt="Satzinger CRUD Table Figure 5-13 page 147" />
-                  <span class="zoom-hint">Click to zoom book page</span>
+                  <img src="assets/ref-satzinger-crud-hl.png" alt="Highlighted Satzinger CRUD Table Fig 5-13" />
+                  <span class="zoom-hint">Click to zoom original page</span>
+                </div>
+                <div class="crud-callout-row">
+                  <strong>How to read Figure 5-13 correctly:</strong><br/>
+                  <span class="proof-map-tag tag-blu">Rows</span> are <strong>Use Cases</strong> &nbsp;|&nbsp;
+                  <span class="proof-map-tag tag-res">Columns</span> are <strong>Stored Data Entities</strong> (NOT login users). Empty cells under <em>Sale</em> &amp; <em>Adjustment</em> reveal missing UCs!
                 </div>
               </article>
 
               <article class="proof-card">
                 <div class="diag-header">
-                  <span class="diag-title" style="font-size: 13.5px;">Satzinger · Ch. 2, p. 46</span>
-                  <span class="pill pill-gold">FURPS</span>
+                  <span class="diag-title" style="font-size: 13.5px;">Applied Here · Real fypemas CRUD Check</span>
+                  <span class="pill pill-good">Table 4.3d &amp; 4.12c</span>
                 </div>
-                <blockquote class="proof-quote">
-                  "FURPS is an acronym that stands for <strong>functional, usability, reliability, performance and security</strong> requirements."
-                </blockquote>
-                <p class="proof-apply"><strong>Applied here:</strong> Every NFR is tagged by FURPS category: Security (dealer login isolation), Reliability (last-updated price close), Performance (3-5s load) &amp; Usability (responsive + EN/BM).</p>
-                <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-furps.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 2, p. 46, Figure 2-3): FURPS Categories">
-                  <img src="assets/ref-satzinger-furps.png" alt="Satzinger FURPS Figure 2-3 page 46" />
-                  <span class="zoom-hint">Click to zoom book page</span>
+                <p class="proof-sub-note"><strong>Why <em>Investor</em> has C, R, U, D even though investors do not log in:</strong> Just like <em>Customer</em> &amp; <em>Account</em> in Fig. 5-13, <em>Investor</em> is a <strong>data record</strong>. The <strong>Dealer</strong> performs all actions.</p>
+                <table class="crud-matrix-tbl">
+                  <thead>
+                    <tr>
+                      <th style="text-align:left;">Use Case (Rows)</th>
+                      <th>GoldPrice</th>
+                      <th>Investor</th>
+                      <th>GoldInvoice</th>
+                      <th>DealerReg</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="uc-col">UC2 View Buy Rec.</td><td class="crud-hi">R</td><td></td><td></td><td></td></tr>
+                    <tr><td class="uc-col">UC5 Manage Portfolio</td><td></td><td class="crud-hi">C, R, U, D</td><td class="crud-hi">R</td><td></td></tr>
+                    <tr><td class="uc-col">UC6 Upload/Parse PDF</td><td></td><td class="crud-hi">R</td><td class="crud-hi">C, R, D</td><td></td></tr>
+                    <tr><td class="uc-col">UC7 / UC9 Sell &amp; A4</td><td class="crud-hi">R</td><td class="crud-hi">R</td><td class="crud-hi">R</td><td></td></tr>
+                    <tr><td class="uc-col">UC8 Buy Poster (1:1)</td><td class="crud-hi">R</td><td></td><td></td><td></td></tr>
+                    <tr><td class="uc-col">UC1 / UC3 Auth</td><td></td><td></td><td></td><td class="crud-hi">C, R, U</td></tr>
+                    <tr><td class="uc-col">UC4 Delete Account</td><td></td><td class="crud-hi">D</td><td class="crud-hi">D</td><td class="crud-hi">D</td></tr>
+                    <tr><td class="uc-col">UC10 Admin Panel</td><td class="crud-hi">R</td><td></td><td></td><td class="crud-hi">R, U, D</td></tr>
+                  </tbody>
+                </table>
+                <div class="crud-callout-row emerald">
+                  <strong>Real gap caught &amp; closed (Iter 1 &rarr; Iter 2):</strong><br/>
+                  Iter 1 had no delete/approve workflow for <em>DealerReg</em> and no batch PDF create/delete for <em>GoldInvoice</em>. Iteration 2 added <strong>UC4</strong> (Delete), <strong>UC6</strong> (Batch PDF) &amp; <strong>UC10</strong> (Admin R, U, D) so every entity has full lifecycle coverage.
                 </div>
               </article>
 
-              <article class="proof-card">
-                <div class="diag-header">
-                  <span class="diag-title" style="font-size: 13.5px;">IREB CPRE v3.0.1 · p. 22</span>
-                  <span class="pill pill-good">Quality Rules</span>
-                </div>
-                <blockquote class="proof-quote">
-                  "Writing good natural-language-based requirements can be supported by: writing short and well-structured sentences... <strong>avoiding vague or ambiguous terms</strong>."
-                </blockquote>
-                <p class="proof-apply"><strong>Applied here:</strong> Every FR/NFR traces directly to a verbatim interview quote or feedback item with measurable limits (e.g. 3-5 seconds, max 10 PDFs, 7 extracted fields).</p>
-                <div class="zoom-frame" data-zoom-src="assets/ref-ireb-eu32.png" data-zoom-caption="IREB CPRE Foundation Level Syllabus v3.0.1 (EU 3.2, p. 22): Natural-Language Requirements Quality">
-                  <img src="assets/ref-ireb-eu32.png" alt="IREB CPRE Syllabus EU 3.2 page 22" />
-                  <span class="zoom-hint">Click to zoom syllabus</span>
-                </div>
-              </article>
             </div>
           </div>
 
           <div class="slide-foot">
-            <span>Exact primary sources verify both our process order and requirement quality</span>
-            <span>Appendix 4 of 8</span>
+            <span>Rows = Use Cases · Columns = Stored Data Entities · Same exact validation logic as Satzinger Figure 5-13</span>
+            <span>Appendix 4 of 9</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SLIDE 14D: APPENDIX 02D - FURPS & IREB RULES -> REAL FR/NFR
+           =============================================================== -->
+      <section class="slide" data-appendix="true" data-section="A2D · FR &amp; NFR Proof"
+        data-notes="This slide directly links the two reference images to our actual SRS FR and NFR statements. Top half: Satzinger FURPS Figure 2-3 classifies every requirement into F (functional FR1-FR13) and U, R, P, S (non-functional NFR1-NFR5). Bottom half: IREB CPRE EU 3.2 removes vague words like 'fast' or 'scan PDF' and replaces them with measurable limits like 3 seconds, 7 attributes, max 10 PDFs and exact spread rates.">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div>
+              <div class="kicker">Appendix 02D · Q&amp;A Academic Backup (4 of 4)</div>
+              <h2 class="slide-title">
+                <span class="reveal-line"><span>From FURPS &amp; IREB Rules &rarr; Real SRS FR &amp; NFR Statements</span></span>
+              </h2>
+            </div>
+            <span class="slide-tag emerald">Satzinger Ch. 2 &amp; IREB v3.0.1</span>
+          </div>
+
+          <div class="slide-body qa-appendix-grid">
+            <div class="proof-stack-2 stagger" data-d="1">
+
+              <!-- TOP: FURPS -> NFR/FR -->
+              <article class="proof-band">
+                <div class="proof-band-book">
+                  <div class="proof-band-head">
+                    <span class="proof-band-title">FURPS Categories · Satzinger Fig. 2-3 (p. 46)</span>
+                    <span class="proof-map-tag tag-blu">Book Rule</span>
+                  </div>
+                  <div class="zoom-frame" data-zoom-src="assets/ref-satzinger-furps.png" data-zoom-caption="Satzinger, Jackson &amp; Burd (7th ed., Ch. 2, p. 46, Figure 2-3): FURPS Categories">
+                    <img src="assets/ref-satzinger-furps-hl.png" alt="Highlighted Satzinger FURPS Figure 2-3" />
+                    <span class="zoom-hint">Zoom</span>
+                  </div>
+                </div>
+                <div class="proof-band-arrow"><span>&rarr;</span></div>
+                <div class="proof-band-apply">
+                  <div class="proof-band-head">
+                    <span class="proof-band-title">How Every SRS Requirement Maps to FURPS</span>
+                    <span class="proof-map-tag tag-inc">Our Proof</span>
+                  </div>
+                  <table class="proof-mini-tbl">
+                    <thead><tr><th>Letter</th><th>SRS ID</th><th>Real fypemas Requirement</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="proof-map-tag tag-blu">F</span> Functional</td><td><strong>FR1-FR13</strong></td><td>K-NN BUY/HOLD, 6%-9% spread &amp; DCA, batch PDF parse, posters, Admin</td></tr>
+                      <tr><td><span class="proof-map-tag tag-inc">U</span> Usability</td><td><strong>NFR3, NFR5</strong></td><td>Plain Indicator Guide, Light/Dark mode, full EN/BM toggle</td></tr>
+                      <tr><td><span class="proof-map-tag tag-inc">R</span> Reliability</td><td><strong>NFR2</strong></td><td>Auto daily GAP price close sync; retains last valid price on error</td></tr>
+                      <tr><td><span class="proof-map-tag tag-inc">P</span> Performance</td><td><strong>Metrics</strong></td><td>~3s page load, &lt;1s K-NN (500-day window), up to 10 PDFs/batch</td></tr>
+                      <tr><td><span class="proof-map-tag tag-inc">S</span> Security</td><td><strong>NFR1, NFR4</strong></td><td>Supabase RLS dealer isolation, Admin cookie, keyword / 3-layer delete</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <!-- BOTTOM: IREB EU 3.2 -> BEFORE/AFTER REWRITE -->
+              <article class="proof-band">
+                <div class="proof-band-book">
+                  <div class="proof-band-head">
+                    <span class="proof-band-title">Quality Rules · IREB CPRE EU 3.2 (p. 22)</span>
+                    <span class="proof-map-tag tag-res">Syllabus Rule</span>
+                  </div>
+                  <div class="zoom-frame" data-zoom-src="assets/ref-ireb-eu32.png" data-zoom-caption="IREB CPRE Foundation Level Syllabus v3.0.1 (EU 3.2, p. 22): Natural-Language Requirements Quality">
+                    <img src="assets/ref-ireb-eu32-hl.png" alt="Highlighted IREB CPRE Syllabus EU 3.2 page 22" />
+                    <span class="zoom-hint">Zoom</span>
+                  </div>
+                </div>
+                <div class="proof-band-arrow"><span>&rarr;</span></div>
+                <div class="proof-band-apply">
+                  <div class="proof-band-head">
+                    <span class="proof-band-title">Raw Transcript &rarr; Measurable SRS Statement</span>
+                    <span class="proof-map-tag tag-inc">Before / After</span>
+                  </div>
+                  <table class="proof-mini-tbl">
+                    <thead><tr><th>Raw Quote (&#10007; Vague)</th><th>Rewritten SRS Rule (&#10003; Testable)</th></tr></thead>
+                    <tbody>
+                      <tr>
+                        <td class="bad-cell">SQ9: <em>"page loads fast"</em><br/>(unspecific word: fast)</td>
+                        <td class="ok-cell"><strong>Target:</strong> Displays GAP price, signal card &amp; indicators within <strong>~3 seconds</strong> (no vague words).</td>
+                      </tr>
+                      <tr>
+                        <td class="bad-cell">SQ6: <em>"scan PDF invoices"</em><br/>(incomplete condition)</td>
+                        <td class="ok-cell"><strong>FR7:</strong> Extracts <strong>7 attributes</strong> from up to <strong>10 Public Gold PDF receipts/batch</strong> with duplicate check.</td>
+                      </tr>
+                      <tr>
+                        <td class="bad-cell">SQ4: <em>"calculate spread"</em><br/>(missing exact range)</td>
+                        <td class="ok-cell"><strong>FR3:</strong> Calculates spread (<strong>6%, 7.5%, 8%, 9% or custom %</strong>), break-even price &amp; net payout.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <div class="slide-foot">
+            <span>Every FR/NFR in Appendix B (SRS) is categorized by FURPS &amp; written with measurable IREB limits</span>
+            <span>Appendix 5 of 9</span>
           </div>
         </div>
       </section>
@@ -1721,7 +1871,7 @@
 
           <div class="slide-foot">
             <span>Q&amp;A Reference · Full pipeline verifiable via scripts/seed_merged_data.ts &amp; scripts/evaluate_knn.ts</span>
-            <span>Appendix 5 of 8</span>
+            <span>Appendix 6 of 9</span>
           </div>
         </div>
       </section>
@@ -1823,7 +1973,7 @@
 
           <div class="slide-foot">
             <span>Balanced Technical Defense: Clear domain separation + transparent acknowledgment of ML limitations</span>
-            <span>Appendix 6 of 8</span>
+            <span>Appendix 7 of 9</span>
           </div>
         </div>
       </section>
@@ -1905,7 +2055,7 @@
 
           <div class="slide-foot">
             <span>Q&amp;A Reference · Orange boxes highlight exact Regex targets; personal IC, phone &amp; bank details redacted</span>
-            <span>Appendix 7 of 8</span>
+            <span>Appendix 8 of 9</span>
           </div>
         </div>
       </section>
@@ -1982,7 +2132,7 @@
 
           <div class="slide-foot">
             <span>Shows how system concepts connect before mapping into physical Supabase tables</span>
-            <span>Appendix 8 of 8</span>
+            <span>Appendix 9 of 9</span>
           </div>
         </div>
       </section>
