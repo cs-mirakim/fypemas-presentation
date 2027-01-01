@@ -1394,35 +1394,46 @@
 
           <div class="slide-body qa-appendix-grid">
             <div class="flow6-ribbon stagger" data-d="1">
-              <div class="flow5-node">
-                <div class="flow5-k">01 · Ch. 2, p. 51</div>
-                <div class="flow5-t">Interview</div>
-                <div class="flow5-s">Open to closed Q&amp;A transcript (SQ1-SQ9).</div>
+              <div class="flow6-step">
+                <div class="flow6-top"><span class="flow6-k">01 · Ch. 2, p. 51</span><span class="flow6-slide">A2A</span></div>
+                <div class="flow6-t">Interview</div>
+                <div class="flow6-act">Ask open to closed questions to Ms. Izzati.</div>
+                <div class="flow6-out">OUT: Q&amp;A Transcript (SQ1-SQ9)</div>
               </div>
-              <div class="flow5-node">
-                <div class="flow5-k">02 · Ch. 3, p. 74</div>
-                <div class="flow5-t">User Goal</div>
-                <div class="flow5-s">Verb-noun goals become preliminary UCs.</div>
+              <div class="flow6-arrow" aria-hidden="true">&rarr;</div>
+              <div class="flow6-step">
+                <div class="flow6-top"><span class="flow6-k">02 · Ch. 3, p. 74</span><span class="flow6-slide">A2B</span></div>
+                <div class="flow6-t">User Goal</div>
+                <div class="flow6-act">Rewrite each actor goal in verb-noun form.</div>
+                <div class="flow6-out">OUT: Preliminary Use Cases (4 core)</div>
               </div>
-              <div class="flow5-node">
-                <div class="flow5-k">03 · Ch. 4, p. 97</div>
-                <div class="flow5-t">Noun Triage</div>
-                <div class="flow5-s">Include, Research or Exclude each noun.</div>
+              <div class="flow6-arrow" aria-hidden="true">&rarr;</div>
+              <div class="flow6-step">
+                <div class="flow6-top"><span class="flow6-k">03 · Ch. 4, p. 97</span><span class="flow6-slide">A2B</span></div>
+                <div class="flow6-t">Noun Technique</div>
+                <div class="flow6-act">Sort every noun: Include, Research or Exclude.</div>
+                <div class="flow6-out">OUT: Draft Entities &amp; Research List</div>
               </div>
-              <div class="flow5-node">
-                <div class="flow5-k">04 · Ch. 4, p. 98</div>
-                <div class="flow5-t">Attributes</div>
-                <div class="flow5-s">Resolve Research items into keys &amp; fields.</div>
+              <div class="flow6-arrow" aria-hidden="true">&rarr;</div>
+              <div class="flow6-step">
+                <div class="flow6-top"><span class="flow6-k">04 · Ch. 4, p. 98</span><span class="flow6-slide">A2B</span></div>
+                <div class="flow6-t">Attributes &amp; Key</div>
+                <div class="flow6-act">Turn Research items into fields or formulas.</div>
+                <div class="flow6-out">OUT: Final Entities + pg_code Key</div>
               </div>
-              <div class="flow5-node">
-                <div class="flow5-k">05 · Ch. 5, p. 147</div>
-                <div class="flow5-t">CRUD Check</div>
-                <div class="flow5-s">Catch missing operations per entity.</div>
+              <div class="flow6-arrow" aria-hidden="true">&rarr;</div>
+              <div class="flow6-step">
+                <div class="flow6-top"><span class="flow6-k">05 · Ch. 5, p. 147</span><span class="flow6-slide">A2C</span></div>
+                <div class="flow6-t">CRUD Matrix</div>
+                <div class="flow6-act">Cross-check Preliminary Use Cases &times; Entities.</div>
+                <div class="flow6-out">OUT: Gaps Caught (+UC4, UC6, UC10)</div>
               </div>
-              <div class="flow5-node hi">
-                <div class="flow5-k">06 · Ch. 2 + IREB</div>
-                <div class="flow5-t">UC1-10 &amp; FR/NFR</div>
-                <div class="flow5-s">FURPS grouping &amp; testable SRS rules.</div>
+              <div class="flow6-arrow" aria-hidden="true">&rarr;</div>
+              <div class="flow6-step hi">
+                <div class="flow6-top"><span class="flow6-k">06 · Ch. 2 + IREB</span><span class="flow6-slide">A2D</span></div>
+                <div class="flow6-t">Final Spec</div>
+                <div class="flow6-act">Group by FURPS &amp; remove vague words.</div>
+                <div class="flow6-out">OUT: Final UC1-10 &amp; FR1-13 / NFR1-5</div>
               </div>
             </div>
 
@@ -1624,7 +1635,7 @@
                   <span class="diag-title" style="font-size: 13.5px;">Applied Here · Real fypemas CRUD Check</span>
                   <span class="pill pill-good">Table 4.3d &amp; 4.12c</span>
                 </div>
-                <p class="proof-sub-note"><strong>Why <em>Investor</em> has C, R, U, D even though investors do not log in:</strong> Just like <em>Customer</em> &amp; <em>Account</em> in Fig. 5-13, <em>Investor</em> is a <strong>data record</strong>. The <strong>Dealer</strong> performs all actions.</p>
+                <p class="proof-sub-note"><strong>Link from Step 02 &amp; Step 04:</strong> Preliminary Use Cases (rows) &times; Final Entities (cols). <em>Investor</em> has C, R, U, D because it is a <strong>data record</strong> managed by the <strong>Dealer</strong> (just like <em>Customer</em> in Fig. 5-13).</p>
                 <table class="crud-matrix-tbl">
                   <thead>
                     <tr>
